@@ -1,0 +1,10 @@
+dcor
+pandas
+numpy
+scikit-learn
+scipy
+matplotlib
+seaborn
+statsmodels
+keras
+tensorflow

@@ -1,0 +1,236 @@
+\documentclass{report}
+
+\usepackage[a4paper, top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
+\usepackage{enumerate}
+\usepackage{stackrel}
+\usepackage{wrapfig}
+\usepackage{gensymb}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{verbatim}
+% Cambio 2: usar enumitem para controlar espaciado
+%\setlist[itemize]{itemsep=0pt}
+%\setlist[enumerate]{itemsep=0pt}
+
+% Cambio 4: comentar esta línea (modifica espaciado global)
+%\renewcommand{\baselinestretch}{1.15}
+
+\providecommand{\abs}[1]{\lvert#1\rvert}
+
+\renewcommand*{\maketitle}{
+	\begin{titlepage}
+		\newgeometry{left=3cm,right=3cm,bottom=2.5cm,top=2cm}
+\noindent
+\begin{minipage}[c][0.99\textheight][c]{0.2\textwidth}
+	\noindent\begin{minipage}[t][0.15\textheight][c]{\textwidth}
+		\begin{center}	
+		\includegraphics[height=2.718cm]{Escudo-UNAM.png}
+		\end{center}
+	\end{minipage}
+	\\
+	\noindent\begin{minipage}[c][0.66\textheight][c]{\textwidth}
+		\begin{center}
+		\vrule width1pt height0.632\textheight
+		\hskip3mm
+		\vrule width2pt height0.632\textheight
+		\hskip3mm
+		\vrule width1pt height0.632\textheight
+		\end{center}
+	\end{minipage}
+	\\
+	\noindent\begin{minipage}[b][0.15\textheight][c]{\textwidth}
+		\begin{center}	
+		\includegraphics[height=2.718cm]{Escudo-FCIENCIAS.png}
+		\end{center}
+	\end{minipage}
+\end{minipage}
+\hfill
+\begin{minipage}[c][0.99\textheight][t]{0.744\textwidth}
+	\begin{center}
+	    \vspace{0.8cm}
+	    {\scshape UNIVERSIDAD NACIONAL AUT\'ONOMA DE M\'EXICO\unskip\strut\par}
+	    \vspace{0.3cm}
+	    \hrule height1pt
+	    \vspace{.3cm}
+	    \hrule height2pt
+	    \vspace{.3cm}
+	    \hrule height1pt
+	    \vspace{0.3cm}
+	    {\Large\scshape\ Facultad de Ciencias\unskip\strut\par}
+	    \vspace{2.4cm}
+	    {\LARGE\scshape\ --Correlaciones, cointegración y predicciones de series de tiempo usando modelos LSTM-- \par}
+	    \vspace{2.4cm}
+	    \makebox[8cm][s]{\LARGE\bfseries T E S I S}\\
+	    \makebox[7cm][c]{QUE PARA OPTAR POR EL GRADO DE:}\\
+	    {\bf \scshape\ F\'ISICO}\\[2.2cm]
+
+	    \makebox[7cm][s]{P R E S E N T A :}\\
+	    {\bf \scshape\ -Densel Dorantes Castillo-}\par
+	    \vspace{3.2cm}
+	    { DIRECTORA DE TESIS:\\
+	    {\scshape\ Dra. Manan Vyas}}\\
+	    \vspace{3.25cm}
+	    {\scshape\ Ciudad Universitaria,  CDMX, 2025}
+	    \vspace{.99cm}
+	    
+	\end{center}
+\end{minipage}
+\end{titlepage}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{enumerate}
+\item Datos del alumno \\
+Densel \\
+Dorantes\\
+Castillo\\
+Universidad Nacional Autónoma de México \\
+Facultad de Ciencias \\
+Física \\
+--------- \\
+
+\item Datos del tutor \\
+Dra. \\
+Manan \\
+Vyas
+
+\item Datos del sinodal 1 \\
+Dr. \\
+    \\
+    \\
+
+\item Datos del sinodal 2 \\
+Dr. \\
+    \\
+    \\
+
+\item Datos del sinodal 3 \\
+Dr. \\
+    \\
+    \\
+
+\item Datos del sinodal 4 \\
+Dr. \\
+    \\
+    \\
+
+\item Datos del trabajo escrito \\
+--------- \\
+-- pág. \\
+2025
+\end{enumerate}
+
+\chapter*{Agradecimientos}
+\addcontentsline{toc}{section}{Agradecimientos}
+
+\chapter*{Declaración de autenticidad}
+
+\vspace{2cm}
+
+Por la presente declaro que, salvo cuando se haga referencia específica al trabajo de otras personas, el contenido de esta tesis es original y no se ha presentado total o parcialmente para su consideración para cualquier otro título o grado en esta o en cualquierier otra Universidad.
+
+\vspace{1cm}
+
+Esta tesis es resultado de mi propio trabajo y no incluye nada que sea el resultado de algún trabajo realizado en colaboración, salvo que se indique específicamente en el texto.
+
+\vspace{3.5cm}
+
+{\begin{flushright} -Nombre,  Ciudad Universitaria,  CDMX,  2025 \end{flushright}}
+
+\chapter*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+\tableofcontents
+
+\chapter{Marco Teórico}
+\chapter{Datos}
+\section{Sobre las series}
+Se usaron 10 series de tiempo correspondientes a precios de cierre ajustados de 5 índices bursátiles y 5 criptomonedas:
+\begin{enumerate}%[nosep]
+    \item Nikkei 225 (Japón)
+    \item SP500 (EUA)
+    \item FTSE250 (Reino Unido)
+    \item DAX40 (Alemania)
+    \item IPCMEX (México)
+    \item BTC
+    \item ETH
+    \item XRP
+    \item DOGE
+    \item USDT
+\end{enumerate}
+ El horizonte temporal considerado va desde el 9 de noviembre del 2017 hasta el 7 de febrero del 2025, tomando en cuenta solo los días que son hábiles en todos los índices bursátiles, mismos que se eligieron para tener 2 de economías grandes, 2 de economías medias y uno de economía en desarrollo; para elegir las criptomonedas se consideraron las de mayor capitalización de mercado. La figura \ref{fig:precios} ofrece una visualización de las series, correspondientes a precios de cierre ajustados.\\
+ Con el objetivo de entrenar el modelo de deep learning (y hacer las pruebas de cointegración), se aplicó la siguiente transformación a cada una de las series de precios:
+
+\begin{equation}
+\tilde{x_t} = \frac{x_t-min(X)}{max(X)-min(X)}
+\label{eq:minmax}
+\end{equation}
+Donde $x_t$ es el valor de $X$ a tiempo $t$.
+Es decir, se reescalaron los precios para que todos estén entre 0 y 1, lo que además permite comparar las fluctuaciones de cada serie en una misma gráfica (ver figura \ref{fig:minmax}).\\
+Para calcular el coeficiente de correlación de Pearson, no basta con tener una escala comparable, es necesario que las series sean estacionarias; para ello, se obtienen los rendimientos normales y logarítmicos a partir de los precios de cierre ajustados de cada activo, mismos que se muestran en la figura \ref{fig:rendimientos}.\\
+Finalmente, en la figura \ref{fig:histogramas} se encuentra una comparación entre los histogramas de precios, precios reescalados y los dos rendimientos para cada activo.\\
+Pese a no ser una prueba rigurosa , observar los histogramas da nociones sobre la estacionareidad de cada serie, siendo las de los dos tipos de rendimientos, las más estrechas y centradas en un solo valor, indicando media constante. Nótese que con USDT, los histogramas de precios y rendimientos son muy parecidos entre sí, dando pistas sobre propiedades que serán importantes en análisis posteriores.
+ \begin{figure}[H]
+    \centering    
+    \subfigure[]{\includegraphics[width=0.95\linewidth]{fig_results/precios_index.png}}
+    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/precios_criptos.png}}
+    \caption{(a) índices bursátiles, (b) Criptomonedas. Se observa que los precios no están en una escala comparable, lo cual no es óptimo para entrenar modelos de deep learning.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:precios}
+\end{figure}
+
+ \begin{figure}[H]
+    \centering    
+    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/minmax_index.png}}
+    \subfigure[]{\includegraphics[width=0.95\linewidth]{fig_results/minmax_criptos.png}}
+    \caption{(a) índices bursátiles, (b) Criptomonedas. El reescalado permite tener todas las series en un rango comparable.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:minmax}
+\end{figure}
+
+ \begin{figure}[H]
+    \centering    
+    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/rn_index.png}}
+    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/rn_criptos.png}}
+    \caption{Rendimientos normales para (a): índices bursátiles y (b): criptomonedas.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:rendimientos}
+\end{figure}
+
+ \begin{figure}[H]
+    \centering    
+    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/rl_index.png}}
+    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/rl_criptos.png}}
+    \caption{Rendimientos logarítmicos para (a): índices bursátiles y (b): criptomonedas.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:rendimientos_log}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{fig_results/histogramas.png}
+    \caption{Histogramas para cada activo. Las distribuciones de rendimientos son más estrechas comparadas con las de precios y notablemente centradas en un valor (media constante). La distribución de USDT es la más estrecha de todas, incluso con los precios.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:histogramas}
+\end{figure}
+\section{Correlaciones}
+\subsection{PCC}
+\subsection{DCC}
+\section{Cointegración}
+\section{Redes LSTM}
+
+\input{resultados_corr}
+
+\chapter{Conclusiones}
+
+\bibliographystyle{plain}
+\bibliography{bibliography}
+
+\end{document}
