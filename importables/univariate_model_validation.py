@@ -19,9 +19,9 @@ import random
 import os
 import tensorflow as tf
 
-import tesis_funciones_v5_1 as td
+import importables.tesis_funciones_v5_1 as td
 
-from google.colab import files
+#from google.colab import files
 
 SEED = 42
 

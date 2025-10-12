@@ -580,9 +580,11 @@ def make_df(series_list: list[TimeSeries], index, trans: str = None, **kwargs) -
 
 start_date = '2017-11-09'
 end_date = '2025-02-07'
+rela = "../Datos/"
 rutas = ["Nikkei-2014-2025.csv", "SP500-2014-2025.csv", "DAX40-2014-2025.csv", "FTSE250-2014-2025.csv",
          "MEX-2014-2025.csv", "BTC-2014-2025.csv", "ETH-2014-2025.csv", "XRP-2014-2025.csv",
          "Doge-2014-2025.csv", "Tether-2014-2025.csv"]
+rutas = [rela+ruta for ruta in rutas]
 nombres = ["Nikkei225", "SP500", "DAX40", "FTSE250", "IPCMEX", "BTC", "ETH", "XRP", "DOGE", "USDT"]
 colores = ['cyan', 'blue', 'teal', 'purple', 'royalblue', 'red', 'orangered', 'gold',  'crimson', 'darkorange']
 precios_time_series = []
