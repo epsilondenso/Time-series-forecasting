@@ -97,9 +97,30 @@ fluctuaciones muy similares.
 Las redes neuronales LSTM son utilizadas en la predicción de series de tiempo porque capturan 
 interacciones a largo plazo. En esta sección, se trabajó con modelos multicapa LSTM, univariados y 
 de salida única para hacer predicciones sobre el periodo 21/05/2024 - 07/02/2025, correspondiente al
- último 10\% de los datos, siendo el 90\% restante  utilizado para entrenamiento y validación; el 
- periodo 2017-11-09 - 2023-08-24 (80\% de los datos) corresponde al entrenamiento de la serie, y el 
- periodo 2023-08-25 - 2024-05-20 al conjunto de validación.\\
+último 10\% de los datos, siendo el 90\% restante  utilizado para entrenamiento y validación; el 
+periodo 2017-11-09 - 2023-08-24 (80\% de los datos) corresponde al entrenamiento de la red, y el 
+periodo 2023-08-25 - 2024-05-20 al conjunto de validación.\\
+Para evitar fuga de datos, se utilizaron precios reescalados aplicando la ecuación \ref{eq:minmax} 
+al conjunto de entrenamiento y usando los datos máximo y mínimo de ese periodo para escalar los 
+conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:series_traintest}
+\begin{figure}[H]
+    \centering
+    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/train_sets.png}}
+    
+    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/val_sets.png}}
+    
+    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/test_sets.png}}
+
+    \caption{\textbf{(a)} Conjuntos de entrenmiento, escalados entre 0 y 1 como consecuencia de 
+    aplicar la ecuación \ref{eq:minmax} \textbf{(b)} Conjuntos de validación, la escala no está 
+    estrictamente entre 0 y 1 debido a que los datos máximo y mínimo utilizados para reescalar fueron 
+    obtenidos del respectivo conjunto de entrenamiento, misma situación con \textbf{(c)} Conjuntos de
+     prueba.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:series_traintest}
+\end{figure}
+
+
 \begin{comment}
 En la figura \ref{fig:matrices_traintest}
 se exponen las matrices de correlación considerando dos periodos distintos, a diferencia de la 
@@ -113,9 +134,7 @@ figura \ref{fig:matrices_corr} donde se considera todo el horizonte temporal.
     \label{fig:matrices_traintest}
 \end{figure}
 \end{comment}
-Para evitar fuga de datos, se utilizaron precios reescalados aplicando la ecuación \ref{eq:minmax} 
-al conjunto de entrenamiento y usando los datos máximo y mínimo de ese periodo para escalar los 
-conjuntos de prueba y validación; lo anterior se ilustra en la figura
+
 \ref{fig:series_traintest}.\\
 \subsection{Modelos Univariados}
 Las red neuronal univariada de salida única consta de 5 capas, 4 de las cuales se describen en la tabla  \ref{tab:arch_uni} 
@@ -147,29 +166,47 @@ conexiones. Posteriormente, se incluye una capa densa intermedia de 32 neuronas,
 reducir progresivamente la dimensión de la representación generada por las LSTM, introduce una 
 transformación no lineal adicional que facilita la combinación de las características más relevantes 
 antes de llegar a la capa de salida, cuya única neurona proporciona la predicción final.\\
+
+a modo de análisis cualitativo de las diferentes condiciones de entrenamiento y su 
+interacción con los coeficientes de correlación entre las series, se hizo uso de la técnica de 
+\textit{Transfer learning}, es decir usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
+se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$; 
+las métricas de dichas predicciones se comparan con el coeficiente de correlación de Pearson y de Distancia en la 
+figura \ref{fig:scatter_cc_mse}.\\ En dicha figura, se observa que, pese a no haber una
+ dependencia clara y determinista entre el coeficiente de correlación y la métrica de las
+  predicciones (MSE), sí existe una tendencia evidente de dicha métrica a disminuir conforme 
+  aumenta el coeficiente de correlación, tanto PCC como DCC, tendencia que es más fácilmente 
+  observable cuando los modelos son entrenados con índices bursátiles ($k<5$).
+
+\begin{figure}[H]
+    %\raggedright
+    \centering
+    %\begin{minipage}{0.5\linewidth}
+    \subfigure[]{
+    \includegraphics[width = \linewidth]{fig_results/todos_los_modelos.png}}
+
+    \subfigure[]{
+    \includegraphics[width = \linewidth]{fig_results/modelos_trn_indices.png}}
+
+    \subfigure[]{
+    \includegraphics[width = \linewidth]{fig_results/modelos_trn_criptomonedas.png}}
+    %\raggedright
+    \caption{Gráficos de dispersión de coeficiente de corelación contra MSE com cada 
+    configuración de entrenamiento. En \textbf{(a)} se exponen las predicciones de todos los 
+    modelos, en \textbf{(b)} solo los entrenados con índices bursátiles y en \textbf{(c)} los 
+    entrenados con criptomonedas.\\ 
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:scatter_cc_mse}
+    %\end{minipage}
+\end{figure}
+
 Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, utilizando un batch size de 
 32 y un máximo de 90 épocas. El entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
 consecutivas la función de pérdida (Mean Squared Error) no disminuía al menos 0.0001, este se detuviera 
 de forma anticipada. Se realizaron cuatro entrenamientos: dos utilizando el conjunto de validación y dos 
-integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los datos). En cada caso, se 
+integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los datos para entrenar). En cada caso, se 
 probó con un batch size de 64 y con otro de 32. El entrenamiento con validación y batch size de 32 obtuvo 
 las métricas más bajas. Las curvas correspondientes pueden consultarse en la figura\ref{fig:train_curves}
-\begin{figure}[H]
-    \centering
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/train_sets.png}}
-    
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/val_sets.png}}
-    
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/test_sets.png}}
-
-    \caption{\textbf{(a)} Conjuntos de entrenmiento, escalados entre 0 y 1 como consecuencia de 
-    aplicar la ecuación \ref{eq:minmax} \textbf{(b)} Conjuntos de validación, la escala no está 
-    estrictamente entre 0 y 1 debido a que los datos máximo y mínimo utilizados para reescalar fueron 
-    obtenidos del respectivo conjunto de entrenamiento, misma situación con \textbf{(c)} Conjuntos de
-     prueba.\\
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:series_traintest}
-\end{figure}
 
 
 \begin{figure}[H]
@@ -216,37 +253,4 @@ logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:
         \rule{\linewidth}{0.5pt}}
         \label{fig:test_pred_real_vs}
     \end{minipage}
-\end{figure}
-
-a modo de análisis cualitativo de las diferentes condiciones de entrenamiento y su 
-interacción con los coeficientes de correlación entre las series, se hizo uso de la técnica de 
-\textit{Transfer learning}, es decir usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
-se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$; 
-las métricas de dichas predicciones se comparan con el coeficiente de correlación de Pearson y de Distancia en la 
-figura \ref{fig:scatter_cc_mse}.\\ En dicha figura, se observa que, pese a no haber una
- dependencia clara y determinista entre el coeficiente de correlación y la métrica de las
-  predicciones (MSE), sí existe una tendencia evidente de dicha métrica a disminuir conforme 
-  aumenta el coeficiente de correlación, tanto PCC como DCC, tendencia que es más fácilmente 
-  observable cuando los modelos son entrenados con índices bursátiles ($k<5$).
-
-\begin{figure}[H]
-    %\raggedright
-    \centering
-    %\begin{minipage}{0.5\linewidth}
-    \subfigure[]{
-    \includegraphics[width = \linewidth]{fig_results/todos_los_modelos.png}}
-
-    \subfigure[]{
-    \includegraphics[width = \linewidth]{fig_results/modelos_trn_indices.png}}
-
-    \subfigure[]{
-    \includegraphics[width = \linewidth]{fig_results/modelos_trn_criptomonedas.png}}
-    %\raggedright
-    \caption{Gráficos de dispersión de coeficiente de corelación contra MSE com cada 
-    configuración de entrenamiento. En \textbf{(a)} se exponen las predicciones de todos los 
-    modelos, en \textbf{(b)} solo los entrenados con índices bursátiles y en \textbf{(c)} los 
-    entrenados con criptomonedas.\\ 
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:scatter_cc_mse}
-    %\end{minipage}
 \end{figure}
