@@ -95,7 +95,7 @@ fluctuaciones muy similares.
 \end{figure}
 \section{Redes Neuronales}
 Las redes neuronales LSTM son utilizadas en la predicción de series de tiempo porque capturan 
-interacciones a largo plazo. En esta sección, se trabajó con modelos multicapa LSTM, univariados y 
+patrones a largo plazo. En esta sección, se trabajó con modelos multicapa LSTM, univariados y 
 de salida única para hacer predicciones sobre el periodo 21/05/2024 - 07/02/2025, correspondiente al
 último 10\% de los datos, siendo el 90\% restante  utilizado para entrenamiento y validación; el 
 periodo 2017-11-09 - 2023-08-24 (80\% de los datos) corresponde al entrenamiento de la red, y el 
@@ -137,7 +137,7 @@ figura \ref{fig:matrices_corr} donde se considera todo el horizonte temporal.
 
 \ref{fig:series_traintest}.\\
 \subsection{Modelos Univariados}
-Las red neuronal univariada de salida única consta de 5 capas, 4 de las cuales se describen en la tabla  \ref{tab:arch_uni} 
+Las red neuronal univariada de salida única consta de 5 capas, las cuales se describen en la tabla  \ref{tab:arch_uni} 
 \begin{table}[H]
     \centering
     \begin{tabular}{|c|c|c|c|c|}
@@ -166,9 +166,14 @@ conexiones. Posteriormente, se incluye una capa densa intermedia de 32 neuronas,
 reducir progresivamente la dimensión de la representación generada por las LSTM, introduce una 
 transformación no lineal adicional que facilita la combinación de las características más relevantes 
 antes de llegar a la capa de salida, cuya única neurona proporciona la predicción final.\\
-
-a modo de análisis cualitativo de las diferentes condiciones de entrenamiento y su 
-interacción con los coeficientes de correlación entre las series, se hizo uso de la técnica de 
+Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, utilizando un batch size de 
+32 y un máximo de 90 épocas. El entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
+consecutivas la función de pérdida (Mean Squared Error) no disminuía al menos 0.0001, este se detuviera 
+de forma anticipada. Se realizaron cuatro entrenamientos: dos utilizando el conjunto de validación y dos 
+integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los datos para entrenar). En cada caso, se 
+probó con un batch size de 64 y con otro de 32.
+A modo de análisis cualitativo de las diferentes condiciones de entrenamiento y su 
+interacción con los coeficientes de correlación entre las series, se hizo 
 \textit{Transfer learning}, es decir usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
 se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$; 
 las métricas de dichas predicciones se comparan con el coeficiente de correlación de Pearson y de Distancia en la 
@@ -176,7 +181,7 @@ figura \ref{fig:scatter_cc_mse}.\\ En dicha figura, se observa que, pese a no ha
  dependencia clara y determinista entre el coeficiente de correlación y la métrica de las
   predicciones (MSE), sí existe una tendencia evidente de dicha métrica a disminuir conforme 
   aumenta el coeficiente de correlación, tanto PCC como DCC, tendencia que es más fácilmente 
-  observable cuando los modelos son entrenados con índices bursátiles ($k<5$).
+  observable cuando los modelos son entrenados con índices bursátiles.
 
 \begin{figure}[H]
     %\raggedright
@@ -200,14 +205,8 @@ figura \ref{fig:scatter_cc_mse}.\\ En dicha figura, se observa que, pese a no ha
     %\end{minipage}
 \end{figure}
 
-Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, utilizando un batch size de 
-32 y un máximo de 90 épocas. El entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
-consecutivas la función de pérdida (Mean Squared Error) no disminuía al menos 0.0001, este se detuviera 
-de forma anticipada. Se realizaron cuatro entrenamientos: dos utilizando el conjunto de validación y dos 
-integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los datos para entrenar). En cada caso, se 
-probó con un batch size de 64 y con otro de 32. El entrenamiento con validación y batch size de 32 obtuvo 
-las métricas más bajas. Las curvas correspondientes pueden consultarse en la figura\ref{fig:train_curves}
-
+ Como se observa en la figura \ref{fig:scatter_cc_mse}, el entrenamiento con validación y batch size de 32 obtuvo 
+las métricas más bajas. Las curvas de entrenamiento correspondientes pueden consultarse en la figura\ref{fig:train_curves}
 
 \begin{figure}[H]
     \centering
@@ -227,7 +226,7 @@ las métricas más bajas. Las curvas correspondientes pueden consultarse en la f
 
 Si bien la forma usual de implementar una parada temprana en el entrenamiento es monitorear la 
 función de pérdida evaluada en el conjunto de validación y no en el de entrenamiento, optar por la 
-segunda alternativa no solo no afecta la capacidad de generalización de la red en este caso, como se 
+segunda alternativa en este caso, no solo no afecta la capacidad de generalización de la red, como se 
 observa en la figura \ref{fig:train_curves}, sino que otorga predicciones menos suaves sobre el conjunto 
 de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto. Las predicciones 
 logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:test_pred_32_val}.
@@ -253,4 +252,14 @@ logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:
         \rule{\linewidth}{0.5pt}}
         \label{fig:test_pred_real_vs}
     \end{minipage}
+\end{figure}
+En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los datos en las series de criptomonedas están incompletos, por lo menos en los conjuntos de entrenamiento, pues no hay datos que predecir en las regiones intermedias de los ejes X y , como consecuencia, las predicciones para los datos mayores son peores comparadas con las de los datos menores. Para tener un mejor panorama de lo anterior, se anexan las gráficas de dispersión de las predicciones en el \textit{Transfer learning}
+
+\begin{figure}
+\centering
+    
+    \includegraphics[width = \linewidth]{fig_results/scatter_preds_tf.png}
+    \caption{Gráficos de dispersión para el \textit{Transfer learning}, en la diagonal están las predicciones de la figura \ref{fig:test_pred_real_vs}, la relación lineal se pierde fuera de la diagonal, salvo en algunos casos.\\
+    \rule{\linewidth}{0.5 pt}}
+    \label{fig:scatter_tf}
 \end{figure}
