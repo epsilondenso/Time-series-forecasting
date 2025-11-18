@@ -229,11 +229,26 @@ def minmax(s: pd.Series, feature_range = (0, 1)) -> pd.Series:
   Toma una serie de tiempo y devuelve una serie con los
   rendimientos normalizados usando el método MinMaxScaler
   """
-  scaler = MinMaxScaler(feature_range= feature_range)
+  scaler = MinMaxScaler(feature_range = feature_range)
   scaled = scaler.fit_transform(s.values.reshape(-1, 1))
   nombre_base = s.name if s.name is not None else "sin_nombre"
   return pd.Series(scaled.flatten(), index = s.index, name = nombre_base) #+ "_mm")
+def invertir_escala(arreglo: np.array, extremos: list[float] = [0, 1]) -> np.array:
+   """
+   Esta función está pensada para invertir la transformación que hace MinMaxScaler, 
+   pues en los notebooks no tenemos acceso al escalador para hacer scaler.inverse_transfor()
+   hacer esta función me pareció la mejor opciíon para deshacer la escala en las predicciones 
 
+   PARÁMETROS
+    - arreglo: El arreglo que vamos a reescalar
+    - extremos: Lista de extremos para reescalar, en la forma [mínimo, máximo]
+   """
+   minimo = extremos[0]
+   maximo = extremos[1]
+   invertido = (maximo-minimo)*arreglo + minimo 
+   return invertido
+   
+   
 #-----------------#
 #--CORRELACIONES--#
 #-----------------#
