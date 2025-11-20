@@ -27,6 +27,7 @@ import matplotlib.pyplot as plt
 from statsmodels.tsa.stattools import adfuller
 import statsmodels.api as sm
 from statsmodels.tsa.stattools import coint #ENGLE-GRANGER
+import seaborn as sns
 
 def color_complementario(hex_code: str)-> str:
     """
@@ -314,6 +315,7 @@ def split_epochs_df(M: pd.DataFrame, dt: int):
 #-------------------#
 #--BOLLINGER BANDS--#
 #-------------------#
+
 
 def Bollinger_bands(serie: pd.Series, window = 20, n=2):
     """
@@ -634,6 +636,20 @@ def plot_the_TimeSeries(list_of_ts: list[TimeSeries], title: str = "Series de ti
   #plt.grid()
   plt.show()
   return
+
+def corr_compplot(PCC:np.array, DCC:np.array, Title_PCC: str, Title_DCC: str):
+
+  fig, axes = plt.subplots(nrows=1, ncols=2, figsize=(14.3, 5))
+  sns.heatmap(PCC, cmap = 'Spectral', annot=True, vmin=-1, vmax=1, ax = axes[0])
+  axes[0].set_title(Title_PCC)
+
+  sns.heatmap(DCC, cmap = 'Spectral', annot=True, vmin=-1, vmax=1, ax=axes[1])
+  axes[1].set_title(Title_DCC)
+
+  for ax in axes:
+    ax.set_xticks(range(10), [n+r"$_{test}$" for n in Precios.index], rotation = 90, ha = "left")
+    ax.set_yticks(range(10), [n+r"$_{train}$" for n in Precios.index], rotation = 0, va = "top")
+  plt.show()
 
 
 dict_colores = {
