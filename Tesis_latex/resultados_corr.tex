@@ -211,14 +211,8 @@ las métricas más bajas. Las curvas de entrenamiento correspondientes pueden co
 \begin{figure}[H]
     \centering
     
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/train_curves_bs32.png}}
-    \subfigure[]
-    {\includegraphics[width = \linewidth]{fig_results/train_val_curves.png}}
-    \subfigure[]
-    {\includegraphics[width = \linewidth]{fig_results/train_val_log.png}}
-    \caption{\textbf{(a)} Curvas de entrenamiento de las 10 redes. \textbf{(b)} Curvas de 
-    entrenamiento y validación de cada serie. \textbf{(c)} Curvas de entrenamiento y validación 
-    en escala logarítmica.\\
+   \includegraphics[width = \linewidth]{fig_results/train_curves_val_b32.png}
+    \caption{Curvas de entrenamiento usando los conjuntos de validación, con batch size = 32. En La parada temprana está implementada de tal forma que la época en la cual la función de pérdida alcanza el mínimo, determina los pesos finales del modelo; dicha época se ilustra con una línea vertical en cada gráfica. Por otro lado, en la primera y tercera columna la escala es logarítmica, pues permite observar mejor las fluctuaciones en la función de pérdida evaluada en los conjuntos de validación.\\
     \rule{\linewidth}{0.5 pt}}
     \label{fig:train_curves}
 \end{figure}
@@ -229,8 +223,8 @@ función de pérdida evaluada en el conjunto de validación y no en el de entren
 segunda alternativa en este caso, no solo no afecta la capacidad de generalización de la red, como se 
 observa en la figura \ref{fig:train_curves}, sino que otorga predicciones menos suaves sobre el conjunto 
 de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto. Las predicciones 
-logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:test_pred_32_val}.
-
+logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:test_pred_real_vs}.
+\begin{comment}
 \begin{figure}[H]
     \centering
     % Primera imagen
@@ -253,6 +247,18 @@ logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:
         \label{fig:test_pred_real_vs}
     \end{minipage}
 \end{figure}
+\end{comment}
+
+\begin{figure}[H]
+    \centering
+    
+
+    \includegraphics[width = \linewidth]{fig_results/predict_univ_val_bs32.png}
+    \caption{Predicicones de la arquitectura univariada, para cada serie se entrenó uun modelo. Las series de tiempo de datos reales y predicciones se exhiben junto a sus respectivas gráficas de dispersión (Datos reales vs Predicciones)\\
+    \rule{\linewidth}{0.5 pt}}
+    \label{fig:test_pred_real_vs}
+\end{figure}
+
 En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los datos en las series de criptomonedas están incompletos, por lo menos en los conjuntos de entrenamiento, pues no hay datos que predecir en las regiones intermedias de los ejes X y , como consecuencia, las predicciones para los datos mayores son peores comparadas con las de los datos menores. Para tener un mejor panorama de lo anterior, se anexan las gráficas de dispersión de las predicciones en el \textit{Transfer learning}
 
 \begin{figure}
