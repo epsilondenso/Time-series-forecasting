@@ -248,6 +248,23 @@ logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:
     \end{minipage}
 \end{figure}
 \end{comment}
+En el contexto del \textit{Transfer learning}, se hizo también un \textit{Fine Tunning}, esta vez, para evitar sobreajuste, la parada temprana se implementó para monitorear la función de pérdida evaluada en el conjunto de validación. Las curvas de entrenamiento correspondienrtes se adjuntan en la figuras \ref{fig: ft_ib} y \ref{fig: ft_cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 0.7\linewidth]{fig_results/ft_ib_entrenadoras.png}
+    \caption{Curvas de entrenamiento en el \textit{Fine Tunning}, para modelos cuyo primer entrenamiento fue con índices bursátiles\\
+    \rule{\linewidth}{0.5 pt}}
+    \label{fig: ft_ib}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = \linewidth]{fig_results/ft_ib_entrenadoras.png}
+    \caption{Curvas de entrenamiento en el \textit{Fine Tunning}, para modelos cuyo primer entrenamiento fue con criptomonedas\\
+    \rule{\linewidth}{0.5 pt}}
+    \label{fig: ft_cm}
+\end{figure}
 
 \begin{figure}[H]
     \centering
@@ -261,11 +278,45 @@ logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:
 
 En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los datos en las series de criptomonedas están incompletos, por lo menos en los conjuntos de entrenamiento, pues no hay datos que predecir en las regiones intermedias de los ejes X y , como consecuencia, las predicciones para los datos mayores son peores comparadas con las de los datos menores. Para tener un mejor panorama de lo anterior, se anexan las gráficas de dispersión de las predicciones en el \textit{Transfer learning}
 
-\begin{figure}
-\centering
-    
-    \includegraphics[width = \linewidth]{fig_results/scatter_preds_tf.png}
-    \caption{Gráficos de dispersión para el \textit{Transfer learning}, en la diagonal están las predicciones de la figura \ref{fig:test_pred_real_vs}, la relación lineal se pierde fuera de la diagonal, salvo en algunos casos.\\
-    \rule{\linewidth}{0.5 pt}}
-    \label{fig:scatter_tf}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/corss_pred_nikkei_sp500.png}
+    \caption{Nikkei vs SP500 — Transfer Learning}
+    \label{fig:scatter_nikkei_sp500}
 \end{figure}
+\clearpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/corss_pred_dax_ftse.png}
+    \caption{DAX vs FTSE — Transfer Learning}
+    \label{fig:scatter_dax_ftse}
+\end{figure}
+\clearpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/corss_pred_mex_btc.png}
+    \caption{MEX vs BTC — Transfer Learning}
+    \label{fig:scatter_mex_btc}
+\end{figure}
+\clearpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/corss_pred_eth_xrp.png}
+    \caption{ETH vs XRP — Transfer Learning}
+    \label{fig:scatter_eth_xrp}
+\end{figure}
+\clearpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/corss_pred_doge_usdt.png}
+    \caption{DOGE vs USDT — Transfer Learning}
+    \label{fig:scatter_doge_usdt}
+\end{figure}
+\clearpage
+
+
