@@ -636,8 +636,9 @@ def plot_the_TimeSeries(list_of_ts: list[TimeSeries], title: str = "Series de ti
   #plt.grid()
   plt.show()
   return
-
-def corr_compplot(PCC:np.array, DCC:np.array, Title_PCC: str, Title_DCC: str):
+default_xticks = [n+r"$_{test}$" for n in Precios.index]
+default_yticks = [n+r"$_{test}$" for n in Precios.index]
+def corr_compplot(PCC:np.array, DCC:np.array, Title_PCC: str, Title_DCC: str, xticks:list[str] = default_xticks, yticks:list[str] = default_yticks):
 
   fig, axes = plt.subplots(nrows=1, ncols=2, figsize=(14.3, 5))
   sns.heatmap(PCC, cmap = 'Spectral', annot=True, vmin=-1, vmax=1, ax = axes[0])
@@ -647,8 +648,8 @@ def corr_compplot(PCC:np.array, DCC:np.array, Title_PCC: str, Title_DCC: str):
   axes[1].set_title(Title_DCC)
 
   for ax in axes:
-    ax.set_xticks(range(10), [n+r"$_{test}$" for n in Precios.index], rotation = 90, ha = "left")
-    ax.set_yticks(range(10), [n+r"$_{train}$" for n in Precios.index], rotation = 0, va = "top")
+    ax.set_xticks(range(10), xticks, rotation = 90, ha = "left")
+    ax.set_yticks(range(10), yticks, rotation = 0, va = "top")
   plt.show()
 
 
