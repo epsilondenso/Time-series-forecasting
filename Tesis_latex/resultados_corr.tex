@@ -302,5 +302,36 @@ En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los dato
     \label{fig:scatter_doge_usdt}
 \end{figure}
 \clearpage
+En las figuras \ref{fig:scatter_nikkei_sp500},se observa que, en todos los casos existe una fuerte correlación lineal entre datos reales y predicciones, además, el fine Tunning acerca los gráficos de dispersión a la identidad, sobre todo en modelos en principio entrenados con criptomonedas. Lo anterior se confirma al observar las figura \ref{fig: pcc_true_pred} y \ref{fig: dcc_true_pred}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/pcc_true_pred.png}
+    \caption{Coeficientes de correlación de Pearson (Datos reales y predicciones) en el transfer learning.}
+    \label{fig: pcc_true_pred}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/dcc_true_pred.png}
+    \caption{Coeficientes de correlación de Distancia (Datos reales y predicciones) en el transfer learning.}
+    \label{fig: dcc_true_pred}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/mse_true_pred.png}
+    \caption{MSE (Datos reales y predicciones) en el transfer learning}
+    \label{fig: mse_true_pred}
+\end{figure}
+
+Para estudiar el papel de las correlaciones, lineales y no lineales entre series, mostradas en la figura \ref{fig:matrices_corr}, se realizó un ajuste lineal de la forma $y = mx + b$ usando los datos reales como variable independiente y las predicciones como variable dependiente. La pendiente y la ordenada al origen de cada ajuste, se grafican en función de dichos coeficientes de correlación en la figura \ref{fig: slopes} 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/params_true_pred.png}
+    \caption{Parametros de los ajustes lineales en función de los coeficientes de correlación. En la fila superior se muestran las pendientes: $m_1$ para las pendientes sin fine Tunning y $m_2$ para aquellas con fine tuning. De igual forma, en la fila inferior se exponen las ordenadas al origen de cada ajuste lineal. La columna de la derecha muestra el cambio entre parámetros al hacer fine Tunning en función del coeficiente de correlación.}
+    \label{fig: slopes}
+\end{figure}
 
 
