@@ -1,22 +1,5 @@
-"""
-NOTAS DE LA VERSIÓN 5:
-- Esta versión incluye las funciones de la versión 4 y el código de 'tesis_data_poo_1.py'
-  para tener todo en un solo lugar.
-- Se añadieron las funciones para tratamiento de datos del notebook de las predicciones.
-- Se añadieron comentarios y se reorganizaron las funciones para facilitar la lectura.
-"""
 
-"""
-Funciones, datos y demás que uso en los 
-diferentes Notebooks para la Tesis
-Incluye el tratamiento de las series de tiempo:
-- Que todas empiezen y terminen en la misma fecha
-- Quitar los fines de semana en los índices financieros
-- Estandarizar las fechas, cada país tiene sus propios bussines days
-- Quitar los no bussines days a las criptomonedas
-Al final las diez series deben tener la misma longitud
 
-"""
 
 import typing as tp
 import pandas as pd

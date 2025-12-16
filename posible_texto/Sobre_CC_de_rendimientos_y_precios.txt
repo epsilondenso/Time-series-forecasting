@@ -1,0 +1,4 @@
+“Aunque los modelos predicen precios, el análisis de dependencia se realiza sobre rendimientos,
+ donde reside la estructura estadística relevante. Las métricas sobre precios se utilizan para evaluar 
+ la capacidad de reconstrucción del nivel, mientras que las métricas sobre rendimientos permiten evaluar la 
+ captura de la dinámica subyacente.”

@@ -248,7 +248,7 @@ logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:
     \end{minipage}
 \end{figure}
 \end{comment}
-En el contexto del \textit{Transfer learning}, se hizo también un \textit{Fine Tunning}, esta vez, para evitar sobreajuste, la parada temprana se implementó para monitorear la función de pérdida evaluada en el conjunto de validación. Las curvas de entrenamiento correspondienrtes se adjuntan en la figuras \ref{fig: ft_ib} y \ref{fig: ft_cm}
+En el contexto del \textit{Transfer learning}, existe la técnica del \textit{Fine Tunning} o \textit{Refinamiento}, la cual consiste en aprovechar lo "aprenndido" por un modelo previamente entrenado para trabajar con un dataset distinto o realizar una tarea más específica, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0; dicha técnica fue utilizada para evaluar la intervención de los coeficientes de correlación en la predicción de los modelos, en dicho \textit{Refinamiento}, para evitar sobreajuste, la parada temprana se implementó para monitorear la función de pérdida evaluada en el conjunto de validación. Las curvas de entrenamiento correspondienrtes se adjuntan en la figuras \ref{fig: ft_ib} y \ref{fig: ft_cm}
 
 \begin{figure}[H]
     \centering
@@ -325,13 +325,19 @@ En las figuras \ref{fig:scatter_nikkei_sp500},se observa que, en todos los casos
     \label{fig: mse_true_pred}
 \end{figure}
 
-Para estudiar el papel de las correlaciones, lineales y no lineales entre series, mostradas en la figura \ref{fig:matrices_corr}, se realizó un ajuste lineal de la forma $y = mx + b$ usando los datos reales como variable independiente y las predicciones como variable dependiente. La pendiente y la ordenada al origen de cada ajuste, se grafican en función de dichos coeficientes de correlación en la figura \ref{fig: slopes} 
+Para estudiar el papel de las correlaciones, lineales y no lineales entre series, mostradas en la figura \ref{fig:matrices_corr}, se realizó un ajuste lineal de la forma $y = mx + b$ usando los datos reales como variable independiente y las predicciones como variable dependiente. La pendiente y la ordenada al origen de cada ajuste, se grafican en función de dichos coeficientes de correlación en la figura \ref{fig: slopes}, en la cual se observa que los parámetros se acercan a lo ideal conforme aumenta el coeficiente de correlación (Lo ideal es $m = 1$ y $b = 0$), sin embargo, las regiones con coeficientes de correlación altos están menos pobladas que aquellas donde dichos coeficientes son más bajos, por lo que se dividieron los arreglos de coeficientes de correalción en 5 intervalos y se calculó el promedio de cada parámetro en cada intervalo, resultango las gráficas de la figura \ref{fig: prom por bin}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{fig_results/params_true_pred.png}
+    \includegraphics[width=\linewidth]{fig_results/reg_lin_unificada.png}
     \caption{Parametros de los ajustes lineales en función de los coeficientes de correlación. En la fila superior se muestran las pendientes: $m_1$ para las pendientes sin fine Tunning y $m_2$ para aquellas con fine tuning. De igual forma, en la fila inferior se exponen las ordenadas al origen de cada ajuste lineal. La columna de la derecha muestra el cambio entre parámetros al hacer fine Tunning en función del coeficiente de correlación.}
     \label{fig: slopes}
 \end{figure}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/mean_by_bin.png}
+    \caption{Promedio de los paramátros según el intervalo al que pertenecen los correspondientes coeficientes de correlación}
+    \label{fig: prom por bin}
+\end{figure}
 
