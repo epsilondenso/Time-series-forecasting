@@ -1,8 +1,5 @@
-# -*- coding: utf-8 -*-
 import numpy as np
 import pandas as pd
-#import matplotlib.pyplot as plt
-#import seaborn as sns
 from statsmodels.tsa.stattools import adfuller
 import statsmodels.api as sm
 from statsmodels.tsa.stattools import coint # ENGLE-GRANGER

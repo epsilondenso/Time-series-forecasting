@@ -1,6 +1,3 @@
-
-
-
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -19,7 +16,7 @@ import random
 import os
 import tensorflow as tf
 
-import importables.tesis_funciones_v5_1 as td
+import scripts.tesis_funciones_v5_1 as td
 
 #from google.colab import files
 
@@ -96,8 +93,7 @@ def get_train_test_TimeSeries(listed_TimeSeries:list[td.TimeSeries], listed_colo
                                         listed_TimeSeries[i].name+"_tst", color = listed_colors[i]))
   return (train_time_series, val_time_series, test_time_series)
 
-n_steps = 5
-n_features = 1
+
 def get_xy_sequences(listed_TimeSeries: list[td.TimeSeries], n_steps: int = n_steps, n_features: int = n_features, split_func = td.split_sequence):
   """
   Ejemplo de uso: si serie.values = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) entonces
@@ -242,12 +238,6 @@ early_stopping = EarlyStopping(monitor='loss', patience= 20, min_delta=0.0001, m
 
 """# Para cada serie se crea un modelo y se entrena con sus respectivos datos de entrenamiento"""
 
-#models_64, train_historys_64 = create_train_models(train_x_sequences, train_y_sequences, val_x_sequences, val_y_sequences,
- #                                                  SEED, activation = "tanh", epochs= 90, batch_size = 32 ,verbose=0, callbacks=[early_stopping])
-
-#Guardamos los modelos entrenados
-#for i, model in enumerate(models_64):
- #   model.save(f"32_modelo_{td.nombres[i]}_noearlystop.h5")
 
 def plot_the_losses(train_historys: list,
                     nombres: list[str] = td.nombres,
@@ -296,41 +286,14 @@ def plot_the_losses(train_historys: list,
         plt.show()
 
 
-#train_predictions = get_the_train_curves(models_64, ref_train_time_series, train_x_sequences, td.colores_complementarios)
-#REACOMODAMOS PARA LAS GRÁFICAS:
 for i in range(10):
   train_time_series[i].data = train_time_series[i].data.iloc[5:]
 
-#DESCARGAR PREDICCIONES
 
-#for (i, serie) in enumerate(train_predictions):
-  #serie.data.to_csv(f"univ_bs64_tanh_train_{td.nombres[i]}")
-  #files.download(f"univ_bs64_tanh_train_{td.nombres[i]}")
-
-
-#val_predictions = get_the_train_curves(models_64, ref_val_time_series, val_x_sequences, td.colores_complementarios)
-#for val in val_predictions:
- # val.data.index = td.ref_time_series.data.index[(-2*163)+5:-163]
-#for i in range(10):
-  #test_time_series[i].data = test_time_series[i].data.iloc[5:]
 
 for i in range(10):
   val_time_series[i].data = val_time_series[i].data.iloc[5:]
 
-#test_predictions = get_the_train_curves(models_64, ref_test_time_series, test_x_sequences, td.colores_complementarios)
+
 for i in range(10):
   test_time_series[i].data = test_time_series[i].data.iloc[5:]
-
-#test_pred_colors = [s.color for s in test_predictions]
-
-
-#test_pred_colors = [s.color for s in test_predictions]
-
-
-
-#test_pred_colors = [s.color for s in test_predictions]
-
-#training_mse_64 = get_the_errors(train_y_sequences, [pred.data.to_numpy() for pred in train_predictions], columns = ["Training_mse"], index = td.nombres).T
-#test_mse_64 = get_the_errors(test_y_sequences, [pred.data.to_numpy() for pred in test_predictions], columns = ["Test_mse"], index = td.nombres).T
-#mse_64 = pd.concat([training_mse_64, test_mse_64], axis = 0)
-
