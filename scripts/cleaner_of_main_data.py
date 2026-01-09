@@ -2,7 +2,7 @@ from . import time_series as times
 import pandas as pd
 import numpy as np
 from . import paths 
-
+from . import  utils 
 
 
 #------------------------------------------------#
@@ -19,9 +19,9 @@ rutas = ["Nikkei-2014-2025.csv", "SP500-2014-2025.csv", "DAX40-2014-2025.csv", "
 
 rutas = [paths.RAW_DATA_DIR / ruta for ruta in rutas]
 
-nombres = ["Nikkei225", "SP500", "DAX40", "FTSE250", "IPCMEX", "BTC", "ETH", "XRP", "DOGE", "USDT"]
+nombres = utils.nombres
 
-colores = ['cyan', 'blue', 'teal', 'purple', 'royalblue', 'red', 'orangered', 'gold',  'crimson', 'darkorange']
+colores = utils.colores
 
 precios_time_series = []
 

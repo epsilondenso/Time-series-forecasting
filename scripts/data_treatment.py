@@ -52,6 +52,13 @@ def invertir_escala(arreglo: np.array, extremos: list[float] = [0, 1]) -> np.arr
    invertido = (maximo-minimo)*arreglo + minimo 
    return invertido
    
+def scaler(train_data , test_data, feature_range:tuple  = (0, 1)):
+
+  scaler = MinMaxScaler(feature_range= feature_range)
+  scaled_train = scaler.fit_transform(train_data.reshape(-1, 1)).flatten()
+  scaled_test = scaler.transform(test_data.reshape(-1, 1)).flatten()
+  return (scaled_train, scaled_test)
+
 def full_scaler(data: pd.Series, separate: bool = False, pct: float = 0.9, feature_range:tuple  = (0, 1)):
   """
   Toma una serie de tiempo, la divide y escala la primera parte con MinMaxScaler, 
@@ -117,3 +124,22 @@ def split_sequence(sequence: np.ndarray, n_steps: int) -> tp.Tuple[np.ndarray, n
         X.append(seq_x)
         y.append(seq_y)
     return(np.array(X), np.array(y))
+
+def train_test(data: np.ndarray, p: float, validation:bool = False) -> tp.Tuple[np.ndarray, np.ndarray]:
+    """
+    Toma un conjunto de datos (data) y un parámetro (p)  entre 0 y 1.
+    Divide los datos, tomando el 100p% de los datos para
+    entrenamiento y el resto para prueba.
+    Devuelve una tupla con dos arrays, (train y test).
+    Si validation is True, toma del conjunto de entrenamiento una
+    cantidad de datos igual a la longitud del conjunto de prueba para validación.
+    Devuelve train, val y test
+    """
+    train = data[:int(len(data)*p)] #datos desde el 0 hasta el (100p)%
+    test = data[int(len(data)*p):] #resto de los datos
+    if validation:
+       total_train_len = len(train)
+       len_test = len(test)
+       train_len = total_train_len-len_test
+       train, val = train[:train_len], train[train_len:]
+    return (train, val, test) if validation else (train, test)

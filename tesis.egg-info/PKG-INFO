@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: tesis
+Version: 0.0.0
+Summary: Tesis utilities package (editable install)
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown

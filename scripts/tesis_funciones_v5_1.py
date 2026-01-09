@@ -1,6 +1,3 @@
-
-
-
 import typing as tp
 import pandas as pd
 import numpy as np
@@ -12,61 +9,7 @@ import statsmodels.api as sm
 from statsmodels.tsa.stattools import coint #ENGLE-GRANGER
 import seaborn as sns
 
-def color_complementario(hex_code: str)-> str:
-    """
-    Toma el código hexadecimal de un color
-    y devuelve el código hexadecimal del color complementario.
-    """
 
-    hex_code = hex_code.lstrip('#')
-
-    # Convierte el código hex a componentes RGB
-    r = int(hex_code[0:2], 16)
-    g = int(hex_code[2:4], 16)
-    b = int(hex_code[4:6], 16)
-
-    # Calcula el complementario
-    comp_r = 255 - r
-    comp_g = 255 - g
-    comp_b = 255 - b
-
-    # Convierte de nuevo a formato hexadecimal
-    return "#{:02X}{:02X}{:02X}".format(comp_r, comp_g, comp_b)
-
-import colorsys
-
-def hex_to_rgb(hex_color):
-    """Convierte un color hex (#RRGGBB) a una tupla RGB normalizada (0 a 1)."""
-    hex_color = hex_color.lstrip('#')
-    r, g, b = [int(hex_color[i:i+2], 16)/255.0 for i in (0, 2, 4)]
-    return r, g, b
-
-def rgb_to_hex(r, g, b):
-    """Convierte un color RGB normalizado (0 a 1) a formato hex (#RRGGBB)."""
-    return '#{:02X}{:02X}{:02X}'.format(int(r*255), int(g*255), int(b*255))
-
-def generar_paleta(hex_base):
-    r, g, b = hex_to_rgb(hex_base)
-    h, l, s = colorsys.rgb_to_hls(r, g, b)
-
-    # Colores análogos: hue +/- 30 grados (30/360 = 1/12)
-    delta_h = 1/12.0
-
-    # 1. Contraste: mismo hue, menos lightness, más saturación
-    contraste = colorsys.hls_to_rgb(h, max(0, l - 0.2), min(1, s + 0.2))
-
-    # 2. Análogo hacia la izquierda (verde)
-    analog_izq = colorsys.hls_to_rgb((h - delta_h) % 1.0, l, s)
-
-    # 3. Análogo hacia la derecha (azul)
-    analog_der = colorsys.hls_to_rgb((h + delta_h) % 1.0, l, s)
-
-    return {
-        'base': hex_base.upper(),
-        'contraste': rgb_to_hex(*contraste),
-        'analog_izq': rgb_to_hex(*analog_izq),
-        'analog_der': rgb_to_hex(*analog_der)
-    }
 
 
 #-----------------#
@@ -217,11 +160,13 @@ def minmax(s: pd.Series, feature_range = (0, 1)) -> pd.Series:
   scaled = scaler.fit_transform(s.values.reshape(-1, 1))
   nombre_base = s.name if s.name is not None else "sin_nombre"
   return pd.Series(scaled.flatten(), index = s.index, name = nombre_base) #+ "_mm")
+
 def invertir_escala(arreglo: np.array, extremos: list[float] = [0, 1]) -> np.array:
    """
    Esta función está pensada para invertir la transformación que hace MinMaxScaler, 
    pues en los notebooks no tenemos acceso al escalador para hacer scaler.inverse_transfor()
    hacer esta función me pareció la mejor opciíon para deshacer la escala en las predicciones 
+   cuando sea necesario, sin cambiar demasiado código.
 
    PARÁMETROS
     - arreglo: El arreglo que vamos a reescalar
@@ -394,7 +339,6 @@ def full_scaler(data: pd.Series, separate: bool = False, pct: float = 0.9, featu
   feature_range: Rango entre el que se escala la primera parte.
   """
   train_len = int(pct*len(data))
-  test_len = len(data) - train_len
   train_data = data.iloc[:train_len].values
   test_data = data.iloc[train_len:].values
 
@@ -621,7 +565,9 @@ def plot_the_TimeSeries(list_of_ts: list[TimeSeries], title: str = "Series de ti
   return
 default_xticks = [n+r"$_{test}$" for n in Precios.index]
 default_yticks = [n+r"$_{test}$" for n in Precios.index]
-def corr_compplot(PCC:np.array, DCC:np.array, Title_PCC: str, Title_DCC: str, xticks:list[str] = default_xticks, yticks:list[str] = default_yticks):
+
+def corr_compplot(PCC:np.array, DCC:np.array, Title_PCC: str, Title_DCC: str, xticks:list[str] = default_xticks, 
+                  yticks:list[str] = default_yticks):
 
   fig, axes = plt.subplots(nrows=1, ncols=2, figsize=(14.3, 5))
   sns.heatmap(PCC, cmap = 'Spectral', annot=True, vmin=-1, vmax=1, ax = axes[0])
@@ -636,18 +582,5 @@ def corr_compplot(PCC:np.array, DCC:np.array, Title_PCC: str, Title_DCC: str, xt
   plt.show()
 
 
-dict_colores = {
-    'cyan': '#00FFFF',
-    'blue': '#0000FF',
-    'teal': '#008080',
-    'purple': '#800080',
-    'royalblue': '#4169E1',
-    'red': '#FF0000',
-    'orangered': '#FF4500',
-    'gold': '#FFD700',
-    'crimson': '#DC143C',
-    'darkorange': '#FF8C00'
-}
 
-colores_complementarios = [color_complementario(dict_colores[color]) for color in colores]
 

@@ -1,6 +1,8 @@
+from . import utils
 from . import data_treatment as datat
 import pandas as pd
 import numpy as np
+from . import paths as pths
 
 class TimeSeries:
 
@@ -117,3 +119,7 @@ def make_df(series_list: list[TimeSeries], index, trans: str = None, **kwargs) -
         precios[serie.name] = serie
 
     return pd.DataFrame(precios, index = index).T
+ref_df = pd.read_csv(pths.CLEAN_DATA_DIR / "precios.csv", index_col=0)
+ref_time_series = TimeSeries(ref_df.iloc[0], "Referencia", "#000000")
+
+precios_time_series = [TimeSeries(ref_df.iloc[i], utils.nombres[i], utils.colores[i]) for i in range(len(utils.nombres))]
