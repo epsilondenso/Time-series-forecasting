@@ -281,6 +281,50 @@ def plot_pcc_dcc(pcc_matrix, dcc_matrix, annot: bool = True, title_pcc="PCC", ti
     plt.show()
     return fig, axes
 
+def plot_mean_by_bin(means_pcc: list[np.array], means_dcc:list[np.array], centers_pcc: np.array, centers_dcc: np.array, yerr_pcc:list[np.array],
+                      yerr_dcc: list[np.array], titles:list[str], ylabels: list[str], xlabels:list[str], 
+                      sup_title:str, pcc_style: dict, dcc_style: dict, y_min: float, y_max: float, **kwargs):
+
+    """
+    Grafica el promedio por bin de alguna métrica en función de los coeficientes de correlación PCC y DCC,
+    con barras de error, en una figura con múltiples subplots, está pensada para comparar Transfer Learning 
+    con y sin fine tunning, por lo que, por defecto, los prinmeros dos subplots comparten eje Y.
+    PARÁMETROS:
+    - means_pcc: Lista de arreglos con los promedios por bin para PCC.
+    - means_dcc: Lista de arreglos con los promedios por bin para DCC.
+    - centers_pcc: Arreglo con los centros de los bins para PCC.
+    - centers_dcc: Arreglo con los centros de los bins para DCC.
+    - yerr_pcc: Lista de arreglos con los errores para means_pcc.
+    - yerr_dcc: Lista de arreglos con los errores para means_dcc.
+    - titles: Lista de títulos para cada subplot.
+    - ylabels: Lista de etiquetas para el eje Y de cada subplot.
+    - xlabels: Lista de etiquetas para el eje X de cada subplot.
+    - sup_title: Título general para la figura.
+    - pcc_style: Diccionario con estilos para las barras de error de PCC.
+    - dcc_style: Diccionario con estilos para las barras de error de DCC.
+    - y_min, y_max: Límites para el eje Y de los dos primeros subplots.
+    - kwargs: Argumentos adicionales para plt.subplots (como figsize, nrows, ncols, etc.).
+    """
+
+    fig, axes = plt.subplots(**kwargs)
+    axes = axes.flatten()
+    if sup_title is not None:
+       plt.suptitle(sup_title, fontsize = 16.5)
+       
+    for i in range(len(axes)):
+        axes[i].plot(centers_pcc, means_pcc[i], alpha = 0.5, color = pcc_style["color"])
+        axes[i].plot(centers_dcc, means_dcc[i], alpha = 0.5, color = dcc_style["color"])
+        axes[i].errorbar(centers_pcc, means_pcc[i], yerr = yerr_pcc[i], **pcc_style)
+        axes[i].errorbar(centers_dcc, means_dcc[i], yerr = yerr_dcc[i], **dcc_style)
+        axes[i].set_ylabel(f"<{ylabels[i]}>", fontsize = 13.5)
+        axes[i].set_title(titles[i], fontsize = 15)
+        axes[i].set_xlabel(xlabels[i%3], fontsize = 13.5)
+        axes[i].legend(fontsize = 14)
+        if i < 2 :
+            axes[i].set_ylim(y_min, y_max)
+        if i in [1, 4]:
+          axes[i].set_yticks([])
+
 colores = [
     '#00FFFF',  # cyan
     '#0000FF',  # blue
