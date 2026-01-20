@@ -217,6 +217,15 @@ las métricas más bajas. Las curvas de entrenamiento correspondientes pueden co
     \label{fig:train_curves}
 \end{figure}
 
+\begin{figure}[H]
+    \centering
+    
+
+    \includegraphics[width = \linewidth]{fig_results/predict_univ_val_bs32.png}
+    \caption{Predicicones de la arquitectura univariada, para cada serie se entrenó uun modelo. Las series de tiempo de datos reales y predicciones se exhiben junto a sus respectivas gráficas de dispersión (Datos reales vs Predicciones)\\
+    \rule{\linewidth}{0.5 pt}}
+    \label{fig:test_pred_real_vs}
+\end{figure}
 
 Si bien la forma usual de implementar una parada temprana en el entrenamiento es monitorear la 
 función de pérdida evaluada en el conjunto de validación y no en el de entrenamiento, optar por la 
@@ -248,17 +257,8 @@ logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:
     \end{minipage}
 \end{figure}
 \end{comment}
-En el contexto del \textit{Transfer learning}, existe la técnica del \textit{Fine Tunning} o \textit{Refinamiento}, la cual consiste en aprovechar lo "aprenndido" por un modelo previamente entrenado para trabajar con un dataset distinto o realizar una tarea más específica, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0; dicha técnica fue utilizada para evaluar la intervención de los coeficientes de correlación en la predicción de los modelos, en dicho \textit{Refinamiento}, para evitar sobreajuste, la parada temprana se implementó para monitorear la función de pérdida evaluada en el conjunto de validación. Las curvas de entrenamiento correspondienrtes se adjuntan en la figuras \ref{fig: ft_ib} y \ref{fig: ft_cm}
+En el contexto del \textit{Transfer learning}, existe la técnica del \textit{Fine Tunning} o \textit{Refinamiento}, la cual consiste en aprovechar lo "aprenndido" por un modelo previamente entrenado para trabajar con un dataset distinto o realizar una tarea más específica, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0; dicha técnica fue utilizada para evaluar la intervención de los coeficientes de correlación en la predicción de los modelos, en dicho \textit{Refinamiento}, para evitar sobreajuste, la parada temprana se implementó para monitorear la función de pérdida evaluada en el conjunto de validación. 
 
-\begin{figure}[H]
-    \centering
-    
-
-    \includegraphics[width = \linewidth]{fig_results/predict_univ_val_bs32.png}
-    \caption{Predicicones de la arquitectura univariada, para cada serie se entrenó uun modelo. Las series de tiempo de datos reales y predicciones se exhiben junto a sus respectivas gráficas de dispersión (Datos reales vs Predicciones)\\
-    \rule{\linewidth}{0.5 pt}}
-    \label{fig:test_pred_real_vs}
-\end{figure}
 
 En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los datos en las series de criptomonedas están incompletos, por lo menos en los conjuntos de entrenamiento, pues no hay datos que predecir en las regiones intermedias de los ejes X y , como consecuencia, las predicciones para los datos mayores son peores comparadas con las de los datos menores. Para tener un mejor panorama de lo anterior, se anexan las gráficas de dispersión de las predicciones en el \textit{Transfer learning}
 
@@ -302,42 +302,24 @@ En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los dato
     \label{fig:scatter_doge_usdt}
 \end{figure}
 \clearpage
-En las figuras \ref{fig:scatter_nikkei_sp500},se observa que, en todos los casos existe una fuerte correlación lineal entre datos reales y predicciones, además, el fine Tunning acerca los gráficos de dispersión a la identidad, sobre todo en modelos en principio entrenados con criptomonedas. Lo anterior se confirma al observar las figura \ref{fig: pcc_true_pred} y \ref{fig: dcc_true_pred}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/pcc_true_pred.png}
-    \caption{Coeficientes de correlación de Pearson (Datos reales y predicciones) en el transfer learning.}
-    \label{fig: pcc_true_pred}
+En las figuras \ref{fig:scatter_nikkei_sp500} a \ref{fig:scatter_doge_usdt}, se observa que, en todos los casos existe una fuerte correlación lineal entre datos reales y predicciones, además, el fine Tunning acerca los gráficos de dispersión a la identidad, sobre todo en modelos en principio entrenados con criptomonedas. 
+
+Para estudiar las diferencias entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de las matrices de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, y se comparan las métricas MSE y $R^2$ mediante sus promedios por intervalo, asignando barras de error dadas por la ecuación \ref{eq:barra_error}, dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
+
+\begin{equation}
+    SEM = \frac{\sigma_i}{\sqrt{N}}
+    \label{eq:barra_error}
+\end{equation}
+Donde $\sigma_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo, $N$ es el número de muestras en dicho intervalo y las siglas en inglés, $SEM$, hacen referencia añ error estándar en la media (Standard Error of the Mean).\\
+\begin{figure}[H] 
+    \centering 
+    \subfigure[]
+{\includegraphics[width=\linewidth]{fig_results/mse_by_bin.png}} 
+    \subfigure[]
+{\includegraphics[width=\linewidth]{fig_results/r2_by_bin.png}}
+\caption{Comparación de \textbf{a}: MSE y \textbf{b}: $R^2$ promedio por intervalo de coeficiente de correlación,
+entre modelos con y sin \textit{Fine Tunning}.} 
+\label{fig:mse_con_sin_fine_tunning} 
+
 \end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/dcc_true_pred.png}
-    \caption{Coeficientes de correlación de Distancia (Datos reales y predicciones) en el transfer learning.}
-    \label{fig: dcc_true_pred}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/mse_true_pred.png}
-    \caption{MSE (Datos reales y predicciones) en el transfer learning}
-    \label{fig: mse_true_pred}
-\end{figure}
-
-Para estudiar el papel de las correlaciones, lineales y no lineales entre series, mostradas en la figura \ref{fig:matrices_corr}, se realizó un ajuste lineal de la forma $y = mx + b$ usando los datos reales como variable independiente y las predicciones como variable dependiente. La pendiente y la ordenada al origen de cada ajuste, se grafican en función de dichos coeficientes de correlación en la figura \ref{fig: slopes}, en la cual se observa que los parámetros se acercan a lo ideal conforme aumenta el coeficiente de correlación (Lo ideal es $m = 1$ y $b = 0$), sin embargo, las regiones con coeficientes de correlación altos están menos pobladas que aquellas donde dichos coeficientes son más bajos, por lo que se dividieron los arreglos de coeficientes de correalción en 5 intervalos y se calculó el promedio de cada parámetro en cada intervalo, resultango las gráficas de la figura \ref{fig: prom por bin}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/reg_lin_unificada.png}
-    \caption{Parametros de los ajustes lineales en función de los coeficientes de correlación. En la fila superior se muestran las pendientes: $m_1$ para las pendientes sin fine Tunning y $m_2$ para aquellas con fine tuning. De igual forma, en la fila inferior se exponen las ordenadas al origen de cada ajuste lineal. La columna de la derecha muestra el cambio entre parámetros al hacer fine Tunning en función del coeficiente de correlación.}
-    \label{fig: slopes}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/mean_by_bin.png}
-    \caption{Promedio de los paramátros según el intervalo al que pertenecen los correspondientes coeficientes de correlación}
-    \label{fig: prom por bin}
-\end{figure}
-
