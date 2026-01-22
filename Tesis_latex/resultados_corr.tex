@@ -305,13 +305,13 @@ En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los dato
 
 En las figuras \ref{fig:scatter_nikkei_sp500} a \ref{fig:scatter_doge_usdt}, se observa que, en todos los casos existe una fuerte correlación lineal entre datos reales y predicciones, además, el fine Tunning acerca los gráficos de dispersión a la identidad, sobre todo en modelos en principio entrenados con criptomonedas. 
 
-Para estudiar las diferencias entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de las matrices de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, y se comparan las métricas MSE y $R^2$ mediante sus promedios por intervalo, asignando barras de error dadas por la ecuación \ref{eq:barra_error}, dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
+Para estudiar las diferencias entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, y se compararon las métricas MSE y $R^2$ mediante sus promedios por intervalo, asignando barras de error dadas por la ecuación \ref{eq:barra_error}, dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
 
 \begin{equation}
-    SEM = \frac{\sigma_i}{\sqrt{N}}
+    SEM = \frac{\sigma_i}{\sqrt{N_i}}
     \label{eq:barra_error}
 \end{equation}
-Donde $\sigma_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo, $N$ es el número de muestras en dicho intervalo y las siglas en inglés, $SEM$, hacen referencia añ error estándar en la media (Standard Error of the Mean).\\
+Donde $\sigma_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo, $N_i$ es el número de muestras en dicho intervalo y las siglas en inglés, $SEM$, hacen referencia añ error estándar en la media (Standard Error of the Mean).\\      
 \begin{figure}[H] 
     \centering 
     \subfigure[]
