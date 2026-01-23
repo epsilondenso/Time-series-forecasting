@@ -1,4 +1,18 @@
-\newpage
+El Coeficiente de correlación de Distancia (DCC, por sus siglas en inglés), es una medida de la dependencia entre
+dos variables aleatorias. A diferencia del Coeficiente de Correlación de Pearson, el DCC es sensible a relaciones 
+no lineales entre variables, más aún, dicho coeficiente se anula si y solo si las variables son independientes \cite{szekely2007measuring}. Lo anterior en contraste con el PCC, que puede ser igual a cero incluso cuando las variables son dependientes.\\
+El coeficiente de correlación de distancia entre dos variables aleatorias se define como:
+\\
+\\
+$$
+  DCC(X,Y) = \frac{dCov(X,Y)}{\sqrt{dVar(X)dVar(Y)}}
+$$
+Donde $dCov(X, Y)$ es la covarianza de distancia entre $X$ y $Y$, dada por:
+\begin{equation}
+    dCov(X,Y) = E[\|X-X'\|\|Y-Y'\|] + E[\|X-X'\|]E[\|Y-Y'\|] - 2E[\|X-X'\|\|Y-Y''\|]
+\end{equation}
+Donde $(X', Y')$ y $(X'', Y'')$ son copias independientes e idénticamente distribuidas de $(X, Y)$, y $\|\cdot\|$ denota la norma euclidiana y, como es de esperarse, $dVar(X) = dCov(X,X)$.\\
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{fig_results/ilustrative_correlation.png}

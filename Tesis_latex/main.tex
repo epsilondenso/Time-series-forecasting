@@ -13,6 +13,8 @@
 \usepackage{float}
 \usepackage{verbatim}
 \usepackage{subcaption}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{referencias.bib}
 % Cambio 2: usar enumitem para controlar espaciado
 %\setlist[itemize]{itemsep=0pt}
 %\setlist[enumerate]{itemsep=0pt}
@@ -233,7 +235,7 @@ Pese a no ser una prueba rigurosa , observar los histogramas da nociones sobre l
 
 \chapter{Conclusiones}
 
-\bibliographystyle{plain}
-\bibliography{bibliography}
+\printbibliography
+%\bibliography{bibliography}
 
 \end{document}
