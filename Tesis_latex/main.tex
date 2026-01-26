@@ -15,12 +15,13 @@
 \usepackage{subcaption}
 \usepackage[backend=biber,style=numeric]{biblatex}
 \addbibresource{referencias.bib}
+\usepackage{dsfont}
 % Cambio 2: usar enumitem para controlar espaciado
 %\setlist[itemize]{itemsep=0pt}
 %\setlist[enumerate]{itemsep=0pt}
 
 % Cambio 4: comentar esta línea (modifica espaciado global)
-%\renewcommand{\baselinestretch}{1.15}
+\renewcommand{\baselinestretch}{1.15}
 
 \providecommand{\abs}[1]{\lvert#1\rvert}
 
@@ -84,7 +85,7 @@
 \end{minipage}
 \end{titlepage}
 }
-
+\nocite{*}
 \begin{document}
 
 \maketitle
@@ -155,7 +156,6 @@ Esta tesis es resultado de mi propio trabajo y no incluye nada que sea el result
 \chapter{Marco Teórico}
 \subsection{PCC}
 \subsection{DCC}
-\newpage
 \input{distance_corr}
 \section{Cointegración}
 \section{Redes LSTM}

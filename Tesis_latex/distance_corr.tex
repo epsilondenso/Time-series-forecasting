@@ -4,18 +4,53 @@ no lineales entre variables, más aún, dicho coeficiente se anula si y solo si 
 El coeficiente de correlación de distancia entre dos variables aleatorias se define como:
 \\
 \\
-$$
-  DCC(X,Y) = \frac{dCov(X,Y)}{\sqrt{dVar(X)dVar(Y)}}
-$$
-Donde $dCov(X, Y)$ es la covarianza de distancia entre $X$ y $Y$, dada por:
 \begin{equation}
-    dCov(X,Y) = E[\|X-X'\|\|Y-Y'\|] + E[\|X-X'\|]E[\|Y-Y'\|] - 2E[\|X-X'\|\|Y-Y''\|]
+  DCC(X,Y) = \frac{dCov(X,Y)}{\sqrt{dVar(X)dVar(Y)}}
 \end{equation}
-Donde $(X', Y')$ y $(X'', Y'')$ son copias independientes e idénticamente distribuidas de $(X, Y)$, y $\|\cdot\|$ denota la norma euclidiana y, como es de esperarse, $dVar(X) = dCov(X,X)$.\\
+
+Donde $dCov(X, Y)$ es la covarianza de distancia entre $X$ y $Y$, dada por:
+
+\begin{equation}
+    dCov(X,Y) = E[|X-X'||Y-Y'|] + E[|X-X'|]E[|Y-Y'|] - 2E[|X-X'||Y-Y''|]
+\end{equation}
+
+Donde $(X', Y')$ y $(X'', Y'')$ son copias independientes e idénticamente distribuidas de $(X, Y)$, $\|\cdot\|$ denota la norma euclidiana y, como es de esperarse, $dVar(X) = dCov(X,X)$.\\
+La forma empírica (muestral) de calcular $dCov(X, Y)$ es mediante matrices de distancia doblemente centradas, esto es, si $\{X_1, X_2, \dots, X_T \}$ es una muestra con $T$ realizaciones de la variable aleatoria $X$, entonces definimos su matriz de distancias dos a dos:
+
+\[
+a_{ij} = |X_i - X_j|
+\]
+
+Tomamos el promedio general y los promedios por fila y por columna de $a_{ij}$:
+
+\[
+\bar{a} = \frac{1}{T^2}\sum_{i, j = 1}^{T}a_{ij}
+\]
+
+\[
+\bar{a}_{i\cdot} = \frac{1}{T}\sum_{j = 1}^{T}a_{ij}
+\]
+
+\[
+\bar{a}_{\cdot j} = \frac{1}{T}\sum_{i = 1}^{T}a_{ij}
+\]
+Luego la matriz de distancias dóblemente centrada $A_{ij}$ está dada por:
+
+\[
+A_{ij} = a_{ij} - \bar{a}_{i\cdot} - \bar{a}_{\cdot j} + \bar{a}
+\]
+
+Si análogamente hacemos $b_{ij} = |Y_i - Y_j|$, obtenemos:
+
+\begin{equation}
+    dCov(X, Y) = \frac{1}{T^2}\sum_{i, j = 1}^{T}A_{ij}B_{ij}
+    \label{eq:dcov}
+\end{equation}
+
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{fig_results/ilustrative_correlation.png}
-    \caption{Ilustración de la correlación entre dos series temporales.\\\rule{\linewidth}{0.5pt}}
+    \caption{Ejemplos sintéticos generados a partir de simulaciones aleatorias a las que se aplicaron transformaciones no lineales, con el objetivo de ilustrar situaciones en las que el coeficiente de correlación de Pearson y el coeficiente de correlación de distancia difieren.\\\rule{\linewidth}{0.5pt}}
     \label{fig: ilustrative corr}
 \end{figure}
