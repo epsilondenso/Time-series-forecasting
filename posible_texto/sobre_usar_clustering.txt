@@ -1,0 +1,3 @@
+Aunque es posible identificar grupos de activos mediante técnicas de clustering, en este trabajo se prioriza un enfoque 
+continuo basado en medidas de dependencia, ya que permite relacionar de forma directa la estructura estadística entre series 
+con el desempeño de modelos predictivos, sin introducir particiones discretas adicionales.

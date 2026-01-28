@@ -82,7 +82,7 @@ resultando las combinaciones lineales estacionarias mostradas en la figura \ref{
 Algo que llama la atención en la figura \ref{fig:parejas_joh} es que las pruebas no arrojan las 
 mismas parejas, la figura \ref{fig:comp_cl} expone a las parejas que son cointegradas bajo ambos 
 análisis, además, en ella se observa que en ambos casos las C.L. (Combinaciones Lineales) exhiben 
-fluctuaciones muy similares. 
+fluctuaciones muy similares, salvo, búrdamente hablando, una traslación. 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{fig_results/comp_compartidas.png}
@@ -163,8 +163,8 @@ La elección de dos capas LSTM apiladas en lugar de una sola, mejora la capacida
 patrones más complejos en las series. La capa de Dropout incorporada actúa como un mecanismo de 
 regularización que reduce el riesgo de sobreajuste al evitar que el modelo dependa en exceso de ciertas 
 conexiones. Posteriormente, se incluye una capa densa intermedia de 32 neuronas, cuya función, además de 
-reducir progresivamente la dimensión de la representación generada por las LSTM, introduce una 
-transformación no lineal adicional que facilita la combinación de las características más relevantes 
+reducir progresivamente la dimensión de la representación generada por las capas LSTM, introduce una 
+transformación no lineal adicional que introduce aumenta la complejidad del resultado, 
 antes de llegar a la capa de salida, cuya única neurona proporciona la predicción final.\\
 Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, utilizando un batch size de 
 32 y un máximo de 90 épocas. El entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
@@ -176,7 +176,7 @@ A modo de análisis cualitativo de las diferentes condiciones de entrenamiento y
 interacción con los coeficientes de correlación entre las series, se hizo 
 \textit{Transfer learning}, es decir usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
 se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$; 
-las métricas de dichas predicciones se comparan con el coeficiente de correlación de Pearson y de Distancia en la 
+las métricas de dichas predicciones se comparan con el respectivo coeficiente de correlación de Pearson y de Distancia en la 
 figura \ref{fig:scatter_cc_mse}.\\ En dicha figura, se observa que, pese a no haber una
  dependencia clara y determinista entre el coeficiente de correlación y la métrica de las
   predicciones (MSE), sí existe una tendencia evidente de dicha métrica a disminuir conforme 
@@ -212,7 +212,7 @@ las métricas más bajas. Las curvas de entrenamiento correspondientes pueden co
     \centering
     
    \includegraphics[width = \linewidth]{fig_results/train_curves_val_b32.png}
-    \caption{Curvas de entrenamiento usando los conjuntos de validación, con batch size = 32. En La parada temprana está implementada de tal forma que la época en la cual la función de pérdida alcanza el mínimo, determina los pesos finales del modelo; dicha época se ilustra con una línea vertical en cada gráfica. Por otro lado, en la primera y tercera columna la escala es logarítmica, pues permite observar mejor las fluctuaciones en la función de pérdida evaluada en los conjuntos de validación.\\
+    \caption{Curvas de entrenamiento usando los conjuntos de validación, con batch size = 32. En La parada temprana está implementada de tal forma que la época en la cual la función de pérdida alcanza el mínimo, determina los pesos finales del modelo; se hace énfasis en dicha época con una línea vertical en cada gráfica. Por otro lado, en la primera y tercera columna la escala es logarítmica, pues permite observar mejor las fluctuaciones en la función de pérdida evaluada en los conjuntos de validación.\\
     \rule{\linewidth}{0.5 pt}}
     \label{fig:train_curves}
 \end{figure}
@@ -303,9 +303,9 @@ En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los dato
 \end{figure}
 \clearpage
 
-En las figuras \ref{fig:scatter_nikkei_sp500} a \ref{fig:scatter_doge_usdt}, se observa que, en todos los casos existe una fuerte correlación lineal entre datos reales y predicciones, además, el fine Tunning acerca los gráficos de dispersión a la identidad, sobre todo en modelos en principio entrenados con criptomonedas. 
+En las figuras \ref{fig:scatter_nikkei_sp500} a \ref{fig:scatter_doge_usdt}, se observa que, en todos los casos existe una fuerte correlación lineal entre datos reales y predicciones, además, el fine Tunning acerca los gráficos de dispersión a la identidad, dicho cambio es notable sobre todo en modelos en principio entrenados con criptomonedas. 
 
-Para estudiar las diferencias entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, y se compararon las métricas MSE y $R^2$ mediante sus promedios por intervalo, asignando barras de error dadas por la ecuación \ref{eq:barra_error}, dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
+Para estudiar más cuántitativamente las diferencias entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, y se compararon las métricas MSE y $R^2$ mediante sus promedios por intervalo, asignando barras de error dadas por la ecuación \ref{eq:barra_error}, dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
 
 \begin{equation}
     SEM = \frac{\sigma_i}{\sqrt{N_i}}

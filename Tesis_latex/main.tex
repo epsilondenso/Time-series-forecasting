@@ -1,5 +1,5 @@
 \documentclass{report}
-
+\usepackage[spanish,mexico, es-nodecimaldot]{babel}   
 \usepackage[a4paper, top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
 \usepackage{enumerate}
 \usepackage{stackrel}
@@ -183,10 +183,10 @@ Se usaron 10 series de tiempo correspondientes a precios de cierre ajustados de 
 \label{eq:minmax}
 \end{equation}
 Donde $x_t$ es el valor de $X$ a tiempo $t$.
-Es decir, se reescalaron los precios para que todos estén entre 0 y 1, lo que además permite comparar las fluctuaciones de cada serie en una misma gráfica (ver figura \ref{fig:minmax}).\\
+Es decir, se reescalaron los precios para que todos estén entre 0 y 1, lo que además permite comparar las fluctuaciones de cada serie en una misma gráfica, similar a usar rendimientos normales, pero sin garanticar estacionareidad en la serie transformada (ver figura \ref{fig:minmax}).\\
 Para calcular el coeficiente de correlación de Pearson, no basta con tener una escala comparable, es necesario que las series sean estacionarias; para ello, se obtienen los rendimientos normales y logarítmicos a partir de los precios de cierre ajustados de cada activo, mismos que se muestran en la figura \ref{fig:rendimientos}.\\
-Finalmente, en la figura \ref{fig:histogramas} se encuentra una comparación entre los histogramas de precios, precios reescalados y los dos rendimientos para cada activo.\\
-Pese a no ser una prueba rigurosa , observar los histogramas da nociones sobre la estacionareidad de cada serie, siendo las de los dos tipos de rendimientos, las más estrechas y centradas en un solo valor, indicando media constante. Nótese que con USDT, los histogramas de precios y rendimientos son muy parecidos entre sí, dando pistas sobre propiedades que serán importantes en análisis posteriores.
+Finalmente, en la figura \ref{fig:histogramas} se encuentra una comparación entre los histogramas de precios, precios reescalados y los dos tipos de rendimientos mencionados anteriormente para cada activo.\\
+Pese a no ser una prueba rigurosa , observar los histogramas da nociones sobre la estacionareidad de cada serie, siendo los de los dos tipos de rendimientos, las más estrechas y centradas en un solo valor, indicando media constante. Nótese que con USDT, los histogramas de precios y rendimientos son muy parecidos entre sí, dando pistas sobre propiedades que serán importantes en análisis posteriores.
  \begin{figure}[H]
     \centering    
     \subfigure[]{\includegraphics[width=0.95\linewidth]{fig_results/precios_index.png}}

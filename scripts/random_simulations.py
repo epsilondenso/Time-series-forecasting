@@ -1,6 +1,7 @@
 import random
 import numpy as np
 #Realizacion del proceso M_k para compañías en una misma rama
+
 def simulate_random_returns(kappa_b: int = 1, p_b: float = 9/10, T: int = 500) -> np.ndarray:
     
     """Simula el proceso M_k(t) para kappa_b compañías en una misma rama durante T períodos de tiempo."""
