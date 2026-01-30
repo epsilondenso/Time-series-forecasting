@@ -16,6 +16,7 @@
 \usepackage[backend=biber,style=numeric]{biblatex}
 \addbibresource{referencias.bib}
 \usepackage{dsfont}
+\usepackage{booktabs}
 % Cambio 2: usar enumitem para controlar espaciado
 %\setlist[itemize]{itemsep=0pt}
 %\setlist[enumerate]{itemsep=0pt}
@@ -153,8 +154,9 @@ Esta tesis es resultado de mi propio trabajo y no incluye nada que sea el result
 
 \tableofcontents
 
-\chapter{Marco Teórico}
+\chapter{Introducción}
 \subsection{PCC}
+\input{pearson_corr.tex}
 \subsection{DCC}
 \input{distance_corr}
 \section{Cointegración}

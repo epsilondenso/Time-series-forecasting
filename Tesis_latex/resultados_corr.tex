@@ -140,20 +140,20 @@ figura \ref{fig:matrices_corr} donde se considera todo el horizonte temporal.
 Las red neuronal univariada de salida única consta de 5 capas, las cuales se describen en la tabla  \ref{tab:arch_uni} 
 \begin{table}[H]
     \centering
-    \begin{tabular}{|c|c|c|c|c|}
-        \hline
+    \begin{tabular}{|c c c c c|}
+        \toprule
          No. & Capa & Neuronas & Activación & Desactivación \\
-         \hline
-         1 & LSTM & 64 & Tanh\\
-         \hline
-         2 & LSTM & 64 & Tanh\\
-         \hline
-         3 & Dropout & & & 0.1\\
-         \hline
-         4 & Dense & 32 & Tanh\\
-         \hline
-         5 & Dense & 1 & Tanh\\
-         \hline
+         \midrule
+         1 & LSTM & 64 & Tanh & No aplica\\
+        
+         2 & LSTM & 64 & Tanh & No aplica\\
+        
+         3 & Dropout & No aplica & No aplica & 0.1\\
+         
+         4 & Dense & 32 & Tanh & No aplica\\
+         
+         5 & Dense & 1 & Tanh & No aplica\\
+         \bottomrule
     \end{tabular}
     \caption{Arquitectura de la red neuronal univariada de salida única. La capa 3 sirve como regularización 
     para evitar el sobreajuste.}
@@ -311,6 +311,7 @@ Para estudiar más cuántitativamente las diferencias entre usar o no \textit{Fi
     SEM = \frac{\sigma_i}{\sqrt{N_i}}
     \label{eq:barra_error}
 \end{equation}
+
 Donde $\sigma_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo, $N_i$ es el número de muestras en dicho intervalo y las siglas en inglés, $SEM$, hacen referencia añ error estándar en la media (Standard Error of the Mean).\\      
 \begin{figure}[H] 
     \centering 
@@ -318,8 +319,8 @@ Donde $\sigma_i$ es la desviación estándar de las métricas dentro del interva
 {\includegraphics[width=\linewidth]{fig_results/mse_by_bin.png}} 
     \subfigure[]
 {\includegraphics[width=\linewidth]{fig_results/r2_by_bin.png}}
-\caption{Comparación de \textbf{a}: MSE y \textbf{b}: $R^2$ promedio por intervalo de coeficiente de correlación,
+\caption{Comparación de \textbf{(a)}: MSE y \textbf{(b)}: $R^2$ promedio por intervalo de coeficiente de correlación,
 entre modelos con y sin \textit{Fine Tunning}.} 
 \label{fig:mse_con_sin_fine_tunning} 
-
 \end{figure}
+De acuerdo con la figura anterior, la dependecia del desempeño del modelo y el coeficiente de corralecaión, existe fuertemente si no se hace \textit{Fine Tunning}, y no parece distinguir entre PCC Y DCC, pues ambas curvas son muy similares en el caso de $R^2$, en cuanto a $MSE$ no hay un patrón concreto para DCC, para PCC sí parece haber una tendencia de la métrica a disminuir conforme aumenta el coeficiente de correlación, pese a tener repuntes en el primer y cuarto intervalos. Al hacer  \textit{Fine Tunning}, los promedios de ambas métricas son aproximadamente constantes, eliminando la dependencia del coeficiente de correlación.
