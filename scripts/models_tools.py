@@ -11,7 +11,7 @@ import os
 import tensorflow as tf
 from . import time_series as ts
 from . import data_treatment as datat
-
+from keras.models import Model
 SEED = 42
 
 # Semillas globales
@@ -68,8 +68,10 @@ def get_train_test_TimeSeries(listed_TimeSeries:list[ts.TimeSeries], listed_colo
   train_time_series = []
   val_time_series = []
   test_time_series = []
+  minmaxes = []
   for i in range(len(listed_TimeSeries)):
     trains, val, test = datat.train_test(listed_TimeSeries[i].data.values, pct, validation=True)
+    
     train, test = datat.scaler(trains, test)
     trains, val = datat.scaler(trains, val)
 
@@ -156,3 +158,25 @@ def get_the_errors(listed_real_data: list[np.ndarray], listed_predictions: list[
   for i in range(len(listed_predictions)):
     training_mse.append(mean_squared_error(listed_real_data[i], listed_predictions[i]))
   return pd.DataFrame(training_mse, **kwargs )
+
+def recursive_predictions(model: Model, input_sequence: np.array) -> np.array:
+    
+    """
+    Toma un modelo y lo usa para hacer predicciones de la forma:
+    Pred_t = f(Pred_{t-1}, Pred_{t-2}, ... , Pred_{t-n_steps})
+    La primera predicción se basa en los primeros n_steps elementos de input_sequence,
+    la segunda en [input_sequence[1], .., input_sequence[n_steps-2], pred_0], hasta que eventualmente 
+    la predicción actual se hace solo sobre predicciones pasadas, la cantidad de predicciones es igual a 
+    input_sequence.shape[0]
+    """
+    
+    predictions = []
+    current_input = input_sequence.copy()    
+    n_predictions = current_input.shape[0]
+    n_steps = current_input.shape[1]
+    for _ in range(n_predictions):
+        pred = model.predict(current_input[0].reshape(1, n_steps, 1), verbose=0)
+        predictions.append(pred[0, 0])
+        current_input = np.roll(current_input, -1)
+        current_input[-1] = pred
+    return np.array(predictions) 

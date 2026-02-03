@@ -3,6 +3,21 @@ import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 import typing as tp
 
+def normalize_matrix(matrix: np.array) -> tuple[np.array]:
+    """
+    Resta el promedio y divide cada fila de un array en tre su desviavión estándar,
+    devuelve el array transfomado
+    """
+    normalized = matrix.copy()
+    means = np.zeros(matrix.shape[0])
+    stds = means.copy()
+    for stock in range(matrix.shape[0]):
+        means[stock] = matrix[stock].mean()
+        stds[stock]= matrix[stock].std()
+        normalized[stock] = (matrix[stock] - means[stock])/stds[stock]
+        
+    return (normalized, means, stds)
+
 def nreturns(s: pd.Series) -> pd.Series:
   """
   Toma una serie de tiempo y devuelve una serie con los

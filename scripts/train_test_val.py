@@ -20,8 +20,8 @@ len_val = len_test
 len_train = len_train - len_val                                                                                                                                                           
 
 
-train_time_series, val_time_series, test_time_series = get_train_test_TimeSeries(ts.precios_time_series, utils.colores)
-ref_train_time_series, ref_val_time_series,  ref_test_time_series = get_train_test_TimeSeries(ts.precios_time_series, utils.colores)
+train_time_series, val_time_series, test_time_series= get_train_test_TimeSeries(ts.precios_time_series, utils.colores)
+ref_train_time_series, ref_val_time_series,  ref_test_time_series= get_train_test_TimeSeries(ts.precios_time_series, utils.colores)
 
 for i in range(10):
   train_time_series[i].name = train_time_series[i].name[:-len("_trn")]
