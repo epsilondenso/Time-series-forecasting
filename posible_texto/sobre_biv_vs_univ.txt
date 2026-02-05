@@ -1,0 +1,3 @@
+“La Fig. X muestra la diferencia entre el error de modelos univariados y bivariados como función del coeficiente de correlación entre series. No se observa una relación monótona entre correlación y mejora predictiva, y en varios casos la inclusión de una segunda serie conduce a un deterioro del desempeño. Esto indica que la presencia de dependencia estadística, medida mediante PCC o DCC, no es suficiente para garantizar una ganancia en modelos bivariados.”
+
+Las conclusiones de este trabajo no pretenden ser universales, sino ilustrar que, incluso en presencia de correlaciones moderadas, la extensión a modelos multivariados no garantiza una mejora predictiva cuando se mantiene fija la capacidad del modelo y el esquema de entrenamiento.

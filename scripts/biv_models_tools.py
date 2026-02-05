@@ -1,9 +1,13 @@
 import numpy as np
+from typing import Callable
+from sklearn.metrics import mean_squared_error
 from . import utils
 from itertools import combinations
+from . import train_test_val as ttv
 
 dict_parejas = {f"{utils.nombres[i]} y {utils.nombres[j]}": (i, j)
                 for i, j in combinations(range(len(utils.nombres)), 2)}
+
 
 def make_bivariate_x_sequence(x_0: np.array, x_1:np.array) -> np.array:
     """
@@ -52,3 +56,32 @@ def get_rows_columns(list_of_tuples_with_indices: list[tuple]) -> tuple[list[int
     column_index = [i[1] for i in list_of_tuples_with_indices]
     
     return (row_index, column_index)
+
+def get_vec_error(biv_y_true: np.array, biv_y_pred: np.array, 
+                      err_func: Callable = mean_squared_error) -> np.array:
+
+    """
+    Función pensada para calcular el error vectorial entre y_true & y_pred en los
+    modelos bivariados
+    """
+    vec_error = np.zeros(biv_y_true.shape[1])
+
+    for i in range(biv_y_true.shape[1]):
+        vec_error[i] = err_func(biv_y_true[:, i], biv_y_pred[:, i])
+    return vec_error
+
+
+parejas_ib = []
+parejas_cripto = []
+parejas_mixtas = []
+for pareja in dict_parejas:
+    index_pareja = dict_parejas[pareja]
+    tipo = tipo_pareja(index_pareja)
+    if tipo == "índices bursatiles":
+        parejas_ib.append(index_pareja)
+    elif tipo == "Criptomonedas":
+        parejas_cripto.append(index_pareja)
+    else:
+        parejas_mixtas.append(index_pareja)
+
+

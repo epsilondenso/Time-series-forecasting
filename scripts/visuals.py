@@ -185,13 +185,13 @@ def plot_the_losses(train_historys: list,
 def plot_the_TimeSeries(list_of_ts: list[ts.TimeSeries], title: str = "Series de tiempo", figsize: tuple = (25, 6), 
                         xticks:list = ts.ref_time_series.data.index[::40], ncol: int = 1):
   
-  plt.figure(figsize=(25, 6))
+  plt.figure(figsize= figsize)
   plt.title(title, fontsize = 20)
   for ts in list_of_ts:
-    plt.plot(ts.data, label = ts.name, color = ts.color)
+    plt.plot(ts.data.to_numpy(), label = ts.name, color = ts.color)
   plt.xticks(xticks, rotation = 45, fontsize = 12)
-  plt.yticks(fontsize = 12)
-  plt.legend(fontsize = 13, ncol = ncol)
+  plt.yticks(fontsize = 13)
+  plt.legend(fontsize = 14, ncol = ncol)
   #plt.grid()
   plt.show()
 
