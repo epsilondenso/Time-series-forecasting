@@ -28,6 +28,63 @@ def rgb_to_hex(r, g, b):
     """Convierte un color RGB normalizado (0 a 1) a formato hex (#RRGGBB)."""
     return '#{:02X}{:02X}{:02X}'.format(int(r*255), int(g*255), int(b*255))
 
+def hex_to_hsl(hex_color):
+    """
+    Convierte un color hexadecimal (#RRGGBB) a HSL.
+    Regresa (h, s, l) con:
+    h en grados [0, 360)
+    s, l en porcentaje [0, 100]
+    """
+    hex_color = hex_color.lstrip("#")
+    r = int(hex_color[0:2], 16) / 255.0
+    g = int(hex_color[2:4], 16) / 255.0
+    b = int(hex_color[4:6], 16) / 255.0
+
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+
+    return (
+        h * 360,
+        s * 100,
+        l * 100
+    )
+
+def hsl_to_hex(hsl_values:tuple[int]):
+    """
+    Convierte HSL a color hexadecimal (#RRGGBB).
+    h en grados [0, 360)
+    s, l en porcentaje [0, 100]
+    """
+    h, s, l = hsl_values
+    h = h / 360
+    s = s / 100
+    l = l / 100
+
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+
+    return "#{:02x}{:02x}{:02x}".format(
+        int(round(r * 255)),
+        int(round(g * 255)),
+        int(round(b * 255))
+    )
+
+def generar_paleta_triangulo(base_color: str) -> dict[str]:
+
+    """
+    Genera una paleta de colores basada en un color hexadecimal dado,
+    utilizando un esquema de triángulo en el espacio HSL.
+    """
+
+
+    h, s, l = hex_to_hsl(base_color)
+
+    h_contrast = (h + 120) % 360
+    h_stand = (h - 45) % 360
+    return {
+        "base": hsl_to_hex((h, s, l)),
+        "contrast": hsl_to_hex((h_contrast, s, l)),
+        "stand": hsl_to_hex((h_stand, s, l))
+    }
+
 def generar_paleta(hex_base):
     r, g, b = hex_to_rgb(hex_base)
     h, l, s = colorsys.rgb_to_hls(r, g, b)

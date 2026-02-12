@@ -155,6 +155,7 @@ Esta tesis es resultado de mi propio trabajo y no incluye nada que sea el result
 \tableofcontents
 
 \chapter{Introducción}
+\section{Coeficientes de Correlación}
 \subsection{PCC}
 \input{pearson_corr.tex}
 \subsection{DCC}
@@ -164,6 +165,7 @@ Esta tesis es resultado de mi propio trabajo y no incluye nada que sea el result
 
 \chapter{Datos}
 \section{Sobre las series}
+
 Se usaron 10 series de tiempo correspondientes a precios de cierre ajustados de 5 índices bursátiles y 5 criptomonedas:
 \begin{enumerate}%[nosep]
     \item Nikkei 225 (Japón)
@@ -177,6 +179,7 @@ Se usaron 10 series de tiempo correspondientes a precios de cierre ajustados de 
     \item DOGE
     \item USDT
 \end{enumerate}
+
  El horizonte temporal considerado va desde el 9 de noviembre del 2017 hasta el 7 de febrero del 2025, tomando en cuenta solo los días que son hábiles en todos los índices bursátiles, mismos que se eligieron para tener 2 de economías grandes, 2 de economías medias y uno de economía en desarrollo; para elegir las criptomonedas se consideraron las de mayor capitalización de mercado. La figura \ref{fig:precios} ofrece una visualización de las series, correspondientes a precios de cierre ajustados.\\
  Con el objetivo de entrenar el modelo de deep learning (y hacer las pruebas de cointegración), se aplicó la siguiente transformación a cada una de las series de precios:
 
