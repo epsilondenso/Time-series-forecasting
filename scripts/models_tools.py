@@ -23,7 +23,7 @@ tf.random.set_seed(SEED)
 n_steps = 5
 n_features = 1
 
-def create_model(n_steps:int = 5, n_features:int = 1, n_outputs:int = 1,  activation:str = "relu", seed:int = 42):
+def create_model(n_steps:int = 5, n_features:int = 0, n_outputs:int = 1,  activation:str = "relu", seed:int = 42):
   os.environ['PYTHONHASHSEED'] = str(seed)
   random.seed(seed)
   np.random.seed(seed)

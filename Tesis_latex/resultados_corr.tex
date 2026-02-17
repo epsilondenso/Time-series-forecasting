@@ -260,50 +260,18 @@ logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:
 En el contexto del \textit{Transfer learning}, existe la técnica del \textit{Fine Tunning} o \textit{Refinamiento}, la cual consiste en aprovechar lo "aprenndido" por un modelo previamente entrenado para trabajar con un dataset distinto o realizar una tarea más específica, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0; dicha técnica fue utilizada para evaluar la intervención de los coeficientes de correlación en la predicción de los modelos, en dicho \textit{Refinamiento}, para evitar sobreajuste, la parada temprana se implementó para monitorear la función de pérdida evaluada en el conjunto de validación. 
 
 
-En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los datos en las series de criptomonedas están incompletos, por lo menos en los conjuntos de entrenamiento, pues no hay datos que predecir en las regiones intermedias de los ejes X y , como consecuencia, las predicciones para los datos mayores son peores comparadas con las de los datos menores. Para tener un mejor panorama de lo anterior, se anexan las gráficas de dispersión de las predicciones en el \textit{Transfer learning}
+En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los datos en las series de criptomonedas están incompletos, por lo menos en los conjuntos de entrenamiento, pues no hay datos que predecir en las regiones intermedias de los ejes X y , como consecuencia, las predicciones para los datos mayores son peores comparadas con las de los datos menores. Para tener un mejor panorama de lo anterior, se anexan ejemplos de gráficas de dispersión para las predicciones en el \textit{Transfer learning}
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{fig_results/corss_pred_nikkei_sp500.png}
+    \includegraphics[width=\linewidth]{fig_results/tf_ft_preds.png}
     \caption{Modelos entrenados con Nikkei y SP500}
     \label{fig:scatter_nikkei_sp500}
 \end{figure}
-\clearpage
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/corss_pred_dax_ftse.png}
-    \caption{Modelos entrenados con DAX40 y FTSE250}
-    \label{fig:scatter_dax_ftse}
-\end{figure}
-\clearpage
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/corss_pred_mex_btc.png}
-    \caption{Modelos entrenados con IPCMEX y BTC}
-    \label{fig:scatter_mex_btc}
-\end{figure}
-\clearpage
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/corss_pred_eth_xrp.png}
-    \caption{Modelos entrenados con ETH y XRP}
-    \label{fig:scatter_eth_xrp}
-\end{figure}
-\clearpage
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/corss_pred_doge_usdt.png}
-    \caption{Modelos entrenados con DOGE y USDT}
-    \label{fig:scatter_doge_usdt}
-\end{figure}
-\clearpage
-
-En las figuras \ref{fig:scatter_nikkei_sp500} a \ref{fig:scatter_doge_usdt}, se observa que, en todos los casos existe una fuerte correlación lineal entre datos reales y predicciones, además, el fine Tunning acerca los gráficos de dispersión a la identidad, dicho cambio es notable sobre todo en modelos en principio entrenados con criptomonedas. 
+En la figuras \ref{fig:scatter_nikkei_sp500}, se observa que, en todos los casos existe una fuerte correlación lineal entre datos reales y predicciones, además, el fine Tunning acerca los gráficos de dispersión a la identidad, dicho cambio es notable sobre todo en modelos en principio entrenados con criptomonedas. 
 
 Para estudiar más cuántitativamente las diferencias entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, y se compararon las métricas MSE y $R^2$ mediante sus promedios por intervalo, asignando barras de error dadas por la ecuación \ref{eq:barra_error}, dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
 
