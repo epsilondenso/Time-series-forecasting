@@ -9,7 +9,7 @@
     "source=${localWorkspaceFolder},target=/work,type=bind"
   ],
   "features": {},
-  "customizations": {
+  "customizations": { 
     "vscode": {
       "extensions": [
         "James-Yu.latex-workshop"
