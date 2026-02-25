@@ -1,0 +1,32 @@
+\subsection{Modelos Bivariados}
+Otra posible forma de introducir los coeficientes de correlación en el análisis del desempeño del modelo, es trabajar con modelos multivariados. En esta sección, se trabajó con $\binom{10}{2} = 45$  modelos bivariados, es decir, con cada pareja posible sin repetición, usando la misma arquitectura descrita en la tabla \ref{tab:arch_uni}, salvo que la capa 5 (capa densa de salida) cuenta con 2 neuronas, pues los modelos bivariados producen también dos valores de salida (1 valor por cada serie), esto es:
+\[
+(X^i, X^j) \xrightarrow{B_{ij}} (\hat{X}^i, \hat{X}^j)
+\]
+Donde $B_{ij}$ representa al modelo bivariado entrenado con la pareja de series $(X^i, X^j)$ y, por comodidad en la notación, se ha suprimido el subíndice $t$. 
+Los parámetros del entrenamiento fueron también muy similares, con la excepción de que la época óptima (la época cuyos pesos se quedan en el modelo final) fue decidida por el mínimo de la función de pérdida evaluada en el conjunto de validación, pues con este enfoque bivariado, los modelos tienden a subreajustar y una parada temprana implementada de esta forma, mitiga el problema.Las respectivas curvas de entrenamiento pueden consultarse en la figura \ref{fig:curvas_biv}. \\
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[width= 0.75\linewidth]{fig_results/biv_trn_curves.png}
+    \caption{Curvas de entrenamiento para cada modelo bivariado. La época óptima se decidió por el mínimo de la función de pérdida evaluada en el conjunto de validación, así, se observa que los pesos se eligen en una época justo antes de que el modelo comience a sobreajustar.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:curvas_biv}
+\end{figure}
+
+De este modo y con el objetivo de estudiar el efecto del aprendizaje conjunto de la red neuronal, así como la interacción de este efecto con los coeficientes de correlación entre las series, para cada serie de tiempo $X^i$ se toman las predicciones generadas con su respectivo modelo univariado y aquellas generadas con $B_{ij}$,  y se calcula el cambio en el error cuadrático medio:
+
+\begin{equation}
+\Delta MSE_{ij} = MSE(\hat{X}^i) - MSE(\hat{X}^i_{B_{ij}})
+\end{equation}
+
+Donde $\hat{X}^i$ es la predicción de $X^i$ generada por el modelo univariado y $\hat{X}^i_{B_{ij}}$ es la predicción de $X^i$ generada por el modelo bivariado $B_{ij}$, es decir, el modelo que se entrenó con la pareja de series $(X^i, X^j)$. 
+Basta una inspección breve de la figura \ref{fig:delta_mse} para observar que, en general, el aprendizaje conjunto de la red neuronal no tiene un efecto sistemático en el desempeño del modelo, pues la distribución está centrada ligeramente a la izquierda del $0$, además la mayoría de los valores de $\Delta MSE_{ij}$ son negativos, es decir, el error cuadrático medio aumenta al entrenar con ambos activos. Sin embargo, no parece haber una relación clara entre $\Delta MSE$ y los coeficientes de correlación, pues no se observa un patrón concreto en la figura \ref{fig:delta_mse}, lo que sugiere que otros factores, además (además de los respectivos $PCC$ Y $DCC$) pueden estar influyendo en el desempeño de los modelos bivariados. La existencia de cointegración en las series tampoco parece jugar un papel decisivo en este contexto.
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[width=\linewidth]{fig_results/uni_vs_biv.png}
+    \caption{Cambio en el error cuadrático medio al entrenar con ambos activos. No se observa un patrón concreto entre $\Delta MSE$ y el coeficiente de correlación entre las series, los markadores de color sólido corresponden a las parejas que además están cointegradas. La distribución de $\Delta MSE$ está centrada en cero, lo que sugiere que el aprendizaje conjunto no tiene un efecto sistemático sobre el desempeño del modelo.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:delta_mse}
+\end{figure}
