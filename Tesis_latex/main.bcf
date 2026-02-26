@@ -2375,6 +2375,7 @@
     <bcf:citekey order="1" intorder="1" nocite="1">*</bcf:citekey>
     <bcf:citekey order="2" intorder="1">chetalova2015dependencies</bcf:citekey>
     <bcf:citekey order="3" intorder="1">szekely2007measuring</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">perman1991cointegration</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">

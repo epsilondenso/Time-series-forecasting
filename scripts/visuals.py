@@ -67,6 +67,26 @@ def hsl_to_hex(hsl_values:tuple[int]):
         int(round(b * 255))
     )
 
+def mid_hue_hex(hex1: str, hex2: str) -> str:
+    """
+    Devuelve el color cuyo hue está en medio de dos colores hex,
+    considerando la naturaleza circular del hue.
+    La saturación y lightness se promedian.
+    """
+    h1, s1, l1 = hex_to_hsl(hex1)
+    h2, s2, l2 = hex_to_hsl(hex2)
+
+    # Diferencia mínima circular en hue
+    dh = (h2 - h1) % 360
+    if dh > 180:
+        dh -= 360
+
+    h_mid = (h1 + dh / 2) % 360
+    s_mid = (s1 + s2) / 2
+    l_mid = (l1 + l2) / 2
+
+    return hsl_to_hex((h_mid, s_mid, l_mid))
+
 def generar_paleta_triangulo(base_color: str) -> dict[str]:
 
     """
@@ -239,14 +259,15 @@ def plot_the_losses(train_historys: list,
         plt.legend()
         plt.show()
 
-def plot_the_TimeSeries(list_of_ts: list[ts.TimeSeries], title: str = "Series de tiempo", figsize: tuple = (25, 6), 
-                        xticks:list = ts.ref_time_series.data.index[::40], ncol: int = 1):
+def plot_the_TimeSeries(list_of_ts: list[ts.TimeSeries], xticks: list, xtickslabels:list, title: str = "Series de tiempo", figsize: tuple = (25, 6), ncol: int = 1):
   
   plt.figure(figsize= figsize)
   plt.title(title, fontsize = 20)
   for ts in list_of_ts:
     plt.plot(ts.data.to_numpy(), label = ts.name, color = ts.color)
-  plt.xticks(xticks, rotation = 45, fontsize = 12)
+  #s = list_of_ts[0].data.index[::xticks]
+  #plt.xticks(pd.to_datetime(s), rotation = 45, fontsize = 13)
+  plt.xticks(xticks, labels=xtickslabels, rotation = 45, fontsize = 13)
   plt.yticks(fontsize = 13)
   plt.legend(fontsize = 14, ncol = ncol)
   #plt.grid()

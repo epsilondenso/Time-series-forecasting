@@ -1,91 +1,226 @@
 import pandas as pd
-import numpy as np
-from statsmodels.tsa.stattools import adfuller
 import statsmodels.api as sm
-from statsmodels.tsa.stattools import coint #ENGLE-GRANGER
+from statsmodels.tsa.stattools import adfuller, coint
 from statsmodels.tsa.vector_ar.vecm import coint_johansen
 
 
-#-----------------#
-#--COINTEGRACIÓN--#
-#-----------------#
+# ============================================================
+# 1. TEST ADF (ESTACIONARIEDAD)
+# ============================================================
 
-def is_stationary(series: pd.Series) -> bool:
+def adf_test(
+    series: pd.Series,
+    regression: str = "c",
+    alpha: float = 0.05
+) -> dict:
     """
-    Aplica el test de Dickey-Fuller aumentado para determinar si una serie es estacionaria.
-    Retorna True si la serie es estacionaria y False en caso contrario.
+    Aplica el test Dickey-Fuller Aumentado (ADF).
+
+    Parámetros
+    ----------
+    series : pd.Series
+        Serie temporal a evaluar.
+    regression : str
+        Especificación determinística:
+        "c"  : constante
+        "ct" : constante + tendencia
+        "nc" : sin determinísticos
+    alpha : float
+        Nivel de significancia.
+
+    Retorna
+    -------
+    dict con estadístico, p-value, valores críticos y decisión.
     """
-    result = adfuller(series)[1]
-    return True if result < 0.05 else False
 
-def is_I1(serie: pd.Series) -> bool:
-  """
-  Determina si una serie de tiempo es I(1) o no.
-  Retorna True si la serie es I(1)y False en caso contrario.
-  Requiere:
-  from statsmodels.tsa.stattools import adfuller
-  """
-  precios = is_stationary(serie)
-  diferencia = is_stationary(serie.diff().dropna())
-  
-  return True if not precios and diferencia else False 
+    series = series.dropna()
 
-def are_cointegrated(series1: pd.Series, series2: pd.Series) -> bool:
+    result = adfuller(
+        series,
+        regression=regression,
+        autolag="AIC"
+    )
+
+    return {
+        "statistic": result[0],
+        "pvalue": result[1],
+        "lags": result[2],
+        "nobs": result[3],
+        "critical_values": result[4],
+        "is_stationary": result[1] < alpha
+    }
+
+
+# ============================================================
+# 2. DIAGNÓSTICO DE ORDEN DE INTEGRACIÓN
+# ============================================================
+
+def is_I1(
+    series: pd.Series,
+    regression: str = "c",
+    alpha: float = 0.05
+) -> dict:
     """
-   Aplica el test de Engle-Granger para determinar si dos series son cointegradas.
-   Retorna True si las series son cointegradas y False en caso contrario.
-   Requiere:
-   from statsmodels.tsa.stattools import coint
+    Determina si una serie es I(1):
+
+    - Niveles no estacionarios
+    - Primera diferencia estacionaria
+
+    Retorna un diccionario con todos los resultados.
     """
-    pvalue= coint(series1, series2)[1]
-    return  pvalue < 0.05
 
-def EG_comb_lin(xt: pd.Series, yt: pd.Series, intercept: bool = True) ->  pd.Series:
+    level_test = adf_test(series, regression=regression, alpha=alpha)
 
-  """
-  Toma dos series de tiempo y devuelve
-  la combinación lineal estacionaria (si la hay según el test EG).
-  de la forma e_t = yt-(alpha + beta*xt)
-  Requiere:
+    # En diferencias no incluimos determinísticos
+    diff_test = adf_test(series.diff(), regression="n", alpha=alpha)
 
-  """
-  if not are_cointegrated(xt, yt):
-    print("Las series no están cointegradas en ese sentido")
-    return None
-  else:
-    x_const = sm.add_constant(xt) if intercept else xt  #De statsmodels.api (sm)
+    is_I1_flag = (not level_test["is_stationary"]) and diff_test["is_stationary"]
 
-    # Hacemos la regresión: y = alpha + beta * x + errorb
-    model = sm.OLS(yt, x_const)
-    results = model.fit()
+    return {
+        "is_I1": is_I1_flag,
+        "level_test": level_test,
+        "diff_test": diff_test
+    }
+
+
+# ============================================================
+# 3. TEST ENGLE-GRANGER
+# ============================================================
+
+def engle_granger_test(
+    y: pd.Series,
+    x: pd.Series,
+    trend: str = "c",
+    alpha: float = 0.05
+) -> dict:
+    """
+    Test de cointegración Engle-Granger.
+
+    Modelo:
+        y_t = beta x_t + error_t
+
+    Parámetros
+    ----------
+    y : variable dependiente
+    x : variable explicativa
+    trend : determinísticos ("c", "ct", "n")
+    alpha : nivel de significancia
+    """
+
+    y, x = y.align(x, join="inner")
+
+    stat, pvalue, crit = coint(y, x, trend=trend)
+
+    return {
+        "statistic": stat,
+        "pvalue": pvalue,
+        "critical_values": crit,
+        "cointegrated": pvalue < alpha
+    }
+
+
+# ============================================================
+# 4. ESTIMACIÓN DEL VECTOR COINTEGRANTE (EG)
+# ============================================================
+
+def estimate_cointegrating_relation(
+    y: pd.Series,
+    x: pd.Series,
+    intercept: bool = True
+) -> dict:
+    """
+    Estima la relación de largo plazo:
+
+        y_t = alpha + beta x_t + u_t
+
+    Retorna:
+    - alpha
+    - beta
+    - residuos
+    - R^2
+    - objeto completo del modelo OLS
+    """
+
+    y, x = y.align(x, join="inner")
+
     if intercept:
-      alpha = results.params.iloc[0]
-      beta  = results.params.iloc[1]
+        X = sm.add_constant(x)
     else:
-      alpha = 0
-      beta  = results.params.iloc[0]
+        X = x
 
-    # Obtenemos los residuos = combinación lineal estacionaria
-    cl = results.resid
-    #alpha, beta  = np.round(results.params.iloc[0],2), np.round(results.params.iloc[1],2) #(alpha, beta)
-    #cl_t = pd.Series(yt.values - ( alpha + beta*xt.values), index = mt.yt.index)
+    model = sm.OLS(y, X)
+    results = model.fit()
 
-    return np.round(alpha,2), np.round(beta, 2), cl
-  
-def are_johansen_coint(par_series: pd.DataFrame, det_order: int = 0, k_ar_diff: int = 1):
+    if intercept:
+        alpha = results.params.iloc[0]
+        beta = results.params.iloc[1]
+    else:
+        alpha = 0.0
+        beta = results.params.iloc[0]
+
+    residuals = results.resid
+
+    return {
+        "alpha": alpha,
+        "beta": beta,
+        "residuals": residuals,
+        "r_squared": results.rsquared,
+        "model": results
+    }
+
+
+# ============================================================
+# 5. TEST DE JOHANSEN
+# ============================================================
+
+def johansen_test(
+    data: pd.DataFrame,
+    det_order: int = 0,
+    k_ar_diff: int = 1,
+    alpha_index: int = 1
+) -> dict:
     """
-    Toma un par de series de tiempo y realiza el test de cointegración de Johansen.
-    Devuelve:
-    - True si están cointegradas (Valor crítico al 95%), False si no
-    - El número de relaciones de cointegración
-    - El resultado del test (Coeficientes, estadísticos de traza, etc.)
+    Test de cointegración de Johansen (estadístico de traza).
+
+    Parámetros
+    ----------
+    data : DataFrame con series (todas I(1))
+    det_order : determinísticos
+    k_ar_diff : número de rezagos en diferencias
+    alpha_index :
+        0 -> 90%
+        1 -> 95%
+        2 -> 99%
+
+    Retorna
+    -------
+    dict con:
+    - cointegrated (bool)
+    - rank (número de relaciones)
+    - estadísticos
+    - vectores propios
     """
 
-    result = coint_johansen(par_series, det_order=det_order, k_ar_diff=k_ar_diff)
-    estadisticos_traza = result.lr1
-    crit_val_95 = result.cvt[:, 1]
-    coint_relations = 0
-    for i in range(len(estadisticos_traza)):
-        if estadisticos_traza[i] > crit_val_95[i]:
-            coint_relations += 1
-    return coint_relations > 0, coint_relations, result
+    data = data.dropna()
+
+    result = coint_johansen(
+        data,
+        det_order=det_order,
+        k_ar_diff=k_ar_diff
+    )
+
+    trace_stats = result.lr1
+    crit_vals = result.cvt[:, alpha_index]
+
+    coint_rank = sum(trace_stats > crit_vals)
+
+    return {
+        "cointegrated": coint_rank > 0,
+        "rank": coint_rank,
+        "trace_statistics": trace_stats,
+        "critical_values": crit_vals,
+        "eigenvectors": result.evec,
+        "eigenvalues": result.eig
+    }
+
+

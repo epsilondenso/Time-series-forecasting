@@ -1,0 +1,24 @@
+Al número de veces \( d \) que una serie de tiempo \( X_t \) debe ser diferenciada para volverse estacionaria se le llama \textit{orden de integración}, y se denota como \( X_t \sim I(d) \), que se lee ``\( X_t \) es integrada de orden \( d \)''.
+
+Por ejemplo, si \( X_t \) es estacionaria sin necesidad de diferenciación, se dice que es integrada de orden cero, es decir, \( X_t \sim I(0) \).
+
+Si \( X_t \) se vuelve estacionaria después de ser diferenciada una vez, es decir, si
+
+\[
+\Delta X_t = X_t - X_{t-1} \sim I(0),
+\]
+
+entonces se dice que \( X_t \sim I(1) \), y así sucesivamente \cite{perman1991cointegration}.
+
+Sea ahora un vector de series \( \mathbf{X}_t = (X_{1t}, \dots, X_{kt})^T \), donde cada componente es integrada de orden \( d \). Se dice que las series están \textit{cointegradas de orden} \( CI(d,b) \) si existe un vector no nulo \( \boldsymbol{\beta} \in \mathds{R}^k \) tal que
+
+\[
+Z_t = \boldsymbol{\beta}^T \mathbf{X}_t \sim I(b),
+\]
+
+con \( b < d \).
+
+En el caso más común en aplicaciones financieras, cuando todas las series son \( I(1) \), existe cointegración si hay al menos una combinación lineal que sea estacionaria, es decir, si
+\[
+\boldsymbol{\beta}^T \mathbf{X}_t \sim I(0).
+\]
