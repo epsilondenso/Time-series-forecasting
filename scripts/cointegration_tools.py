@@ -1,12 +1,10 @@
 import pandas as pd
 import statsmodels.api as sm
+from statsmodels.tsa.api import VAR
 from statsmodels.tsa.stattools import adfuller, coint
 from statsmodels.tsa.vector_ar.vecm import coint_johansen
+from itertools import combinations
 
-
-# ============================================================
-# 1. TEST ADF (ESTACIONARIEDAD)
-# ============================================================
 
 def adf_test(
     series: pd.Series,
@@ -50,11 +48,6 @@ def adf_test(
         "is_stationary": result[1] < alpha
     }
 
-
-# ============================================================
-# 2. DIAGNÓSTICO DE ORDEN DE INTEGRACIÓN
-# ============================================================
-
 def is_I1(
     series: pd.Series,
     regression: str = "c",
@@ -81,11 +74,6 @@ def is_I1(
         "level_test": level_test,
         "diff_test": diff_test
     }
-
-
-# ============================================================
-# 3. TEST ENGLE-GRANGER
-# ============================================================
 
 def engle_granger_test(
     y: pd.Series,
@@ -117,11 +105,6 @@ def engle_granger_test(
         "critical_values": crit,
         "cointegrated": pvalue < alpha
     }
-
-
-# ============================================================
-# 4. ESTIMACIÓN DEL VECTOR COINTEGRANTE (EG)
-# ============================================================
 
 def estimate_cointegrating_relation(
     y: pd.Series,
@@ -168,10 +151,40 @@ def estimate_cointegrating_relation(
         "model": results
     }
 
+def select_var_lag_bic(
+    series_pair,
+    p_max=10,
+    verbose=True
+):
+    """
+    Selecciona el orden p de un VAR en niveles para una pareja de series
+    usando el criterio BIC.
 
-# ============================================================
-# 5. TEST DE JOHANSEN
-# ============================================================
+    PARÁMETROS
+    ----------
+    series_pair : DataFrame
+        Pareja de series de tiempo (T x 2). Puede ser:
+    p_max : int, opcional
+        Máximo número de rezagos a evaluar.
+    verbose : bool, opcional
+        Si True, imprime el resultado de la selección.
+
+    RETURNS
+    -------
+    p_opt : int
+        Orden p del VAR seleccionado según BIC.
+    """
+
+    # Ajustar VAR y seleccionar rezagos
+    model = VAR(series_pair)
+    lag_order_results = model.select_order(p_max)
+
+    p_opt = lag_order_results.selected_orders["bic"]
+
+    if verbose:
+        print(f"Según BIC, el orden óptimo p del VAR para {series_pair.columns} es: {p_opt}")
+
+    return p_opt
 
 def johansen_test(
     data: pd.DataFrame,
@@ -223,4 +236,34 @@ def johansen_test(
         "eigenvalues": result.eig
     }
 
+def pairwise_johansen(time_series: pd.DataFrame, print_results: bool = True, **kwargs) -> tuple[list]:
+    """ 
+    Dado un DataFrame de series de tiempo (en las filas), aplica el test de cointegración de Johansen
+    2 a 2. Devuelve una tupla con 
+    """
+    def dict_pair(time_series: pd.DataFrame) -> dict:
+        dict = {f"{time_series.index[i]}-{time_series.index[j]}": (i, j) 
+                for i, j in combinations(range(len(time_series.index)), 2)}
+        return dict
+    
+    dict_parejas = dict_pair(time_series)
 
+    johansen_coint_pairs = []
+    evecs = []
+
+    for pareja in dict_parejas.keys():
+        
+        columns = pareja.split("-")
+        i, j = dict_parejas[pareja]
+        
+        all = johansen_test(time_series.T[columns], **kwargs)
+        coint_flag = all['cointegrated']
+        results = all['eigenvectors'][:, 0]
+        
+        if coint_flag:
+            johansen_coint_pairs.append(pareja)
+            evecs.append(results)
+            if print:
+                print(f"{pareja} está cointegrada bajo el test Johansen")
+
+    return (johansen_coint_pairs, evecs)

@@ -1,4 +1,0 @@
-“La cointegración se utiliza exclusivamente como un criterio para clasificar pares de series según la existencia de una dependencia de largo plazo. No se realiza interpretación económica de los parámetros cointegrantes. El objetivo es analizar empíricamente si dicha dependencia estructural tiene algún impacto en el desempeño predictivo de modelos LSTM entrenados sobre las series escaladas.”
-
-
-“La cointegración se evalúa sobre una representación estadísticamente adecuada de las series, mientras que las redes neuronales se entrenan sobre una representación numéricamente adecuada de los datos. Estas representaciones no necesitan coincidir.”

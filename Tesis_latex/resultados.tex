@@ -53,46 +53,19 @@ Al no existir una diferencia significativa entre usar rendimientos normales y lo
  futuros análisis se trabajó solo con rendimientos normales. 
 
 \section{Relaciones de cointegración}
-Un requisito necesario para que dos series de tiempo estén cointegradas, es que ambas sean $I(1)$, 
-es decir, que los precios no sean estacionarios pero su primera diferencia sí. De las diez series con 
-las que se trabajó, solo  USDT no cumple con ser $I(1)$, pues sus precios son estacionarios, por lo que 
-no tiene sentido buscar combinaciones lineales estacionarias de ellos con otra serie de tiempo.\\
-En base a lo anterior, se hicieron las pruebas de cointegración de Johansen y Engle-Granger con cada 
-pareja posible dentro de las nueve series restantes (tomando en cuenta el orden de las parejas) , 
-resultando las combinaciones lineales estacionarias mostradas en la figura \ref{fig:parejas_joh}.
+
+Dado que el objetivo de esta tesis en cuanto a cointegración, es usarla como etiqueta para comparar capacidad predictiva entre modelos LSTM, se usaron solo los datos correspondientes al periodo 2017-11-09 -- 2023-08-24 para esta parte del análisis. Una justificación respecto a esta elección de periodo sobre usar todo el horizonte temporal, se dará en la siguiente sección del capítulo. 
+De las diez series con las que se trabajó, solo  XRP Y USDT no cumplen con ser $I(1)$, pues son estacionarias en niveles.\\
+En base a lo anterior, se aplicó el test de Johansen con un nivel de significancia del 5\% 2 a 2 con los 8 activos restantes, sin embargo, la elección del número de rezagos $p$ (ver ecuaciones \ref{eq: VAR} Y  \ref{eq: VECM}) altera ligeramente los resultados; aunque tradicionalmente se suele usar $p = 1$ en modelos VAR de series financieras, se usó $p= 1, 2$ en cada pareja, tomando las parejas que preservan la cointegración en ambas elecciones de $p$ como criterio de selección. Las parejas identificadas con este método se muestran en la figura \ref{fig: lin_combs}.
+
 \begin{figure}[H]
     \centering
-    \subfigure[]
-  {\includegraphics[width=\linewidth]{fig_results/parejas_eg.png}}
-   \subfigure[]
-     {\includegraphics[width = \linewidth]{fig_results/parejas_joh.png}}
-    \caption{
-    Combinaciones lineales estacionarias de las parejas cointegradas obtenidas con el test de (a): 
-    Engle-Granger y (b): Johansen. Se usaron las funciones \textit{coint} y \textit{coint\_johansen} 
-    disponibles en la librería \textit{statsmodels}; la primera no devuelve los coeficientes de las 
-    relaciones de cointegración, por lo que fue necesario hacer una regresión lineal entre las parejas, 
-    la combinación lineal mostrada es el residuo de dicha regresión, \textit{coint\_johansen} sí devuelve 
-    directamente los coeficientes de cada relación de cointegración, sin embargo en cada caso se normalizó 
-    el primero de ellos por comodidad.\\ 
-    \rule{\linewidth}{0.5pt}
-    }
-    \label{fig:parejas_joh}
+    \includegraphics[width=\linewidth]{fig_results/coint_bien.png}
+    \caption{Combinaciones lineales estacionarias de las parejas identificadas, llama la atención que ninguna pareja es del tipo índice-índice, todas son índice-Criptomoneda o Criptomoneda-Criptomoneda.\\
+    \rule{\linewidth}{0.5 pt}}
+    \label{fig: lin_combs}
 \end{figure}
 
-Algo que llama la atención en la figura \ref{fig:parejas_joh} es que las pruebas no arrojan las 
-mismas parejas, la figura \ref{fig:comp_cl} expone a las parejas que son cointegradas bajo ambos 
-análisis, además, en ella se observa que en ambos casos las C.L. (Combinaciones Lineales) exhiben 
-fluctuaciones muy similares, salvo, búrdamente hablando, una traslación. 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/comp_compartidas.png}
-    \caption{Combinaciones lineales estacionarias de parejas cointegradas que aparecen en ambas pruebas. 
-    El coeficiente $\alpha_{EG}$ es el obtenido haciendo una regresión lineal según la prueba de 
-    Engle-Granger, mientras que $\alpha_J$ es el coeficiente que corresponde al test de Johansen, 
-    después de normalizar el primer coeficiente de la combinación lineal. \\
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:comp_cl}
-\end{figure}
 \section{Redes Neuronales}
 Las redes neuronales LSTM son utilizadas en la predicción de series de tiempo porque capturan 
 patrones a largo plazo. En esta sección, se trabajó con modelos multicapa LSTM, univariados y 
