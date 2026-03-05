@@ -259,16 +259,21 @@ def plot_the_losses(train_historys: list,
         plt.legend()
         plt.show()
 
-def plot_the_TimeSeries(list_of_ts: list[ts.TimeSeries], xticks_step: int = 30 ,  title: str = "Series de tiempo", figsize: tuple = (25, 6), ncol: int = 1):
+def plot_the_TimeSeries(list_of_ts: list[ts.TimeSeries], draw_xticks: bool = True,  xticks_step: int = 30 ,  
+                        title: str = "Series de tiempo", figsize: tuple = (25, 6), ncol: int = 1, **kwargs):
   
   fig = plt.figure(figsize= figsize)
   plt.title(title, fontsize = 20)
   for ts in list_of_ts:
-    plt.plot(ts.data, label = ts.name, color = ts.color)
+    plt.plot(ts.data, label = ts.name, color = ts.color, **kwargs)
   #s = list_of_ts[0].data.index[::xticks]
   #plt.xticks(pd.to_datetime(s), rotation = 45, fontsize = 13)
   #ticks = fig.get_axes()[0].get_xticks()[:40]
-  plt.xticks( list_of_ts[0].data.index[::xticks_step], rotation = 45, fontsize = 13)
+  if draw_xticks:
+    plt.xticks( list_of_ts[0].data.index[::xticks_step], rotation = 45, fontsize = 13)
+  else:
+     plt.xticks([])
+     
   plt.yticks(fontsize = 13)
   plt.legend(fontsize = 14, ncol = ncol)
   #plt.grid()
