@@ -2376,6 +2376,13 @@
     <bcf:citekey order="2" intorder="1">chetalova2015dependencies</bcf:citekey>
     <bcf:citekey order="3" intorder="1">szekely2007measuring</bcf:citekey>
     <bcf:citekey order="4" intorder="1">perman1991cointegration</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">mienye2024recurrent</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">magnuson2025recurrent</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">mienye2024recurrent</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">mienye2024recurrent</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">fischer2018deep</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">fischer2018deep</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">chetalova2015dependencies</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">

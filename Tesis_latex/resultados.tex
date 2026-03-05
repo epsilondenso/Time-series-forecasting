@@ -5,8 +5,16 @@ La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obten
 horizonte temporal, con rendimientos normales y logarítmicos.
 \begin{figure}[H]
     \centering    
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/matrices_cc_rn.png}}
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/matrices_cc_rl.png}}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/matrices_cc_rn.png}
+    \end{subfigure}
+
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/matrices_cc_rl.png}
+    \end{subfigure}
+
     \caption{(a) Matrices de PCC y DCC para las 10 series usando rendimientos normales, (b) Las mismas
      matrices usando rendimientos logarítmicos.\\
     \rule{\linewidth}{0.5pt}}
@@ -66,9 +74,10 @@ En base a lo anterior, se aplicó el test de Johansen con un nivel de significan
     \label{fig: lin_combs}
 \end{figure}
 
+Dado que los coeficientes de correlación constituyen una medida de dependencia contemporánea y pueden variar en el tiempo \cite{chetalova2015dependencies}, resulta interesante el hecho de que la mayoría de las parejas cointegradas mostradas en la figura \ref{fig:lin_combs} sean del tipo índice bursátil–criptomoneda. Como se observa en la figura \ref{fig:matrices_corr}, las correlaciones entre estos dos grupos tienden a ser menores en comparación con las correlaciones intra-grupo. Esto sugiere que la cointegración detectada no se explica solo con co-movimiento, sino que podría indicar la presencia de relaciones de equilibrio de largo plazo que no son evidentes a través de medidas estadísticas de dependencia.
+
 \section{Redes Neuronales}
-Las redes neuronales LSTM son utilizadas en la predicción de series de tiempo porque capturan 
-patrones a largo plazo. En esta sección, se trabajó con modelos multicapa LSTM, univariados y 
+En esta sección, se trabajó con modelos multicapa LSTM, univariados y 
 de salida única para hacer predicciones sobre el periodo 21/05/2024 - 07/02/2025, correspondiente al
 último 10\% de los datos, siendo el 90\% restante  utilizado para entrenamiento y validación; el 
 periodo 2017-11-09 - 2023-08-24 (80\% de los datos) corresponde al entrenamiento de la red, y el 
@@ -76,13 +85,24 @@ periodo 2023-08-25 - 2024-05-20 al conjunto de validación.\\
 Para evitar fuga de datos, se utilizaron precios reescalados aplicando la ecuación \ref{eq:minmax} 
 al conjunto de entrenamiento y usando los datos máximo y mínimo de ese periodo para escalar los 
 conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:series_traintest}
+
 \begin{figure}[H]
     \centering
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/train_sets.png}}
-    
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/val_sets.png}}
-    
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/test_sets.png}}
+
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/train_sets.png}
+    \end{subfigure}
+
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/val_sets.png}
+    \end{subfigure}
+
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/test_sets.png}
+    \end{subfigure}
 
     \caption{\textbf{(a)} Conjuntos de entrenmiento, escalados entre 0 y 1 como consecuencia de 
     aplicar la ecuación \ref{eq:minmax} \textbf{(b)} Conjuntos de validación, la escala no está 
@@ -95,17 +115,7 @@ conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:
 
 
 \begin{comment}
-En la figura \ref{fig:matrices_traintest}
-se exponen las matrices de correlación considerando dos periodos distintos, a diferencia de la 
-figura \ref{fig:matrices_corr} donde se considera todo el horizonte temporal.
-\begin{figure}[H]
-    \centering    
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/matrices_cc_rn_train.png}}
-    \subfigure[]{\includegraphics[width=\linewidth]{fig_results/matrices_cc_rn_test.png}}
-    \caption{Matrices de PCC y DCC para las 10 series usando rendimientos normales, (a) contempla el periodo de entrenamiento y (b) el de prueba.\\
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:matrices_traintest}
-\end{figure}
+
 \end{comment}
 
 \ref{fig:series_traintest}.\\
@@ -157,25 +167,29 @@ figura \ref{fig:scatter_cc_mse}.\\ En dicha figura, se observa que, pese a no ha
   observable cuando los modelos son entrenados con índices bursátiles.
 
 \begin{figure}[H]
-    %\raggedright
     \centering
-    %\begin{minipage}{0.5\linewidth}
-    \subfigure[]{
-    \includegraphics[width = \linewidth]{fig_results/todos_los_modelos.png}}
 
-    \subfigure[]{
-    \includegraphics[width = \linewidth]{fig_results/modelos_trn_indices.png}}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/todos_los_modelos.png}
+    \end{subfigure}
 
-    \subfigure[]{
-    \includegraphics[width = \linewidth]{fig_results/modelos_trn_criptomonedas.png}}
-    %\raggedright
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/modelos_trn_indices.png}
+    \end{subfigure}
+
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/modelos_trn_criptomonedas.png}
+    \end{subfigure}
+
     \caption{Gráficos de dispersión de coeficiente de corelación contra MSE com cada 
     configuración de entrenamiento. En \textbf{(a)} se exponen las predicciones de todos los 
     modelos, en \textbf{(b)} solo los entrenados con índices bursátiles y en \textbf{(c)} los 
     entrenados con criptomonedas.\\ 
     \rule{\linewidth}{0.5pt}}
     \label{fig:scatter_cc_mse}
-    %\end{minipage}
 \end{figure}
 
  Como se observa en la figura \ref{fig:scatter_cc_mse}, el entrenamiento con validación y batch size de 32 obtuvo 
@@ -207,28 +221,7 @@ observa en la figura \ref{fig:train_curves}, sino que otorga predicciones menos 
 de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto. Las predicciones 
 logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:test_pred_real_vs}.
 \begin{comment}
-\begin{figure}[H]
-    \centering
-    % Primera imagen
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{fig_results/pred_uni_bs32_val.png}
-        \caption{Predicciones sobre los conjuntos de prueba con la arquitectura descrita
-        en la tabla \ref{tab:arch_uni}. Se exhiben las series de predicciones y las respectivas 
-        series de datos reales en una misma figura.\\
-        \rule{\linewidth}{0.5pt}}
-        \label{fig:test_pred_32_val}
-    \end{minipage}\hfill
-    % Segunda imagen
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{fig_results/real_vs_pred_v.png}
-        \caption{Gráficas de dispersión entre datos reales y predicciones, los coeficientes de correlación entre dichos 
-        se muestran en la leyenda.\\
-        \rule{\linewidth}{0.5pt}}
-        \label{fig:test_pred_real_vs}
-    \end{minipage}
-\end{figure}
+
 \end{comment}
 En el contexto del \textit{Transfer learning}, existe la técnica del \textit{Fine Tunning} o \textit{Refinamiento}, la cual consiste en aprovechar lo "aprenndido" por un modelo previamente entrenado para trabajar con un dataset distinto o realizar una tarea más específica, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0; dicha técnica fue utilizada para evaluar la intervención de los coeficientes de correlación en la predicción de los modelos, en dicho \textit{Refinamiento}, para evitar sobreajuste, la parada temprana se implementó para monitorear la función de pérdida evaluada en el conjunto de validación. 
 
@@ -253,17 +246,26 @@ Para estudiar más cuántitativamente las diferencias entre usar o no \textit{Fi
     \label{eq:barra_error}
 \end{equation}
 
-Donde $\sigma_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo, $N_i$ es el número de muestras en dicho intervalo y las siglas en inglés, $SEM$, hacen referencia añ error estándar en la media (Standard Error of the Mean).\\      
+Donde $\sigma_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo, $N_i$ es el número de muestras en dicho intervalo y las siglas en inglés, $SEM$, hacen referencia añ error estándar en la media (Standard Error of the Mean).\\   
+
 \begin{figure}[H] 
     \centering 
-    \subfigure[]
-{\includegraphics[width=\linewidth]{fig_results/mse_by_bin.png}} 
-    \subfigure[]
-{\includegraphics[width=\linewidth]{fig_results/r2_by_bin.png}}
-\caption{Comparación de \textbf{(a)}: MSE y \textbf{(b)}: $R^2$ promedio por intervalo de coeficiente de correlación,
-entre modelos con y sin \textit{Fine Tunning}.} 
-\label{fig:mse_con_sin_fine_tunning} 
+
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/mse_by_bin.png}
+    \end{subfigure}
+
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/r2_by_bin.png}
+    \end{subfigure}
+
+    \caption{Comparación de \textbf{(a)}: MSE y \textbf{(b)}: $R^2$ promedio por intervalo de coeficiente de correlación,
+    entre modelos con y sin \textit{Fine Tunning}.} 
+    \label{fig:mse_con_sin_fine_tunning} 
 \end{figure}
+
 De acuerdo con la figura anterior, la dependecia del desempeño del modelo y el coeficiente de corralecaión, existe si no se hace \textit{Fine Tunning}, y no parece distinguir entre PCC Y DCC, pues ambas curvas son muy similares en el caso de $R^2$, en cuanto a $MSE$ no hay un patrón concreto para DCC, para PCC sí parece haber una tendencia de la métrica a disminuir conforme aumenta el coeficiente de correlación, pese a tener repuntes en el primer y cuarto intervalos. Al hacer  \textit{Fine Tunning}, los promedios de ambas métricas son aproximadamente constantes, eliminando la dependencia del coeficiente de correlación.
 
 

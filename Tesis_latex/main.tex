@@ -9,13 +9,13 @@
 %\usepackage{amssymb}
 \usepackage{gensymb}
 \usepackage{graphicx}
-\usepackage{subfigure}
+%\usepackage{subfigure}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{enumitem}
 \usepackage{setspace}
 \usepackage{float}
 \usepackage{verbatim}
-%\usepackage{subcaption}
+\usepackage{subcaption}
 \usepackage[backend=biber,style=numeric]{biblatex}
 \addbibresource{referencias.bib}
 \usepackage{dsfont}
@@ -167,8 +167,8 @@ Esta tesis es resultado de mi propio trabajo y no incluye nada que sea el result
 \input{distance_corr.tex}
 \section{Cointegración}
 \input{cointegracion.tex}
-\section{Redes LSTM}
-
+\section{Redes Neuronales LSTM}
+\input{lstm.tex}
 \chapter{Datos}
 \section{Sobre las series}
 
@@ -198,50 +198,73 @@ Es decir, se reescalaron los precios para que todos estén entre 0 y 1, lo que a
 Para calcular el coeficiente de correlación de Pearson, no basta con tener una escala comparable, es necesario que las series sean estacionarias; para ello, se obtienen los rendimientos normales y logarítmicos a partir de los precios de cierre ajustados de cada activo, mismos que se muestran en la figura \ref{fig:rendimientos}.\\
 Finalmente, en la figura \ref{fig:histogramas} se encuentra una comparación entre los histogramas de precios, precios reescalados y los dos tipos de rendimientos mencionados anteriormente para cada activo.\\
 Pese a no ser una prueba rigurosa , observar los histogramas da nociones sobre la estacionareidad de cada serie, siendo los de los dos tipos de rendimientos, las más estrechas y centradas en un solo valor, indicando media constante. Nótese que con USDT, los histogramas de precios y rendimientos son muy parecidos entre sí, dando pistas sobre propiedades que serán importantes en análisis posteriores.
- \begin{figure}[H]
+\begin{figure}[H]
     \centering    
-    \subfigure[]{\includegraphics[width=0.95\linewidth]{fig_results/precios_index.png}}
-    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/precios_criptos.png}}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/precios_index.png}
+    \end{subfigure}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/precios_criptos.png}
+    \end{subfigure}
     \caption{(a) índices bursátiles, (b) Criptomonedas. Se observa que los precios no están en una escala comparable, lo cual no es óptimo para entrenar modelos de deep learning.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:precios}
 \end{figure}
 
- \begin{figure}[H]
+\begin{figure}[H]
     \centering    
-    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/minmax_index.png}}
-    \subfigure[]{\includegraphics[width=0.95\linewidth]{fig_results/minmax_criptos.png}}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/minmax_index.png}
+    \end{subfigure}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/minmax_criptos.png}
+    \end{subfigure}
     \caption{(a) índices bursátiles, (b) Criptomonedas. El reescalado permite tener todas las series en un rango comparable.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:minmax}
 \end{figure}
 
- \begin{figure}[H]
+\begin{figure}[H]
     \centering    
-    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/rn_index.png}}
-    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/rn_criptos.png}}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/rn_index.png}
+    \end{subfigure}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/rn_criptos.png}
+    \end{subfigure}
     \caption{Rendimientos normales para (a): índices bursátiles y (b): criptomonedas.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:rendimientos}
 \end{figure}
 
- \begin{figure}[H]
+\begin{figure}[H]
     \centering    
-    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/rl_index.png}}
-    \subfigure[]{\includegraphics[width=0.9\linewidth]{fig_results/rl_criptos.png}}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/rl_index.png}
+    \end{subfigure}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/rl_criptos.png}
+    \end{subfigure}
     \caption{Rendimientos logarítmicos para (a): índices bursátiles y (b): criptomonedas.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:rendimientos_log}
 \end{figure}
 
 \begin{figure}[H]
-    \centering b
+    \centering
     \includegraphics[width=0.7\linewidth]{fig_results/histogramas.png}
     \caption{Histogramas para cada activo. Las distribuciones de rendimientos son más estrechas comparadas con las de precios y notablemente centradas en un valor (media constante). La distribución de USDT es la más estrecha de todas, incluso con los precios.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:histogramas}
 \end{figure}
-
 \input{resultados.tex}
 
 \chapter{Conclusiones}
