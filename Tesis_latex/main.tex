@@ -159,6 +159,7 @@ Esta tesis es resultado de mi propio trabajo y no incluye nada que sea el result
 \tableofcontents
 
 \chapter{Introducción}
+\input{motivation.tex}
 \section{Correlaciones}
 \input{corr_coefs.tex}
 \subsection{Coeficiente de correlación de Pearson}
@@ -169,79 +170,13 @@ Esta tesis es resultado de mi propio trabajo y no incluye nada que sea el result
 \input{cointegracion.tex}
 \section{Redes Neuronales LSTM}
 \input{lstm.tex}
+\section{Esquema de la tesis}
+\input{outline.tex}
 \chapter{Datos}
 \section{Sobre las series}
-
-Se usaron 10 series de tiempo correspondientes a precios de cierre ajustados de 5 índices bursátiles y 5 criptomonedas:
-\begin{enumerate}%[nosep]
-    \item Nikkei 225 (Japón)
-    \item SP500 (EUA)
-    \item FTSE250 (Reino Unido)
-    \item DAX40 (Alemania)
-    \item IPCMEX (México)
-    \item BTC
-    \item ETH
-    \item XRP
-    \item DOGE
-    \item USDT
-\end{enumerate}
-
- El horizonte temporal considerado va desde el 9 de noviembre del 2017 hasta el 7 de febrero del 2025, tomando en cuenta solo los días que son hábiles en todos los índices bursátiles, mismos que se eligieron para tener 2 de economías grandes, 2 de economías medias y uno de economía en desarrollo; para elegir las criptomonedas se consideraron las de mayor capitalización de mercado. La figura \ref{fig:precios} ofrece una visualización de las series, correspondientes a precios de cierre ajustados.\\
- Con el objetivo de entrenar el modelo de deep learning (y hacer las pruebas de cointegración), se aplicó la siguiente transformación a cada una de las series de precios:
-
-\begin{equation}
-\tilde{x_t} = \frac{x_t-min(X)}{max(X)-min(X)}
-\label{eq:minmax}
-\end{equation}
-Donde $x_t$ es el valor de $X$ a tiempo $t$.
-Es decir, se reescalaron los precios para que todos estén entre 0 y 1, lo que además permite comparar las fluctuaciones de cada serie en una misma gráfica, similar a usar rendimientos normales, pero sin garanticar estacionareidad en la serie transformada (ver figura \ref{fig:minmax}).\\
-Para calcular el coeficiente de correlación de Pearson, no basta con tener una escala comparable, es necesario que las series sean estacionarias; para ello, se obtienen los rendimientos normales y logarítmicos a partir de los precios de cierre ajustados de cada activo, mismos que se muestran en la figura \ref{fig:rendimientos}.\\
-Finalmente, en la figura \ref{fig:histogramas} se encuentra una comparación entre los histogramas de precios, precios reescalados y los dos tipos de rendimientos mencionados anteriormente para cada activo.\\
-Pese a no ser una prueba rigurosa , observar los histogramas da nociones sobre la estacionareidad de cada serie, siendo los de los dos tipos de rendimientos, las más estrechas y centradas en un solo valor, indicando media constante. Nótese que con USDT, los histogramas de precios y rendimientos son muy parecidos entre sí, dando pistas sobre propiedades que serán importantes en análisis posteriores.
-\begin{figure}[H]
-    \centering    
-    \includegraphics[width=\linewidth]{fig_results/nuevos_precios.png}
-    \caption{Gráficas de las series temporales a tratar, correspondintes a precios de cierre ajustados, en el recuadro superior están los índices bursátiles y en el inferior las criptomonedas. Se observa que los precios no están en una escala comparable.\\
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:precios}
-\end{figure}
-
-
-\begin{figure}[H]
-    \centering    
-    \includegraphics[width=\linewidth]{fig_results/nuevos_minmax.png}
-    \caption{Precios de cierre reesclados. La ecuación \ref{eq:minmax} coloca todos los datos entre 0 y 1.\\
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:precios}
-\end{figure}
-
-\newpage
-
-\begin{figure}[H]
-    \centering    
-    \includegraphics[width=\linewidth]{fig_results/nuevos_ret.png}
-    \caption{Tomar rendimientos hace que todas las series oscilen alrededor del cero, sin embargo elimina las fluctuaciones y tendencias de los precios. \\
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:rendimientos}
-\end{figure}
-
-\begin{figure}[H]
-    \centering    
-    \includegraphics[width=\linewidth]{fig_results/nuevos_logret.png}
-    \caption{Rendimientos logarítmicos, la escala es menor respecto a los rendimientos normales, pero la forma es muy parecida.\\
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:rendimientos_log}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\linewidth]{fig_results/histogramas.png}
-    \caption{Histogramas para cada activo. Las distribuciones de rendimientos son más estrechas comparadas con las de precios y notablemente centradas en un valor (media constante). La distribución de USDT es la más estrecha de todas, incluso con los precios.\\
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:histogramas}
-\end{figure}
+\input{dataset_description.tex}
+\chapter{Resultados}
 \input{resultados.tex}
-
 \chapter{Conclusiones}
 
 \printbibliography

@@ -5,7 +5,7 @@ import typing as tp
 
 def normalize_matrix(matrix: np.array) -> tuple[np.array]:
     """
-    Resta el promedio y divide cada fila de un array en tre su desviavión estándar,
+    Resta el promedio y divide cada fila de un array entre su desviavión estándar,
     devuelve el array transfomado
     """
     normalized = matrix.copy()

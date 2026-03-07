@@ -23,6 +23,7 @@ En el caso más común en aplicaciones financieras, cuando todas las series son 
     \boldsymbol{\beta}^T \mathbf{X}_t \sim I(0).
     \label{eq: coint}
 \end{equation}
+
 Intuitavamente, la presencia de cointegración entre un par de series de tiempo, implica la existencia de una relación de equilibrio a largo plaso entre las variables, representada por la ecuación \ref{eq: coint}.
 \subsection{Test de Johansen}
 
@@ -33,6 +34,7 @@ que se modela como un VAR (Vector Autoregresive Model), esto es:
 \mathbf{X}_t = \sum_{t' = 1}^{p}A_{t'}\mathbf{X}_{t-t'} + \varepsilon_t
 \label{eq: VAR}
 \end{equation}
+
 Donde $A_{t'} \in Mat(\mathds{R})_{N\times N}$ y $\varepsilon_t$ es ruido blanco. La ecuación \ref{eq: VAR}
 se reescribe como un VECM (Vector Error Correction Model):
 
@@ -49,7 +51,7 @@ Donde
 \Pi = \sum_{t' = 1}^{p}A_{t'} - \mathbf{I}
 \]
 
-Como $\mathbf{X}_t \sim I(1)$, el lado izquierdo de la ecuación \ref{eq: VECM} es estacionario, luego para que el modelo tenga setntido, el término de largo plazo $\Pi \mathbf{X}_{t-1}$ debe ser estacionario, lo cual ocurre si $0 < rank(\Pi) = r < N $. Expresando 
+Como $\mathbf{X}_t \sim I(1)$, el lado izquierdo de la ecuación \ref{eq: VECM} es estacionario, luego para que el modelo tenga sentido, el término de largo plazo $\Pi \mathbf{X}_{t-1}$ debe ser estacionario, lo cual ocurre si $0 < rank(\Pi) = r < N $. Expresando 
 \[
 \Pi = \boldsymbol{\alpha} \boldsymbol{\beta}^T
 \]
@@ -59,7 +61,7 @@ donde $\boldsymbol{\alpha}$, $\boldsymbol{\beta}$ $\in Mat_(\mathds{R})_{N\times
 \boldsymbol{\beta}^T\mathbf{X}_{t-1} 
 \]
 
-son estacionarias y, la relación $rank(\Pi) = r$ implica que hay $r$ vectores (las columnas de $\boldsymbol{\beta}$) linealmente independientes, cada uno representado una combinación lineal estacionaria entre las entradas de $\mathbf{X}_{t-1}$.\\
+son estacionarias y, la relación $rank(\Pi) = r$ implica que hay $r$ vectores (las columnas de $\boldsymbol{\beta}$) linealmente independientes tales que cada uno representa una combinación lineal estacionaria entre las entradas de $\mathbf{X}_{t-1}$.\\
  El test de Johansen evalúa secuencialmente la hipótesis nula 
 
 \[

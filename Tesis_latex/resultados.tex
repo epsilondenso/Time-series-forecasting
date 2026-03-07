@@ -1,31 +1,19 @@
-\chapter{Resultados}
-
 \section{Correlaciones}
-La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obtenidos usando todo el 
-horizonte temporal, con rendimientos normales y logarítmicos.
+La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obtenidos usando el periodo 2017-11-09 -- 2023-08-24, con rendimientos normales y logarítmicosUna justificación respecto a esta elección de periodo sobre usar todo el horizonte temporal, se dará en la siguiente sección del capítulo.
 \begin{figure}[H]
     \centering    
-    \begin{subfigure}{\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{fig_results/matrices_cc_rn.png}
-    \end{subfigure}
+    \includegraphics[width = \linewidth]{fig_results/corr_coefs-trn_period.png}
 
-    \begin{subfigure}{\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{fig_results/matrices_cc_rl.png}
-    \end{subfigure}
-
-    \caption{(a) Matrices de PCC y DCC para las 10 series usando rendimientos normales, (b) Las mismas
-     matrices usando rendimientos logarítmicos.\\
+    \caption{Matrices de $PCC$ y $DCC$ para las 10 series usando rendimientos normales y logarítmicos.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:matrices_corr}
 \end{figure}
 Saltan a la vista dos bloques independientes con correlaciones fuertes (más azulados) y uno de correlaciones débiles 
 (más con tendencia al amarillo) en cada matriz, indicando que los índices financieros y las criptomonedas están más
 correlacionados entre sí que mutuamente. No así con USDT, que en todos los casos está débilmente correlacionada incluso 
-dentro de su propio grupo debido a su naturaleza estable.\\ 
+dentro de su propio grupo económico, debido a su naturaleza estable.\\ 
 No hay una diferencia importante entre usar rendimientos normales o logarítmicos, pues los respectivos coeficientes de 
-correlación son siempre iguales por lo menos en la primera cifra significativa.\\
+correlación son casi siempre iguales por lo menos en la primera cifra significativa.\\
 A modo de análisis más cuantitativo, la tabla \ref{tab:cc proms} compara los promedios de correlación entre cada grupo. 
 
 \begin{table}[H]
@@ -34,35 +22,38 @@ A modo de análisis más cuantitativo, la tabla \ref{tab:cc proms} compara los p
         \hline
         & \multicolumn{2}{|c|}{\textbf{Normales}} &\multicolumn{2}{|c|}{\textbf{Logarítmicos}}\\ 
         \hline
-         \textbf{Grupo} & \textbf{PCC}  & \textbf{DCC} & \textbf{PCC} & \textbf{DCC}\\
+         \textbf{Grupo} & \textbf{$\langle PCC \rangle$}  & \textbf{$\langle DCC \rangle$} & \textbf{$\langle PCC \rangle$} & \textbf{$\langle DCC \rangle$}\\
          \hline
-         índices &0.47 & 0.40 & 0.47 & 0.40\\
+         índices & 0.48 & 0.41 & 0.48 & 0.41\\
          \hline
-         Criptos & 0.27&0.42 &0.32&0.43\\
+         Criptomonedas & 0.27 & 0.42 & 0.31 & 0.43\\
          \hline
-         Cruzado & 0.19 & 0.16 & 0.2 & 0.16\\
+         Inter - grupo & 0.10 & 0.13 & 0.12 & 0.13\\
          \hline        
     \end{tabular}
-    \caption{Coeficientes de correlación promedio en todo el horizonte temporal. En ambos casos el 
-    PCC promedio más alto corresponde al grupo de índices y el DCC promedio mayor al grupo de
+    \caption{Coeficientes de correlación promedio por grupo económico en el periodo 2017-11-09 -- 2023-08-24. En ambos tipos de rendimientos
+    $PCC$ promedio más alto corresponde al grupo de índices y el $DCC$ promedio mayor al grupo de
      criptomonedas}
     \label{tab:cc proms}
 \end{table}
-Las interacciones entre PCC y DCC dependen de cada serie y pueden ser consultadas en la figura \ref{fig:scatter plots}.
+De la tabla \ref{tab:cc proms} destaca que, en el grupo de criptomonedas y con ambos tipos de rendimientos, la diferencia entre $\langle PCC \rangle$ y $\langle DCC \rangle$ es significativamente mayor que en el grupo de índices bursátiles (por un orden de magnitud), indicando una presencia mayor de interacciones no lineales en este grupo, además, dicha diferencia se acentúa en los rendimientos normales, razón por la cual se tomarán en cuenta los coeficientes de correlación obtenidos con ellos para futuros análisis. 
+
+
+
+Las relación entre $PCC$ y $DCC$ depende de cada serie y puede ser consultada en la figura \ref{fig:scatter plots}.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{fig_results/corr_scatter_ind_full.png}
-    \caption{Gráficos de dispersión (PCC vs DCC) para cada una de las series, usando rendimientos normales (columnas 1 y 3) y 
-    logarítmicos (columnas 2 y 4). índices bursátiles en la mitad derecha y criptomonedas en la mitad izquierda.\\
+    \includegraphics[width=\linewidth]{fig_results/corr_coefs_per_series.png}
+    \caption{Gráficas de dispersión $PCC$ vs $DCC$ para cada activo calculados usando rendimientos normales. Se hace incluso más evidente el agrupamiento entre coeficientes de correlación, siendo USDT un outlier.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:scatter plots}
 \end{figure}
-Al no existir una diferencia significativa entre usar rendimientos normales y logarítimcos, para
- futuros análisis se trabajó solo con rendimientos normales. 
+
+Aunque, como se verá más adelante, los modelos predicen precios, el análisis de dependencia se realizó sobre rendimientos porque es en ellos donde reside la estructura de correlación relevante. Las métricas sobre predicciones de precios se utilizarán para evaluar la capacidad de reconstrucción en niveles, mientras que el análisis sobre rendimientos permite capturar la dinámica subyacente entre activos.
 
 \section{Relaciones de cointegración}
 
-Dado que el objetivo de esta tesis en cuanto a cointegración, es usarla como etiqueta para comparar capacidad predictiva entre modelos LSTM, se usaron solo los datos correspondientes al periodo 2017-11-09 -- 2023-08-24 para esta parte del análisis. Una justificación respecto a esta elección de periodo sobre usar todo el horizonte temporal, se dará en la siguiente sección del capítulo. 
+Dado que el objetivo de esta tesis en cuanto a cointegración, es usarla como etiqueta para comparar capacidad predictiva entre modelos LSTM, se usaron solo los datos correspondientes al periodo 2017-11-09 -- 2023-08-24 para esta parte del análisis.
 De las diez series con las que se trabajó, solo  XRP Y USDT no cumplen con ser $I(1)$, pues son estacionarias en niveles.\\
 En base a lo anterior, se aplicó el test de Johansen con un nivel de significancia del 5\% 2 a 2 con los 8 activos restantes, sin embargo, la elección del número de rezagos $p$ (ver ecuaciones \ref{eq: VAR} Y  \ref{eq: VECM}) altera ligeramente los resultados; aunque tradicionalmente se suele usar $p = 1$ en modelos VAR de series financieras, se usó $p= 1, 2$ en cada pareja, tomando las parejas que preservan la cointegración en ambas elecciones de $p$ como criterio de selección. Las parejas identificadas con este método se muestran en la figura \ref{fig: lin_combs}.
 
@@ -74,13 +65,16 @@ En base a lo anterior, se aplicó el test de Johansen con un nivel de significan
     \label{fig: lin_combs}
 \end{figure}
 
-Dado que los coeficientes de correlación constituyen una medida de dependencia contemporánea y pueden variar en el tiempo \cite{chetalova2015dependencies}, resulta interesante el hecho de que la mayoría de las parejas cointegradas mostradas en la figura \ref{fig:lin_combs} sean del tipo índice bursátil–criptomoneda. Como se observa en la figura \ref{fig:matrices_corr}, las correlaciones entre estos dos grupos tienden a ser menores en comparación con las correlaciones intra-grupo. Esto sugiere que la cointegración detectada no se explica solo con co-movimiento, sino que podría indicar la presencia de relaciones de equilibrio de largo plazo que no son evidentes a través de medidas estadísticas de dependencia.
+Dado que los coeficientes de correlación constituyen una medida de dependencia contemporánea y pueden variar en el tiempo \cite{chetalova2015dependencies}, resulta interesante el hecho de que la mayoría de las parejas cointegradas mostradas en la figura \ref{fig: lin_combs} sean del tipo índice bursátil–criptomoneda. Como se observa en la figura \ref{fig:matrices_corr}, las correlaciones entre estos dos grupos tienden a ser menores en comparación con las correlaciones intra-grupo. Esto sugiere que la cointegración detectada no se explica solo con co-movimiento, sino que podría indicar la presencia de relaciones de equilibrio de largo plazo que no son evidentes a través de medidas estadísticas de dependencia.
+
+Un rasgo notable de las combinaciones lineales es la presencia de caídas pronunciadas a inicios de 2021 en aquellas que incluyen a DOGE. Este comportamiento coincide con el brusco en el precio de Dogecoin durante ese periodo, impulsado principalmente por dinámicas especulativas y de viralidad en redes sociales. El incremento abrupto de DOGE, ponderado por un coeficiente negativo en el vector de cointegración, actúa como una perturbación que desplaza al sistema lejos del equilibrio, produciendo los descensos observados en la combinación lineal, seguidos de una relajación más gradual.
 
 \section{Redes Neuronales}
-En esta sección, se trabajó con modelos multicapa LSTM, univariados y 
-de salida única para hacer predicciones sobre el periodo 21/05/2024 - 07/02/2025, correspondiente al
+
+En esta sección, se trabajó con modelos multicapa LSTM, univariados y bivariados
+de salida única y bisalida respectivamente, para hacer predicciones de precios reescalados con la ecuación \ref{eq:minmax} sobre el periodo 21/05/2024 - 07/02/2025, correspondiente al
 último 10\% de los datos, siendo el 90\% restante  utilizado para entrenamiento y validación; el 
-periodo 2017-11-09 - 2023-08-24 (80\% de los datos) corresponde al entrenamiento de la red, y el 
+periodo 2017-11-09 - 2023-08-24 (80\% de los datos) corresponde al entrenamiento de las redes, y el 
 periodo 2023-08-25 - 2024-05-20 al conjunto de validación.\\
 Para evitar fuga de datos, se utilizaron precios reescalados aplicando la ecuación \ref{eq:minmax} 
 al conjunto de entrenamiento y usando los datos máximo y mínimo de ese periodo para escalar los 
@@ -92,23 +86,23 @@ conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:
     \begin{subfigure}{\linewidth}
         \centering
         \includegraphics[width=\linewidth]{fig_results/train_sets.png}
+
+        \caption{\small Conjuntos de entrenamiento}
     \end{subfigure}
 
-    \begin{subfigure}{\linewidth}
+    \begin{subfigure}{0.49\linewidth}
         \centering
         \includegraphics[width=\linewidth]{fig_results/val_sets.png}
+        \caption{\small Conjuntos de validación}
     \end{subfigure}
-
-    \begin{subfigure}{\linewidth}
+    \hfill
+    \begin{subfigure}{0.49\linewidth}
         \centering
         \includegraphics[width=\linewidth]{fig_results/test_sets.png}
+        \caption{\small Conjuntos de prueba}
     \end{subfigure}
 
-    \caption{\textbf{(a)} Conjuntos de entrenmiento, escalados entre 0 y 1 como consecuencia de 
-    aplicar la ecuación \ref{eq:minmax} \textbf{(b)} Conjuntos de validación, la escala no está 
-    estrictamente entre 0 y 1 debido a que los datos máximo y mínimo utilizados para reescalar fueron 
-    obtenidos del respectivo conjunto de entrenamiento, misma situación con \textbf{(c)} Conjuntos de
-     prueba.\\
+    \caption{Segmentación del horizonte temporal para entrenamiento, validación, y prueba de la red. Los conjuntos de entrenamiento se encuentran estrictamente entre 0 y 1, los de validación y prueba se salen ligeramente de esa escala, pues se usa el esaclador del conjunto de entrenamiento para transformarlos. \\
     \rule{\linewidth}{0.5pt}}
     \label{fig:series_traintest}
 \end{figure}
@@ -120,7 +114,9 @@ conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:
 
 \ref{fig:series_traintest}.\\
 \subsection{Modelos Univariados}
-Las red neuronal univariada de salida única consta de 5 capas, las cuales se describen en la tabla  \ref{tab:arch_uni} 
+
+La arquitectura usada consta de 5 capas, las cuales se describen en la tabla  \ref{tab:arch_uni} 
+
 \begin{table}[H]
     \centering
     \begin{tabular}{|c c c c c|}
@@ -138,8 +134,7 @@ Las red neuronal univariada de salida única consta de 5 capas, las cuales se de
          5 & Dense & 1 & Tanh & No aplica\\
          \bottomrule
     \end{tabular}
-    \caption{Arquitectura de la red neuronal univariada de salida única. La capa 3 sirve como regularización 
-    para evitar el sobreajuste.}
+    \caption{Arquitectura de las redes LSTM usadas . La capa 3 sirve como regularización para evitar el sobreajuste.}
     \label{tab:arch_uni}
 \end{table}
 La elección de dos capas LSTM apiladas en lugar de una sola, mejora la capacidad de la red para detectar 
@@ -147,53 +142,36 @@ patrones más complejos en las series. La capa de Dropout incorporada actúa com
 regularización que reduce el riesgo de sobreajuste al evitar que el modelo dependa en exceso de ciertas 
 conexiones. Posteriormente, se incluye una capa densa intermedia de 32 neuronas, cuya función, además de 
 reducir progresivamente la dimensión de la representación generada por las capas LSTM, introduce una 
-transformación no lineal adicional que introduce aumenta la complejidad del resultado, 
+transformación no lineal adicional que aumenta la complejidad del resultado, 
 antes de llegar a la capa de salida, cuya única neurona proporciona la predicción final.\\
-Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, utilizando un batch size de 
-32 y un máximo de 90 épocas. El entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
+Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, usando un máximo de 90 épocas. El entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
 consecutivas la función de pérdida (Mean Squared Error) no disminuía al menos 0.0001, este se detuviera 
-de forma anticipada. Se realizaron cuatro entrenamientos: dos utilizando el conjunto de validación y dos 
+de forma anticipada. Se probaron cuatro condiciones de entrenamiento: dos utilizando el conjunto de validación y dos 
 integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los datos para entrenar). En cada caso, se 
-probó con un batch size de 64 y con otro de 32.
+probó con un batch size (BS) de 64 y con otro de 32.
 A modo de análisis cualitativo de las diferentes condiciones de entrenamiento y su 
 interacción con los coeficientes de correlación entre las series, se hizo 
-\textit{Transfer learning}, es decir usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
-se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$; 
-las métricas de dichas predicciones se comparan con el respectivo coeficiente de correlación de Pearson y de Distancia en la 
-figura \ref{fig:scatter_cc_mse}.\\ En dicha figura, se observa que, pese a no haber una
- dependencia clara y determinista entre el coeficiente de correlación y la métrica de las
-  predicciones (MSE), sí existe una tendencia evidente de dicha métrica a disminuir conforme 
-  aumenta el coeficiente de correlación, tanto PCC como DCC, tendencia que es más fácilmente 
-  observable cuando los modelos son entrenados con índices bursátiles.
+\textit{Transfer learning}, es decir, usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
+se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$. Además de función de pérdida, MSE se uso también como métrica de desempeño, las métricas promedio de dichas predicciones por condición de entrenamiento se comparan en la tabla \ref{tab: mean mse}
 
-\begin{figure}[H]
+  \begin{table}[H]
     \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        & \multicolumn{2}{|c|}{\textbf{Con validación}} &\multicolumn{2}{|c|}{\textbf{Sin validación}}\\ 
+        \hline
+        & \textbf{BS = 32}  & \textbf{BS = 64} & \textbf{BS = 32} & \textbf{BS = 64}\\
+        \hline
+        $\langle MSE \rangle$ & 0.009 & 0.01 & 0.012 & 0.013\\
+        \hline
+        $\sigma_{MSE}$ & 0.02 & 0.018 & 0.03 & 0.034\\
+        \hline
+    \end{tabular}
+    \caption{Promedios y desviaciones estándar de $MSE$ para las predicciones en transfer learning con cada condición de entrenamiento.}
+    \label{tab: mean mse}
+\end{table}
 
-    \begin{subfigure}{\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{fig_results/todos_los_modelos.png}
-    \end{subfigure}
-
-    \begin{subfigure}{\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{fig_results/modelos_trn_indices.png}
-    \end{subfigure}
-
-    \begin{subfigure}{\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{fig_results/modelos_trn_criptomonedas.png}
-    \end{subfigure}
-
-    \caption{Gráficos de dispersión de coeficiente de corelación contra MSE com cada 
-    configuración de entrenamiento. En \textbf{(a)} se exponen las predicciones de todos los 
-    modelos, en \textbf{(b)} solo los entrenados con índices bursátiles y en \textbf{(c)} los 
-    entrenados con criptomonedas.\\ 
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:scatter_cc_mse}
-\end{figure}
-
- Como se observa en la figura \ref{fig:scatter_cc_mse}, el entrenamiento con validación y batch size de 32 obtuvo 
-las métricas más bajas. Las curvas de entrenamiento correspondientes pueden consultarse en la figura\ref{fig:train_curves}
+HABLAR DE LA TABLA Y PONER SCATTERPLOTS
 
 \begin{figure}[H]
     \centering
@@ -208,7 +186,7 @@ las métricas más bajas. Las curvas de entrenamiento correspondientes pueden co
     \centering
     
 
-    \includegraphics[width = \linewidth]{fig_results/predict_univ_val_bs32.png}
+    \includegraphics[width = \linewidth]{fig_results/nuevas_predicts.png}
     \caption{Predicicones de la arquitectura univariada, para cada serie se entrenó uun modelo. Las series de tiempo de datos reales y predicciones se exhiben junto a sus respectivas gráficas de dispersión (Datos reales vs Predicciones)\\
     \rule{\linewidth}{0.5 pt}}
     \label{fig:test_pred_real_vs}

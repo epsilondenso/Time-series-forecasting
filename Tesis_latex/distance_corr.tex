@@ -1,13 +1,13 @@
-El Coeficiente de correlación de Distancia (DCC, por sus siglas en inglés), es una medida de la dependencia entre
-dos variables aleatorias. A diferencia del Coeficiente de Correlación de Pearson, el DCC es sensible a relaciones 
-no lineales entre variables, más aún, dicho coeficiente se anula si y solo si las variables son independientes \cite{szekely2007measuring}. Lo anterior en contraste con el PCC, que puede ser igual a cero incluso cuando las variables son dependientes. 
+El coeficiente de correlación de distancia ($DCC$, por sus siglas en inglés), es una medida de la dependencia entre
+dos variables aleatorias. A diferencia del coeficiente de correlación de Pearson, el $DCC$ es sensible a relaciones 
+no lineales entre variables, más aún, dicho coeficiente se anula si y solo si las variables son independientes \cite{szekely2007measuring}. Lo anterior en contraste con el $PCC$, que puede ser igual a cero incluso cuando las variables son dependientes. 
 El coeficiente de correlación de distancia entre dos variables aleatorias se define como:
 \\
 \\
 \begin{equation}
   DCC(X,Y) = \frac{dCov(X,Y)}{\sqrt{dVar(X)dVar(Y)}}
 \end{equation}
-
+\\
 Donde $dCov(X, Y)$ es la covarianza de distancia entre $X$ e $Y$, dada por:
 
 \begin{equation}
@@ -47,12 +47,12 @@ Si análogamente hacemos $b_{ij} = |Y_i - Y_j|$, obtenemos:
     \label{eq:dcov}
 \end{equation}
 
-La figura \ref{fig: ilustrative corr} ofrece ejemplos visuales de lo anterior, en los que $DCC > PCC$ cuando la estructura entre variables es fuertemente no lineal, $DCC \approx PCC$ cuando la dependencia entre variables está equilibrada entre compónentes lineales y no lineales, y $DCC < PCC$ cuando dicha dependencia es altamente lineal. \\
+La figura \ref{fig: ilustrative corr} ofrece ejemplos visuales de lo anterior, en los que $DCC > PCC$ cuando la estructura entre variables es fuertemente no lineal, $DCC \approx PCC$ cuando la dependencia entre variables está aproximadamente equilibrada entre compónentes lineales y no lineales, y $DCC < PCC$ cuando dicha dependencia es altamente lineal. \\
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\linewidth]{fig_results/ilustrative_correlation.png}
-    \caption{Ejemplos sintéticos generados a partir de simulaciones aleatorias a las que se aplicaron transformaciones no lineales, con el objetivo de ilustrar situaciones en las que el coeficiente de correlación de Pearson y el coeficiente de correlación de distancia difieren.\\\rule{\linewidth}{0.5pt}}
+    \caption{Ejemplos sintéticos generados a partir de simulaciones aleatorias a las que se aplicaron transformaciones no lineales con el objetivo de ilustrar situaciones en las que el coeficiente de correlación de Pearson y el de distancia difieren.\\\rule{\linewidth}{0.5pt}}
     \label{fig: ilustrative corr}
 \end{figure}
 \newpage

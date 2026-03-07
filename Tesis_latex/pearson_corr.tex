@@ -5,7 +5,8 @@ Cov(X, Y) = E[(X - E[X])(Y - E[Y])]
 \end{equation}
 La ecuación \ref{eq: covarianza} mide qué tanto se alejan $X$ e $Y$ conjuntamente de sus respectivas medias, sin embargo, la maginitud de $Cov(X, Y)$ depende de las unidades y la escala de las variables, lo cual dificulta su interpretación, por lo que suele usarse el coeficiente de correlación de Pearson en su lugar.\\
 El coeficiente de corrrelación de Pearson, denotado como $PCC$, mide qué tanto dependen linealmente dos 
-variables aleatorias $X$ e $Y$, en cuanto a intencidad y dirección, es decir $PCC(X, Y) > 0$ ($< 0$) sugiere que un aumento(disminución) en $X$ implica un aumento en $Y$. 
+variables aleatorias $X$ e $Y$, en cuanto a intencidad y dirección, es decir $PCC(X, Y) > 0$ ($< 0$) sugiere que un aumento (disminución) en $X$ implica un aumento (disminución) en $Y$. 
+
 El $PCC$ está dado por:
 
 \begin{equation}
@@ -13,9 +14,10 @@ El $PCC$ está dado por:
     \label{eq: PCC}
 \end{equation}
 
-Además como el $PCC$ es básicamente la covarianza de las dos variables, pero normalizada por sus desviaciones estándar, se cumple que $-1 \leq PCC \leq 1$, por lo que es más fácil de interpretar que la covarianza. Sin embargo, entre las limitaciones de usar la ecuación \ref{eq: PCC}, es que este coeficiente de correlación no caracteriza la independcia de variables aleatorias o datos muestrales, pues al capturar solo la estructura lineal entre variables, puede ocurrir que $PCC(X, Y) = 0$ aún cuando $X$ e $Y$ no son independientes.
+Además, como el $PCC$ es básicamente la covarianza de las dos variables, pero normalizada por sus desviaciones estándar, se cumple que $-1 \leq PCC \leq 1$, por lo que es más fácil de interpretar que la covarianza. Sin embargo, entre las limitaciones de usar la ecuación \ref{eq: PCC}, es que este coeficiente de correlación no caracteriza la independencia de variables aleatorias o datos muestrales, pues al capturar solo la estructura lineal entre variables, puede ocurrir que $PCC(X, Y) = 0$ aún cuando $X$ e $Y$ no son independientes.
 
 La figura \ref{fig: ilust_pcc} muestra gráficos de dispersión entre dos simulaciones aleatorias para diferentes valores de $PCC$
+
 \begin{figure}[H]
     \centering
     \includegraphics[width = \linewidth]{fig_results/ilustrative_pcc.png}
