@@ -1,0 +1,19 @@
+\newpage
+\begin{figure}[H]
+    \centering
+    
+   \includegraphics[width = \linewidth]{fig_results/train_curves_val_b32.png}
+    \caption{Curvas de entrenamiento usando los conjuntos de validación, con batch size = 32. En La parada temprana está implementada de tal forma que la época en la cual la función de pérdida alcanza el mínimo, determina los pesos finales del modelo; se hace énfasis en dicha época con una línea vertical en cada gráfica. Por otro lado, en la primera y tercera columna la escala es logarítmica, pues permite observar mejor las fluctuaciones en la función de pérdida evaluada en los conjuntos de validación.\\
+    \rule{\linewidth}{0.5 pt}}
+    \label{fig:train_curves}
+\end{figure}
+
+\newpage
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[width= 0.7\linewidth]{fig_results/biv_trn_curves.png}
+    \caption{Curvas de entrenamiento para cada modelo bivariado. La época óptima se decidió por el mínimo de la función de pérdida evaluada en el conjunto de validación, así, se observa que los pesos se eligen en una época justo antes de que el modelo comience a sobreajustar.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:curvas_biv}
+\end{figure}

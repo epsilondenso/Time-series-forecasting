@@ -6,14 +6,6 @@ Otra posible forma de introducir los coeficientes de correlación en el análisi
 Donde $B_{ij}$ representa al modelo bivariado entrenado con la pareja de series $(X^i, X^j)$ y, por comodidad en la notación, se ha suprimido el subíndice $t$. 
 Los parámetros del entrenamiento fueron también muy similares, con la excepción de que la época óptima (la época cuyos pesos se quedan en el modelo final) fue decidida por el mínimo de la función de pérdida evaluada en el conjunto de validación, pues con este enfoque bivariado, los modelos tienden a subreajustar y una parada temprana implementada de esta forma, mitiga el problema.Las respectivas curvas de entrenamiento pueden consultarse en la figura \ref{fig:curvas_biv}. \\
 
-\begin{figure}[H]
-    \centering    
-    \includegraphics[width= 0.7\linewidth]{fig_results/biv_trn_curves.png}
-    \caption{Curvas de entrenamiento para cada modelo bivariado. La época óptima se decidió por el mínimo de la función de pérdida evaluada en el conjunto de validación, así, se observa que los pesos se eligen en una época justo antes de que el modelo comience a sobreajustar.\\
-    \rule{\linewidth}{0.5pt}}
-    \label{fig:curvas_biv}
-\end{figure}
-
 De este modo y con el objetivo de estudiar el efecto del aprendizaje conjunto de la red neuronal, así como la interacción de este efecto con los coeficientes de correlación entre las series, para cada serie de tiempo $X^i$ se toman las predicciones generadas con su respectivo modelo univariado y aquellas generadas con $B_{ij}$,  y se calcula el cambio en el error cuadrático medio:
 
 \begin{equation}

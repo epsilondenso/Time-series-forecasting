@@ -1,5 +1,6 @@
 \section{Correlaciones}
-La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obtenidos usando el periodo 2017-11-09 -- 2023-08-24, con rendimientos normales y logarítmicosUna justificación respecto a esta elección de periodo sobre usar todo el horizonte temporal, se dará en la siguiente sección del capítulo.
+\label{res: corr}
+La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obtenidos usando el periodo 2017-11-09 -- 2023-08-24, con rendimientos normales y logarítmicos. Una justificación respecto a esta elección de periodo sobre usar todo el horizonte temporal, se dará en la siguiente sección del capítulo.
 \begin{figure}[H]
     \centering    
     \includegraphics[width = \linewidth]{fig_results/corr_coefs-trn_period.png}
@@ -8,10 +9,9 @@ La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obten
     \rule{\linewidth}{0.5pt}}
     \label{fig:matrices_corr}
 \end{figure}
-Saltan a la vista dos bloques independientes con correlaciones fuertes (más azulados) y uno de correlaciones débiles 
-(más con tendencia al amarillo) en cada matriz, indicando que los índices financieros y las criptomonedas están más
+Saltan a la vista dos bloques diagonales con correlaciones fuertes en cada matriz, indicando que los índices bursátiles y las criptomonedas están más
 correlacionados entre sí que mutuamente. No así con USDT, que en todos los casos está débilmente correlacionada incluso 
-dentro de su propio grupo económico, debido a su naturaleza estable.\\ 
+dentro de su propio grupo económico, debido a su naturaleza estable, comportamiento que también exhibe Nikkei 225 en menor medida, posiblemente debido la diferencia de temporal entre los horarios de cierre de las bolsa de valores de Japón y los otros paises en cuestión. \\ 
 No hay una diferencia importante entre usar rendimientos normales o logarítmicos, pues los respectivos coeficientes de 
 correlación son casi siempre iguales por lo menos en la primera cifra significativa.\\
 A modo de análisis más cuantitativo, la tabla \ref{tab:cc proms} compara los promedios de correlación entre cada grupo. 
@@ -31,11 +31,12 @@ A modo de análisis más cuantitativo, la tabla \ref{tab:cc proms} compara los p
          Inter - grupo & 0.10 & 0.13 & 0.12 & 0.13\\
          \hline        
     \end{tabular}
-    \caption{Coeficientes de correlación promedio por grupo económico en el periodo 2017-11-09 -- 2023-08-24. En ambos tipos de rendimientos
+    \caption{Coeficientes de correlación promedio por grupo económico en el periodo 2017-11-09 -- 2023-08-24. En ambos tipos de rendimientos el
     $PCC$ promedio más alto corresponde al grupo de índices y el $DCC$ promedio mayor al grupo de
      criptomonedas}
     \label{tab:cc proms}
 \end{table}
+
 De la tabla \ref{tab:cc proms} destaca que, en el grupo de criptomonedas y con ambos tipos de rendimientos, la diferencia entre $\langle PCC \rangle$ y $\langle DCC \rangle$ es significativamente mayor que en el grupo de índices bursátiles (por un orden de magnitud), indicando una presencia mayor de interacciones no lineales en este grupo, además, dicha diferencia se acentúa en los rendimientos normales, razón por la cual se tomarán en cuenta los coeficientes de correlación obtenidos con ellos para futuros análisis. 
 
 
@@ -50,12 +51,12 @@ Las relación entre $PCC$ y $DCC$ depende de cada serie y puede ser consultada e
 \end{figure}
 
 Aunque, como se verá más adelante, los modelos predicen precios, el análisis de dependencia se realizó sobre rendimientos porque es en ellos donde reside la estructura de correlación relevante. Las métricas sobre predicciones de precios se utilizarán para evaluar la capacidad de reconstrucción en niveles, mientras que el análisis sobre rendimientos permite capturar la dinámica subyacente entre activos.
-
+\newpage
 \section{Relaciones de cointegración}
-
+\label{res: coint}
 Dado que el objetivo de esta tesis en cuanto a cointegración, es usarla como etiqueta para comparar capacidad predictiva entre modelos LSTM, se usaron solo los datos correspondientes al periodo 2017-11-09 -- 2023-08-24 para esta parte del análisis.
 De las diez series con las que se trabajó, solo  XRP Y USDT no cumplen con ser $I(1)$, pues son estacionarias en niveles.\\
-En base a lo anterior, se aplicó el test de Johansen con un nivel de significancia del 5\% 2 a 2 con los 8 activos restantes, sin embargo, la elección del número de rezagos $p$ (ver ecuaciones \ref{eq: VAR} Y  \ref{eq: VECM}) altera ligeramente los resultados; aunque tradicionalmente se suele usar $p = 1$ en modelos VAR de series financieras, se usó $p= 1, 2$ en cada pareja, tomando las parejas que preservan la cointegración en ambas elecciones de $p$ como criterio de selección. Las parejas identificadas con este método se muestran en la figura \ref{fig: lin_combs}.
+En base a lo anterior, se aplicó el test de cointgegración de Johansen con un nivel de significancia del 5\% 2 a 2 con los 8 activos restantes, sin embargo, la elección del número de rezagos $p$ (ver ecuaciones \ref{eq: VAR} Y  \ref{eq: VECM}) altera ligeramente los resultados; aunque tradicionalmente se suele usar $p = 1$ en modelos VAR de series financieras, se usó $p= 1, 2$ en cada pareja, tomando las parejas que preservan la cointegración en ambas elecciones de $p$ como criterio de selección. Las parejas identificadas con este método se muestran en la figura \ref{fig: lin_combs}.
 
 \begin{figure}[H]
     \centering
@@ -65,20 +66,20 @@ En base a lo anterior, se aplicó el test de Johansen con un nivel de significan
     \label{fig: lin_combs}
 \end{figure}
 
-Dado que los coeficientes de correlación constituyen una medida de dependencia contemporánea y pueden variar en el tiempo \cite{chetalova2015dependencies}, resulta interesante el hecho de que la mayoría de las parejas cointegradas mostradas en la figura \ref{fig: lin_combs} sean del tipo índice bursátil–criptomoneda. Como se observa en la figura \ref{fig:matrices_corr}, las correlaciones entre estos dos grupos tienden a ser menores en comparación con las correlaciones intra-grupo. Esto sugiere que la cointegración detectada no se explica solo con co-movimiento, sino que podría indicar la presencia de relaciones de equilibrio de largo plazo que no son evidentes a través de medidas estadísticas de dependencia.
+Dado que los coeficientes de correlación constituyen una medida de dependencia contemporánea y pueden variar en el tiempo \cite{chetalova2015dependencies}, resulta interesante el hecho de que la mayoría de las parejas cointegradas mostradas en la figura \ref{fig: lin_combs} sean del tipo índice bursátil–criptomoneda. Como se observa en la figura \ref{fig:matrices_corr} y la tabla \ref{tab:cc proms}, las correlaciones entre estos dos grupos tienden a ser menores en comparación con las correlaciones intra-grupo. Esto sugiere que la cointegración detectada no se explica solo con co-movimiento, sino que podría indicar la presencia de relaciones de equilibrio de largo plazo que no son evidentes a través de medidas estadísticas de dependencia.
 
-Un rasgo notable de las combinaciones lineales es la presencia de caídas pronunciadas a inicios de 2021 en aquellas que incluyen a DOGE. Este comportamiento coincide con el brusco en el precio de Dogecoin durante ese periodo, impulsado principalmente por dinámicas especulativas y de viralidad en redes sociales. El incremento abrupto de DOGE, ponderado por un coeficiente negativo en el vector de cointegración, actúa como una perturbación que desplaza al sistema lejos del equilibrio, produciendo los descensos observados en la combinación lineal, seguidos de una relajación más gradual.
-
+Un rasgo notable de las combinaciones lineales es la presencia de caídas pronunciadas a inicios de 2021 en aquellas que incluyen a DOGE. Este comportamiento coincide con el brusco aumento en el precio de Dogecoin durante ese periodo, impulsado principalmente por dinámicas especulativas y de viralidad en redes sociales. El incremento abrupto de DOGE, ponderado por un coeficiente negativo en el vector de cointegración, actúa como una perturbación que desplaza al sistema lejos del equilibrio, produciendo los descensos observados en la combinación lineal, seguidos de una relajación más gradual.
+\newpage
 \section{Redes Neuronales}
 
 En esta sección, se trabajó con modelos multicapa LSTM, univariados y bivariados
-de salida única y bisalida respectivamente, para hacer predicciones de precios reescalados con la ecuación \ref{eq:minmax} sobre el periodo 21/05/2024 - 07/02/2025, correspondiente al
+de salida única y bisalida respectivamente, para hacer predicciones tipo \textit{one step ahead} de precios reescalados con la ecuación \ref{eq:minmax} sobre el periodo 21/05/2024 -- 07/02/2025, correspondiente al
 último 10\% de los datos, siendo el 90\% restante  utilizado para entrenamiento y validación; el 
-periodo 2017-11-09 - 2023-08-24 (80\% de los datos) corresponde al entrenamiento de las redes, y el 
-periodo 2023-08-25 - 2024-05-20 al conjunto de validación.\\
+periodo 2017-11-09 -- 2023-08-24 (80\% de los datos) corresponde al entrenamiento de las redes, y el 
+periodo 2023-08-25 -- 2024-05-20 al conjunto de validación.\\
 Para evitar fuga de datos, se utilizaron precios reescalados aplicando la ecuación \ref{eq:minmax} 
 al conjunto de entrenamiento y usando los datos máximo y mínimo de ese periodo para escalar los 
-conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:series_traintest}
+conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:series_traintest}. Dicho esto, en las secciones \ref{res: corr} y \ref{res: coint}, se tomó en cuenta solo el periodo\\ 2017-11-09 -- 2024-05-20, pues incluir todo el horizonte temporal, implicaría fuga de información desde el periodo de evaluación hacia el análisis previo al entrenamiento de los modelos, afectando la interpretación de los resultados fuera de muestra.
 
 \begin{figure}[H]
     \centering
@@ -108,14 +109,15 @@ conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:
 \end{figure}
 
 
-\begin{comment}
-
-\end{comment}
-
-\ref{fig:series_traintest}.\\
 \subsection{Modelos Univariados}
 
-La arquitectura usada consta de 5 capas, las cuales se describen en la tabla  \ref{tab:arch_uni} 
+La arquitectura usada consta de 5 capas, las cuales se describen en la tabla \ref{tab:arch_uni}. La elección de dos capas LSTM apiladas en lugar de una sola, mejora la capacidad de la red para detectar 
+patrones más complejos en las series. La capa de Dropout incorporada actúa como un mecanismo de 
+regularización que reduce el riesgo de sobreajuste al evitar que el modelo dependa en exceso de ciertas 
+conexiones. Posteriormente, se incluye una capa densa intermedia de 32 neuronas, cuya función, además de 
+reducir progresivamente la dimensión de la representación generada por las capas LSTM, introduce una 
+transformación no lineal adicional que aumenta la complejidad del resultado, 
+antes de llegar a la capa de salida, cuya única neurona proporciona la predicción final.\\
 
 \begin{table}[H]
     \centering
@@ -137,18 +139,17 @@ La arquitectura usada consta de 5 capas, las cuales se describen en la tabla  \r
     \caption{Arquitectura de las redes LSTM usadas . La capa 3 sirve como regularización para evitar el sobreajuste.}
     \label{tab:arch_uni}
 \end{table}
-La elección de dos capas LSTM apiladas en lugar de una sola, mejora la capacidad de la red para detectar 
-patrones más complejos en las series. La capa de Dropout incorporada actúa como un mecanismo de 
-regularización que reduce el riesgo de sobreajuste al evitar que el modelo dependa en exceso de ciertas 
-conexiones. Posteriormente, se incluye una capa densa intermedia de 32 neuronas, cuya función, además de 
-reducir progresivamente la dimensión de la representación generada por las capas LSTM, introduce una 
-transformación no lineal adicional que aumenta la complejidad del resultado, 
-antes de llegar a la capa de salida, cuya única neurona proporciona la predicción final.\\
+
 Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, usando un máximo de 90 épocas. El entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
 consecutivas la función de pérdida (Mean Squared Error) no disminuía al menos 0.0001, este se detuviera 
 de forma anticipada. Se probaron cuatro condiciones de entrenamiento: dos utilizando el conjunto de validación y dos 
 integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los datos para entrenar). En cada caso, se 
 probó con un batch size (BS) de 64 y con otro de 32.
+Si bien la forma usual de implementar una parada temprana en el entrenamiento es monitorear la 
+función de pérdida evaluada en el conjunto de validación y no en el de entrenamiento, optar por la 
+segunda alternativa en este caso, sino que otorga predicciones menos suaves sobre el conjunto 
+de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto. Las predicciones 
+logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:test_pred_real_vs}.
 A modo de análisis cualitativo de las diferentes condiciones de entrenamiento y su 
 interacción con los coeficientes de correlación entre las series, se hizo 
 \textit{Transfer learning}, es decir, usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
@@ -171,37 +172,46 @@ se hicieron predicciones sobre los conjuntos de prueba de todas las demás serie
     \label{tab: mean mse}
 \end{table}
 
-HABLAR DE LA TABLA Y PONER SCATTERPLOTS
+Como se observa en la tabla anterior, la configuración que en general dio mejores resultados (métricas menores), es aquella donde se tomó en cuenta el primer 80\% de los datos como entrenamiento, el siguiente 10\% como conjunto de validación y un batch size de 32. La figura \ref{fig: trn_conds} confirma visualmente lo anterior y da información adicional: correlación alta no garantiza menor error, pero la correlación baja sí parece asociada con errores grandes, aunque no hay un patrón determinista, pues el comportamiento del error depende también de las condiciones de entrenamiento y del tipo de dato con el que se entrenó al modelo, siendo los modelos entrenados con índices bursátiles los que exhiben mejor desempeño. Así pues, la configuración 80\% entrenamiento y BS = 32 se adoptó para los análisis posteriores con el objetivo de minimizar la influencia de las condiciones de entrenamiento en el error de predicción, de modo que las variaciones observadas en el MSE puedan atribuirse principalmente a las diferencias de coeficientes de correlación entre cada par de series. 
 
 \begin{figure}[H]
     \centering
-    
-   \includegraphics[width = \linewidth]{fig_results/train_curves_val_b32.png}
-    \caption{Curvas de entrenamiento usando los conjuntos de validación, con batch size = 32. En La parada temprana está implementada de tal forma que la época en la cual la función de pérdida alcanza el mínimo, determina los pesos finales del modelo; se hace énfasis en dicha época con una línea vertical en cada gráfica. Por otro lado, en la primera y tercera columna la escala es logarítmica, pues permite observar mejor las fluctuaciones en la función de pérdida evaluada en los conjuntos de validación.\\
-    \rule{\linewidth}{0.5 pt}}
-    \label{fig:train_curves}
+
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/train_conds_all.png}
+
+        \caption{\small Todos los modelos}
+    \end{subfigure}
+
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/train_conds_index.png}
+        \caption{\small Modelos entrenados con índices bursátiles}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig_results/train_conds_cripto.png}
+        \caption{\small Modelos entrenados con criptomonedas}
+    \end{subfigure}
+
+    \caption{Gráficos de dispersión de coeficientes de correlación vs $MSE$, tomar en cuenta el conjunto de validación, así como un batch size (BS) de 32, disminuye las métricas. Los marcadores de color sólido corresponden a las párejas cointegradas.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig: trn_conds}
 \end{figure}
 
+
+
 \begin{figure}[H]
     \centering
-    
-
     \includegraphics[width = \linewidth]{fig_results/nuevas_predicts.png}
     \caption{Predicicones de la arquitectura univariada, para cada serie se entrenó uun modelo. Las series de tiempo de datos reales y predicciones se exhiben junto a sus respectivas gráficas de dispersión (Datos reales vs Predicciones)\\
     \rule{\linewidth}{0.5 pt}}
     \label{fig:test_pred_real_vs}
 \end{figure}
 
-Si bien la forma usual de implementar una parada temprana en el entrenamiento es monitorear la 
-función de pérdida evaluada en el conjunto de validación y no en el de entrenamiento, optar por la 
-segunda alternativa en este caso, no solo no afecta la capacidad de generalización de la red, como se 
-observa en la figura \ref{fig:train_curves}, sino que otorga predicciones menos suaves sobre el conjunto 
-de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto. Las predicciones 
-logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:test_pred_real_vs}.
-\begin{comment}
 
-\end{comment}
-En el contexto del \textit{Transfer learning}, existe la técnica del \textit{Fine Tunning} o \textit{Refinamiento}, la cual consiste en aprovechar lo "aprenndido" por un modelo previamente entrenado para trabajar con un dataset distinto o realizar una tarea más específica, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0; dicha técnica fue utilizada para evaluar la intervención de los coeficientes de correlación en la predicción de los modelos, en dicho \textit{Refinamiento}, para evitar sobreajuste, la parada temprana se implementó para monitorear la función de pérdida evaluada en el conjunto de validación. 
 
 
 En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los datos en las series de criptomonedas están incompletos, por lo menos en los conjuntos de entrenamiento, pues no hay datos que predecir en las regiones intermedias de los ejes X y , como consecuencia, las predicciones para los datos mayores son peores comparadas con las de los datos menores. Para tener un mejor panorama de lo anterior, se anexan ejemplos de gráficas de dispersión para las predicciones en el \textit{Transfer learning}

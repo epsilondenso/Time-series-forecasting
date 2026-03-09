@@ -9,7 +9,6 @@ colores = ['cyan', 'blue', 'teal', 'purple', 'royalblue', 'red', 'orangered', 'g
 first_approach_coint_pairs = ["DAX40 y BTC", "FTSE250 y XRP", "FTSE250 y DOGE", "DAX40 y XRP", "BTC y XRP", "SP500 y DOGE", "DAX40 y DOGE", "BTC y DOGE", "ETH y DOGE"] 
 
 johansen_coint_pairs = ['Nikkei225 y DOGE',
- 'SP500 y DAX40',
  'SP500 y DOGE',
  'DAX40 y DOGE',
  'FTSE250 y DOGE',
