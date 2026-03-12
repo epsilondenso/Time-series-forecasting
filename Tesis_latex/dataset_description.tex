@@ -26,11 +26,12 @@ Es decir, se reescalaron los precios para que todos estén entre 0 y 1, lo que a
 Para calcular el coeficiente de correlación de Pearson y que esta sea una medida confiable, no basta con tener una escala comparable, es necesario que las series sean estacionarias; para ello, se obtienen los rendimientos y logarítmicos a partir de los precios de cierre ajustados de cada activo, mismos que se muestran en la figura \ref{fig:rendimientos}.\\
 Finalmente, en la figura \ref{fig:histogramas} se encuentra una comparación entre los histogramas de precios, precios reescalados y los dos tipos de rendimientos mencionados anteriormente para cada activo.\\
 Pese a no ser una prueba rigurosa , observar los histogramas da nociones sobre la estacionareidad de cada serie, siendo los de los dos tipos de rendimientos, las más estrechas y centradas en un solo valor, indicando media constante. Nótese que con USDT, los histogramas de precios y rendimientos son muy parecidos entre sí, esto debido a su naturaleza de \textit{stablecoin}, diseñada para valer siempre aproximadamente lo mismo que el dolar estadounidense, con lo cual, los precios de USDT son fundamentalmente diferentes a los de las otras series, en tanto que, como se aclarará más adelante USDT $\sim I(0)$.
-\newpage
+\\
+\\
 \begin{figure}[H]
     \centering    
-    \includegraphics[width=\linewidth]{fig_results/nuevos_precios.png}
-    \caption{Gráficas de las series temporales a tratar, correspondintes a precios de cierre ajustados, en el recuadro superior están los índices bursátiles y en el inferior las criptomonedas. Se observa que los precios no están en una escala comparable, guardando diferencias de órdenes de magnitud.\\
+    \includegraphics[width=\linewidth]{fig_results/nuevos-nuevos_precios.png}
+    \caption{Gráficas de las series temporales a tratar, correspondintes a precios de cierre ajustados. Se observa que no están en una escala comparable, guardando diferencias de órdenes de magnitud.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:precios}
 \end{figure}
@@ -38,7 +39,7 @@ Pese a no ser una prueba rigurosa , observar los histogramas da nociones sobre l
 
 \begin{figure}[H]
     \centering    
-    \includegraphics[width=\linewidth]{fig_results/nuevos_minmax.png}
+    \includegraphics[width=\linewidth]{fig_results/nuevos_nuevos_minmax.png}
     \caption{Precios de cierre reescalados. La ecuación \ref{eq:minmax} coloca todos los datos entre 0 y 1.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:minmax}

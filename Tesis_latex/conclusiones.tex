@@ -1,0 +1,9 @@
+En conclusión, para el conjunto de datos analizado en esta tesis, los resultados obtenidos sugieren que las relaciones de equilibrio asociadas a la presencia de cointegración entre pares de series, no juega un papel decisivo en el desempeño de modelos predictivos one-step ahead basados en arquitecturas LSTM de aprendizaje profundo.
+
+Por otra parte, la dependencia estadística entre series, medida mediante los coeficientes de correlación de Pearson y de distancia, muestra una influencia positiva pero limitada cuando se emplean modelos univariados junto con técnicas de transfer learning. No obstante, esta aparenta ser sensible a las condiciones de entrenamiento y al dataset en cuestión; en particular, el proceso de ajustar los pesos de un modelo preentrenado (fine tuning) tiende a diluir el efecto de dichas correlaciones.
+
+Asimismo, el uso de modelos bivariados sugiere que el aprendizaje conjunto de dos series puede introducir ruido en las predicciones, lo cual se refleja en valores de $MSE$ mayores. En este contexto, no destaca algún efecto asociado a los coeficientes de correlación ni a la presencia de cointegración.
+
+Finalmente, la exploración de horizontes de predicción más largos (n-step ahead) establece una posible dirección de trabajo futuro que podría arrojar mayor información sobre el papel de las dependencias estadísticas y relaciones de equilibrio entre series en el desempeño de modelos predictivos basados en aprendizaje profundo.
+
+En conjunto, lo anterior sugiere que, al menos en el contexto de predicciones one-step ahead con modelos LSTM, las dependencias estadísticas tradicionales entre series financieras no se traducen necesariamente en mejoras sustanciales o sistemáticas en el desempeño predictivo. Esto pone de manifiesto la necesidad de seguir explorando la interacción entre métodos estadísticos clásicos y modelos modernos de aprendizaje automático.

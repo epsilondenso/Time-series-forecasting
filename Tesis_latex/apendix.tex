@@ -1,3 +1,6 @@
+
+\section{A}
+A continuación, se muestran las curvas de entrenamiento correspondientes a los modelos univariados, y algunas de las corresponidentes curvas de los modelos bivariados. 
 \newpage
 \begin{figure}[H]
     \centering
@@ -17,3 +20,37 @@
     \rule{\linewidth}{0.5pt}}
     \label{fig:curvas_biv}
 \end{figure}
+
+\section{B}
+\subsection{Barras de error}
+El error estándar en la media (SEM) de las gráficas de promedio por intervalo expuestas en la sección \ref{sec: results univ}, está dado por:
+
+\begin{equation}
+    SEM = \frac{\sigma_i}{\sqrt{N_i}}
+    \label{eq:barra_error}
+\end{equation}
+
+Donde $\sigma_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo y $N_i$ es el número de muestras en dicho intervalo.  De la ecuación \ref{eq:barra_error}, se tiene que el error es directamente proporcional a la desviación estándar del intervalo, pero inversamente proporcional a la raíz de la cantidad de operaciones, dicho lo anterior, la siguiente figura expone la cantidad de observaciones por intervalo de correlación. 
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[width= 0.40\linewidth]{fig_results/n_by_bin.png}
+    \caption{Cantidad de observaciones por intervalo de correlación. La mayoría de las series se concentran en correlaciones bajas, mientras que los intervalos de correlación alta presentan pocas observaciones.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:n_by_bin}
+\end{figure}
+
+\subsection{Ajustes lineales}
+Como se mencionó en la sección \ref{sec: results univ}, con el objetivo de explorar posibles sesgos sistemáticos en las predicciones de los modelos LSTM, se realizó un ajuste lineal entre los valores predichos y los valores reales para cada experimento de transfer learning. Los parámetros promedio de dichos ajustes en función del intervalo de correalción, se exponen en la siguiente figura.
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[width= 0.5\linewidth]{fig_results/reg_lin_by_bin.png}
+    \caption{Pendiente $m$ e intercepto $b$ del ajuste lineal con y sin fine tuning.\\
+    \rule{\linewidth}{0.5pt}}
+    \label{fig:reglin_by_bin}
+\end{figure}
+
+
+
+

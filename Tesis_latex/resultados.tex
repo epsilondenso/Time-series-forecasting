@@ -110,7 +110,7 @@ conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:
 
 
 \subsection{Modelos Univariados}
-
+\label{sec: results univ}
 La arquitectura usada consta de 5 capas, las cuales se describen en la tabla \ref{tab:arch_uni}. La elección de dos capas LSTM apiladas en lugar de una sola, mejora la capacidad de la red para detectar 
 patrones más complejos en las series. La capa de Dropout incorporada actúa como un mecanismo de 
 regularización que reduce el riesgo de sobreajuste al evitar que el modelo dependa en exceso de ciertas 
@@ -196,45 +196,18 @@ Como se observa en la tabla anterior, la configuración que en general dio mejor
         \caption{\small Modelos entrenados con criptomonedas}
     \end{subfigure}
 
-    \caption{Gráficos de dispersión de coeficientes de correlación vs $MSE$, tomar en cuenta el conjunto de validación, así como un batch size (BS) de 32, disminuye las métricas. Los marcadores de color sólido corresponden a las párejas cointegradas.\\
+    \caption{Gráficos de dispersión de coeficientes de correlación vs $MSE$, tomar en cuenta el conjunto de validación, así como un batch size (BS) de 32, disminuye las métricas. Los marcadores de color sólido corresponden a las parejas cointegradas.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig: trn_conds}
 \end{figure}
 
+En cuanto a cointegración, no parece haber gran influencia de esta propiedad sobre el error predictivo, pues las parejas que son cointegradas no parecen alejarse mucho del promedio.\\
+
+Tomando en cuenta que los resultados anteriores se obtuvieron haciendo transfer learning simple, aún cabe preguntarse si los coeficientes de correlación tienen algún efecto en el desempeño predictivo cuando se hace \textit{fine tuning} o \textit{refinamiento}, esto es, ajustar los pesos de la red pero partiendo de un modelo ya preentrenado por otra serie, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0.
+
+Para estudiar la diferencia entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, también se introduce la métrica auxiliar $R^2$, la cual se compararó junto con EL $MSE$ mediante sus promedios por intervalo, asignando barras de error dadas por el $SEM$ (Standard Error of the Mean), dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
 
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width = \linewidth]{fig_results/nuevas_predicts.png}
-    \caption{Predicicones de la arquitectura univariada, para cada serie se entrenó uun modelo. Las series de tiempo de datos reales y predicciones se exhiben junto a sus respectivas gráficas de dispersión (Datos reales vs Predicciones)\\
-    \rule{\linewidth}{0.5 pt}}
-    \label{fig:test_pred_real_vs}
-\end{figure}
-
-
-
-
-En la figura \ref{fig:test_pred_real_vs}, se evidencía que, en general los datos en las series de criptomonedas están incompletos, por lo menos en los conjuntos de entrenamiento, pues no hay datos que predecir en las regiones intermedias de los ejes X y , como consecuencia, las predicciones para los datos mayores son peores comparadas con las de los datos menores. Para tener un mejor panorama de lo anterior, se anexan ejemplos de gráficas de dispersión para las predicciones en el \textit{Transfer learning}
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{fig_results/tf_ft_preds.png}
-    \caption{Modelos entrenados con Nikkei y SP500}
-    \label{fig:scatter_nikkei_sp500}
-\end{figure}
-
-
-En la figuras \ref{fig:scatter_nikkei_sp500}, se observa que, en todos los casos existe una fuerte correlación lineal entre datos reales y predicciones, además, el fine Tunning acerca los gráficos de dispersión a la identidad, dicho cambio es notable sobre todo en modelos en principio entrenados con criptomonedas. 
-
-Para estudiar más cuántitativamente las diferencias entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, y se compararon las métricas MSE y $R^2$ mediante sus promedios por intervalo, asignando barras de error dadas por la ecuación \ref{eq:barra_error}, dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
-
-\begin{equation}
-    SEM = \frac{\sigma_i}{\sqrt{N_i}}
-    \label{eq:barra_error}
-\end{equation}
-
-Donde $\sigma_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo, $N_i$ es el número de muestras en dicho intervalo y las siglas en inglés, $SEM$, hacen referencia añ error estándar en la media (Standard Error of the Mean).\\   
 
 \begin{figure}[H] 
     \centering 
@@ -242,19 +215,41 @@ Donde $\sigma_i$ es la desviación estándar de las métricas dentro del interva
     \begin{subfigure}{\linewidth}
         \centering
         \includegraphics[width=\linewidth]{fig_results/mse_by_bin.png}
+        \caption{$MSE$}
     \end{subfigure}
 
     \begin{subfigure}{\linewidth}
         \centering
         \includegraphics[width=\linewidth]{fig_results/r2_by_bin.png}
+        \caption{$R^2$}
     \end{subfigure}
 
-    \caption{Comparación de \textbf{(a)}: MSE y \textbf{(b)}: $R^2$ promedio por intervalo de coeficiente de correlación,
+    \caption{Comparación de métricas promedio por intervalo de coeficiente de correlación,
     entre modelos con y sin \textit{Fine Tunning}.} 
     \label{fig:mse_con_sin_fine_tunning} 
 \end{figure}
 
-De acuerdo con la figura anterior, la dependecia del desempeño del modelo y el coeficiente de corralecaión, existe si no se hace \textit{Fine Tunning}, y no parece distinguir entre PCC Y DCC, pues ambas curvas son muy similares en el caso de $R^2$, en cuanto a $MSE$ no hay un patrón concreto para DCC, para PCC sí parece haber una tendencia de la métrica a disminuir conforme aumenta el coeficiente de correlación, pese a tener repuntes en el primer y cuarto intervalos. Al hacer  \textit{Fine Tunning}, los promedios de ambas métricas son aproximadamente constantes, eliminando la dependencia del coeficiente de correlación.
+De acuerdo con la figura anterior, reajustar los pesos del modelo elimina toda posible dependencia entre los coeficientes de correlación entre series, y no parece distinguir entre $PCC$ Y $DCC$, pues ambas curvas son muy similares en el caso de $R^2$, en cuanto a $MSE$ no hay un patrón concreto para $DCC$, para $PCC$ parece haber una leve tendencia de la métrica a disminuir conforme aumenta el coeficiente de correlación, pese a tener repuntes en el segundo y cuarto intervalos. Al hacer  \textit{Fine Tunning}, los promedios de ambas métricas son aproximadamente constantes, eliminando la dependencia del coeficiente de correlación.
 
+La figura \ref{fig:pred_univ} muestra las predicciones sobre los datos de prueba de cada serie con el modelo entrenado con ella misma, se observa, en general, poca dispersión de los datos, salvo en USDT y FTSE250, que parecen más erráticas en el perido de prueba, la caída pronunciada de Nikkei también produce 2 puntos muy separados de la predicción idea. Las pendientes también se encuentra muy cerca de 1.
+
+En la figura \ref{fig:pred_tf_ft} pueden consultarse visualmente algunas de las predicciones obtenidas usando transfer learning, con y sin fine tuning. Se observa que el aporte del fine tuning es mayormente una traslación en las predicciones, además de una leve rotación, acercando las gráficas de dispersión a la identidad. Un análisis adicional basado en ajustes lineales entre valores predichos y observados sugiere que, a medida que aumenta la correlación entre series, las predicciones tienden a estar mejor calibradas. Detalles de este análisis se presentan en el Apéndice B.
+
+\begin{figure}
+    \centering
+    \includegraphics[width = \linewidth]{fig_results/nuevas_predicts.png}
+    \caption{Para cada serie se entrenó un modelo. Las series de tiempo de datos reales y predicciones se exhiben junto a sus respectivas gráficas de dispersión (Datos reales vs Predicciones)\\
+    \rule{\linewidth}{0.5 pt}}
+    \label{fig:pred_univ}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_results/tf_ft_preds.png}
+    \caption{}
+    \label{fig:pred_tf_ft}
+\end{figure}
 
 \input{resultados_biv.tex}
