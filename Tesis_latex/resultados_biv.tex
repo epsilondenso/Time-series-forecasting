@@ -4,7 +4,7 @@ Otra posible forma de introducir los coeficientes de correlación en el análisi
 (X^i, X^j) \xrightarrow{B_{ij}} (\hat{X}^i, \hat{X}^j)
 \]
 Donde $B_{ij}$ representa al modelo bivariado entrenado con la pareja de series $(X^i, X^j)$ y, por comodidad en la notación, se ha suprimido el subíndice $t$. 
-Los parámetros del entrenamiento fueron también muy similares, con la excepción de que la época óptima (la época cuyos pesos se quedan en el modelo final) fue decidida por el mínimo de la función de pérdida evaluada en el conjunto de validación, pues con este enfoque bivariado, los modelos tienden a subreajustar y una parada temprana implementada de esta forma, mitiga el problema.Las respectivas curvas de entrenamiento pueden consultarse en la figura \ref{fig:curvas_biv}. \\
+Los parámetros del entrenamiento fueron también muy similares, con la excepción de que la época óptima (la época cuyos pesos se quedan en el modelo final) fue decidida por el mínimo de la función de pérdida evaluada en el conjunto de validación, pues con este enfoque bivariado, los modelos tienden a sobre ajustar y, una parada temprana implementada de esta forma, mitiga el problema.Las respectivas curvas de entrenamiento pueden consultarse en la figura \ref{fig:curvas_biv}. \\
 
 De este modo y con el objetivo de estudiar el efecto del aprendizaje conjunto de la red neuronal, así como la interacción de este efecto con los coeficientes de correlación entre las series, para cada serie de tiempo $X^i$ se toman las predicciones generadas con su respectivo modelo univariado y aquellas generadas con $B_{ij}$,  y se calcula el cambio en el error cuadrático medio:
 
@@ -18,7 +18,7 @@ Basta una inspección breve de la figura \ref{fig:delta_mse} para observar que, 
 \begin{figure}[H]
     \centering    
     \includegraphics[width=\linewidth]{fig_results/uni_vs_biv.png}
-    \caption{Cambio en el error cuadrático medio al entrenar con ambos activos. No se observa un patrón concreto entre $\Delta MSE$ y el coeficiente de correlación entre las series, los markadores de color sólido corresponden a las parejas que además están cointegradas. La distribución de $\Delta MSE$ está centrada en cero, lo que sugiere que el aprendizaje conjunto no tiene un efecto sistemático sobre el desempeño del modelo.\\
+    \caption{Cambio en el error cuadrático medio al entrenar con ambos activos. No se observa un patrón concreto entre $\Delta MSE = MSE_U - MSE_B$ y el coeficiente de correlación entre las series, los marcadores de color sólido corresponden a las parejas que además están cointegradas. La distribución de $\Delta MSE$ está centrada en cero, lo que sugiere que el aprendizaje conjunto no tiene un efecto sistemático sobre el desempeño del modelo.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:delta_mse}
 \end{figure}

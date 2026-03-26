@@ -11,7 +11,7 @@ La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obten
 \end{figure}
 Saltan a la vista dos bloques diagonales con correlaciones fuertes en cada matriz, indicando que los índices bursátiles y las criptomonedas están más
 correlacionados entre sí que mutuamente. No así con USDT, que en todos los casos está débilmente correlacionada incluso 
-dentro de su propio grupo económico, debido a su naturaleza estable, comportamiento que también exhibe Nikkei 225 en menor medida, posiblemente debido la diferencia de temporal entre los horarios de cierre de las bolsa de valores de Japón y los otros paises en cuestión. \\ 
+dentro de su propio grupo económico, debido a su naturaleza estable, comportamiento que también exhibe Nikkei 225 en menor medida, posiblemente debido a la diferencia entre los horarios de cierre de las bolsas de valores de Japón y los otros paises en cuestión. \\ 
 No hay una diferencia importante entre usar rendimientos normales o logarítmicos, pues los respectivos coeficientes de 
 correlación son casi siempre iguales por lo menos en la primera cifra significativa.\\
 A modo de análisis más cuantitativo, la tabla \ref{tab:cc proms} compara los promedios de correlación entre cada grupo. 
@@ -45,7 +45,7 @@ Las relación entre $PCC$ y $DCC$ depende de cada serie y puede ser consultada e
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{fig_results/corr_coefs_per_series.png}
-    \caption{Gráficas de dispersión $PCC$ vs $DCC$ para cada activo calculados usando rendimientos normales. Se hace incluso más evidente el agrupamiento entre coeficientes de correlación, siendo USDT un outlier.\\
+    \caption{Gráficas de dispersión $PCC$ vs $DCC$ para cada activo,  calculados usando rendimientos normales. Se hace incluso más evidente el agrupamiento entre coeficientes de correlación, siendo USDT un outlier.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig:scatter plots}
 \end{figure}
@@ -147,13 +147,12 @@ integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los
 probó con un batch size (BS) de 64 y con otro de 32.
 Si bien la forma usual de implementar una parada temprana en el entrenamiento es monitorear la 
 función de pérdida evaluada en el conjunto de validación y no en el de entrenamiento, optar por la 
-segunda alternativa en este caso, sino que otorga predicciones menos suaves sobre el conjunto 
-de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto. Las predicciones 
-logradas con esta arquitectura y entrenamiento se exhiben en la figura \ref{fig:test_pred_real_vs}.
-A modo de análisis cualitativo de las diferentes condiciones de entrenamiento y su 
+segunda alternativa en este caso, no causa sobre ajuste y otorga predicciones menos suaves sobre el conjunto 
+de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto.
+A modo de análisis sobre las diferentes condiciones de entrenamiento y su 
 interacción con los coeficientes de correlación entre las series, se hizo 
 \textit{Transfer learning}, es decir, usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
-se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$. Además de función de pérdida, MSE se uso también como métrica de desempeño, las métricas promedio de dichas predicciones por condición de entrenamiento se comparan en la tabla \ref{tab: mean mse}
+se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$. Además de su utilidad como función de pérdida, MSE se uso también como métrica de desempeño, las métricas promedio de dichas predicciones por condición de entrenamiento se comparan en la tabla \ref{tab: mean mse}
 
   \begin{table}[H]
     \centering
@@ -205,7 +204,7 @@ En cuanto a cointegración, no parece haber gran influencia de esta propiedad so
 
 Tomando en cuenta que los resultados anteriores se obtuvieron haciendo transfer learning simple, aún cabe preguntarse si los coeficientes de correlación tienen algún efecto en el desempeño predictivo cuando se hace \textit{fine tuning} o \textit{refinamiento}, esto es, ajustar los pesos de la red pero partiendo de un modelo ya preentrenado por otra serie, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0.
 
-Para estudiar la diferencia entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, también se introduce la métrica auxiliar $R^2$, la cual se compararó junto con EL $MSE$ mediante sus promedios por intervalo, asignando barras de error dadas por el $SEM$ (Standard Error of the Mean), dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
+Para estudiar la diferencia entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, también se introduce la métrica auxiliar $R^2$, la cual se comparó, junto con el $MSE$, mediante sus promedios por intervalo, asignando barras de error dadas por el $SEM$ (Standard Error of the Mean), dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
 
 
 
@@ -231,9 +230,9 @@ Para estudiar la diferencia entre usar o no \textit{Fine Tunning}, se dividieron
 
 De acuerdo con la figura anterior, reajustar los pesos del modelo elimina toda posible dependencia entre los coeficientes de correlación entre series, y no parece distinguir entre $PCC$ Y $DCC$, pues ambas curvas son muy similares en el caso de $R^2$, en cuanto a $MSE$ no hay un patrón concreto para $DCC$, para $PCC$ parece haber una leve tendencia de la métrica a disminuir conforme aumenta el coeficiente de correlación, pese a tener repuntes en el segundo y cuarto intervalos. Al hacer  \textit{Fine Tunning}, los promedios de ambas métricas son aproximadamente constantes, eliminando la dependencia del coeficiente de correlación.
 
-La figura \ref{fig:pred_univ} muestra las predicciones sobre los datos de prueba de cada serie con el modelo entrenado con ella misma, se observa, en general, poca dispersión de los datos, salvo en USDT y FTSE250, que parecen más erráticas en el perido de prueba, la caída pronunciada de Nikkei también produce 2 puntos muy separados de la predicción idea. Las pendientes también se encuentra muy cerca de 1.
+La figura \ref{fig:pred_univ} muestra las predicciones sobre los datos de prueba de cada serie con el modelo entrenado con ella misma, se observa, en general, poca dispersión de los datos, salvo en USDT y FTSE250, que parecen más erráticas en el perido de prueba, la caída pronunciada de Nikkei también produce 2 puntos muy separados de la predicción ideal. Las pendientes también se encuentra muy cerca de 1.
 
-En la figura \ref{fig:pred_tf_ft} pueden consultarse visualmente algunas de las predicciones obtenidas usando transfer learning, con y sin fine tuning. Se observa que el aporte del fine tuning es mayormente una traslación en las predicciones, además de una leve rotación, acercando las gráficas de dispersión a la identidad. Un análisis adicional basado en ajustes lineales entre valores predichos y observados sugiere que, a medida que aumenta la correlación entre series, las predicciones tienden a estar mejor calibradas. Detalles de este análisis se presentan en el Apéndice B.
+En la figura \ref{fig:pred_tf_ft} pueden consultarse algunas de las predicciones obtenidas usando transfer learning, con y sin fine tuning. Se observa que el aporte del fine tuning es mayormente una traslación en las predicciones, además de una leve rotación, acercando las gráficas de dispersión a la identidad. Un análisis adicional basado en ajustes lineales entre valores predichos y reales sugiere que, a medida que aumenta la correlación entre series, las predicciones tienden a estar mejor calibradas. Detalles de este análisis se presentan en el Apéndice B.
 
 \begin{figure}
     \centering
