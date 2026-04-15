@@ -113,7 +113,7 @@ conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:
 \label{sec: results univ}
 La arquitectura usada consta de 5 capas, las cuales se describen en la tabla \ref{tab:arch_uni}. La elección de dos capas LSTM apiladas en lugar de una sola, mejora la capacidad de la red para detectar 
 patrones más complejos en las series. La capa de Dropout incorporada actúa como un mecanismo de 
-regularización que reduce el riesgo de sobreajuste al evitar que el modelo dependa en exceso de ciertas 
+regularización que reduce el riesgo de sobreajuste (ver apéndice \ref{sec:overunder}) al evitar que el modelo dependa en exceso de ciertas 
 conexiones. Posteriormente, se incluye una capa densa intermedia de 32 neuronas, cuya función, además de 
 reducir progresivamente la dimensión de la representación generada por las capas LSTM, introduce una 
 transformación no lineal adicional que aumenta la complejidad del resultado, 
@@ -141,10 +141,10 @@ antes de llegar a la capa de salida, cuya única neurona proporciona la predicci
 \end{table}
 
 Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, usando un máximo de 90 épocas. El entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
-consecutivas la función de pérdida (Mean Squared Error) no disminuía al menos 0.0001, este se detuviera 
+consecutivas la función de pérdida MSE (\ref{eq:mse}) no disminuía al menos 0.0001, este se detuviera 
 de forma anticipada. Se probaron cuatro condiciones de entrenamiento: dos utilizando el conjunto de validación y dos 
 integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los datos para entrenar). En cada caso, se 
-probó con un batch size (BS) de 64 y con otro de 32.
+probó con un \textit{batch size} (ver apéndice \ref{sec:bs}) de 64 y con otro de 32.
 Si bien la forma usual de implementar una parada temprana en el entrenamiento es monitorear la 
 función de pérdida evaluada en el conjunto de validación y no en el de entrenamiento, optar por la 
 segunda alternativa en este caso, no causa sobre ajuste y otorga predicciones menos suaves sobre el conjunto 
@@ -167,11 +167,11 @@ se hicieron predicciones sobre los conjuntos de prueba de todas las demás serie
         $\sigma_{MSE}$ & 0.02 & 0.018 & 0.03 & 0.034\\
         \hline
     \end{tabular}
-    \caption{Promedios y desviaciones estándar de $MSE$ para las predicciones en transfer learning con cada condición de entrenamiento.}
+    \caption{Promedios y desviaciones estándar de $MSE$ para las predicciones en transfer learning con cada condición de entrenamiento. BS hace referencia al \textit{batch size}.}
     \label{tab: mean mse}
 \end{table}
 
-Como se observa en la tabla anterior, la configuración que en general dio mejores resultados (métricas menores), es aquella donde se tomó en cuenta el primer 80\% de los datos como entrenamiento, el siguiente 10\% como conjunto de validación y un batch size de 32. La figura \ref{fig: trn_conds} confirma visualmente lo anterior y da información adicional: correlación alta no garantiza menor error, pero la correlación baja sí parece asociada con errores grandes, aunque no hay un patrón determinista, pues el comportamiento del error depende también de las condiciones de entrenamiento y del tipo de dato con el que se entrenó al modelo, siendo los modelos entrenados con índices bursátiles los que exhiben mejor desempeño. Así pues, la configuración 80\% entrenamiento y BS = 32 se adoptó para los análisis posteriores con el objetivo de minimizar la influencia de las condiciones de entrenamiento en el error de predicción, de modo que las variaciones observadas en el MSE puedan atribuirse principalmente a las diferencias de coeficientes de correlación entre cada par de series. 
+Como se observa en la tabla anterior, la configuración que en general dio mejores resultados (métricas menores), es aquella donde se tomó en cuenta el primer 80\% de los datos como entrenamiento, el siguiente 10\% como conjunto de validación y un \textit{batch size} de 32. La figura \ref{fig: trn_conds} confirma visualmente lo anterior y da información adicional: correlación alta no garantiza menor error, pero la correlación baja sí parece asociada con errores grandes, aunque no hay un patrón determinista, pues el comportamiento del error depende también de las condiciones de entrenamiento y del tipo de dato con el que se entrenó al modelo, siendo los modelos entrenados con índices bursátiles los que exhiben mejor desempeño. Así pues, la configuración 80\% entrenamiento y BS = 32 se adoptó para los análisis posteriores con el objetivo de minimizar la influencia de las condiciones de entrenamiento en el error de predicción, de modo que las variaciones observadas en el MSE puedan atribuirse principalmente a las diferencias de coeficientes de correlación entre cada par de series. 
 
 \begin{figure}[H]
     \centering
@@ -195,7 +195,7 @@ Como se observa en la tabla anterior, la configuración que en general dio mejor
         \caption{\small Modelos entrenados con criptomonedas}
     \end{subfigure}
 
-    \caption{Gráficos de dispersión de coeficientes de correlación vs $MSE$, tomar en cuenta el conjunto de validación, así como un batch size (BS) de 32, disminuye las métricas. Los marcadores de color sólido corresponden a las parejas cointegradas.\\
+    \caption{Gráficos de dispersión de coeficientes de correlación vs $MSE$, tomar en cuenta el conjunto de validación, así como un \textit{batch size} de 32, disminuye las métricas. Los marcadores de color sólido corresponden a las parejas cointegradas.\\
     \rule{\linewidth}{0.5pt}}
     \label{fig: trn_conds}
 \end{figure}
@@ -204,7 +204,7 @@ En cuanto a cointegración, no parece haber gran influencia de esta propiedad so
 
 Tomando en cuenta que los resultados anteriores se obtuvieron haciendo transfer learning simple, aún cabe preguntarse si los coeficientes de correlación tienen algún efecto en el desempeño predictivo cuando se hace \textit{fine tuning} o \textit{refinamiento}, esto es, ajustar los pesos de la red pero partiendo de un modelo ya preentrenado por otra serie, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0.
 
-Para estudiar la diferencia entre usar o no \textit{Fine Tunning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, también se introduce la métrica auxiliar $R^2$, la cual se comparó, junto con el $MSE$, mediante sus promedios por intervalo, asignando barras de error dadas por el $SEM$ (Standard Error of the Mean), dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
+Para estudiar la diferencia entre usar o no \textit{Fine Tuning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, también se introduce la métrica auxiliar $R^2$ (\ref{eq:r2}), la cual se comparó, junto con el $MSE$, mediante sus promedios por intervalo, asignando barras de error dadas por el $SEM$  (\ref{eq:barra_error}), dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
 
 
 

@@ -2384,6 +2384,9 @@
     <bcf:citekey order="10" intorder="1">fischer2018deep</bcf:citekey>
     <bcf:citekey order="11" intorder="1">fischer2018deep</bcf:citekey>
     <bcf:citekey order="12" intorder="1">chetalova2015dependencies</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">bishop2006pattern</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">bishop2006pattern</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">babatch</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">
