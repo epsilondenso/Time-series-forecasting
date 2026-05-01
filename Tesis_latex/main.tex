@@ -154,7 +154,7 @@ Declaro que esta tesis es resultado de mi propio trabajo. Todas las fuentes de i
 
 	En los últimos años, los modelos de aprendizaje profundo han sido utilizados ampliamente para el análisis y la predicción de series de tiempo financieras. Sin embargo, la relación entre el desempeño de estos modelos y las dependencias estadísticas tradicionales entre series, como la correlación y la cointegración, no ha sido completamente estudiada. En esta tesis se explora la posible influencia de dichas relaciones en la capacidad predictiva de modelos basados en redes neuronales recurrentes de tipo Long Short-Term Memory (LSTM).
 
-	Se analizaron series temporales correspondientes a distintos índices bursátiles y criptomonedas. Primero se caracterizó la dependencia estadística entre las series mediante coeficientes de correlación de Pearson, correlación de distancia y pruebas de cointegración. Posteriormente se entrenaron modelos LSTM para realizar predicciones one-step ahead, considerando distintos esquemas de entrenamiento, incluyendo modelos univariados, transfer learning y modelos bivariados.
+	Se analizaron series temporales correspondientes a distintos índices bursátiles y criptomonedas. Primero se caracterizó la dependencia estadística entre las series mediante coeficientes de correlación de Pearson, correlación de distancia y pruebas de cointegración. Posteriormente se entrenaron modelos LSTM para realizar predicciones one-step ahead, considerando distintos esquemas de entrenamiento, incluyendo modelos univariados, \textit{transfer learning} y modelos bivariados.
 
 	Los resultados muestran que la presencia de cointegración entre pares de series no juega un papel decisivo en el desempeño predictivo de los modelos considerados. La correlación entre series presenta una influencia positiva aunque limitada y sujeta a las condiciones de entrenamiento y el conjunto de datos utilizado. En general, el aprendizaje conjunto de dos series no conduce a mejoras sistemáticas en la precisión de las predicciones.
 \tableofcontents
@@ -180,7 +180,8 @@ Declaro que esta tesis es resultado de mi propio trabajo. Todas las fuentes de i
 \input{resultados.tex}
 \chapter{Conclusiones}
 \input{conclusiones.tex}
-\chapter{Apéndice}
+\appendix
+\newpage
 \input{apendix.tex}
 \printbibliography
 \end{document}

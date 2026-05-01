@@ -167,7 +167,7 @@ se hicieron predicciones sobre los conjuntos de prueba de todas las demás serie
         $\sigma_{MSE}$ & 0.02 & 0.018 & 0.03 & 0.034\\
         \hline
     \end{tabular}
-    \caption{Promedios y desviaciones estándar de $MSE$ para las predicciones en transfer learning con cada condición de entrenamiento. BS hace referencia al \textit{batch size}.}
+    \caption{Promedios y desviaciones estándar de $MSE$ para las predicciones en \textit{transfer learning} con cada condición de entrenamiento. BS hace referencia al \textit{batch size}.}
     \label{tab: mean mse}
 \end{table}
 
@@ -220,11 +220,12 @@ Para estudiar la diferencia entre usar o no \textit{Fine Tuning}, se dividieron 
     \begin{subfigure}{\linewidth}
         \centering
         \includegraphics[width=\linewidth]{fig_results/r2_by_bin.png}
-        \caption{$R^2$}
+        \caption{$R^2$}   
     \end{subfigure}
 
     \caption{Comparación de métricas promedio por intervalo de coeficiente de correlación,
-    entre modelos con y sin \textit{Fine Tunning}.} 
+    entre modelos con y sin \textit{Fine Tunning}, el cual parece diluir los efectos del coeficiente de correlación sobre el desempeño de los modelos.\\
+    \rule{\linewidth}{0.5 pt}} 
     \label{fig:mse_con_sin_fine_tunning} 
 \end{figure}
 
@@ -232,7 +233,7 @@ De acuerdo con la figura anterior, reajustar los pesos del modelo elimina toda p
 
 La figura \ref{fig:pred_univ} muestra las predicciones sobre los datos de prueba de cada serie con el modelo entrenado con ella misma, se observa, en general, poca dispersión de los datos, salvo en USDT y FTSE250, que parecen más erráticas en el perido de prueba, la caída pronunciada de Nikkei también produce 2 puntos muy separados de la predicción ideal. Las pendientes también se encuentra muy cerca de 1.
 
-En la figura \ref{fig:pred_tf_ft} pueden consultarse algunas de las predicciones obtenidas usando transfer learning, con y sin fine tuning. Se observa que el aporte del fine tuning es mayormente una traslación en las predicciones, además de una leve rotación, acercando las gráficas de dispersión a la identidad. Un análisis adicional basado en ajustes lineales entre valores predichos y reales sugiere que, a medida que aumenta la correlación entre series, las predicciones tienden a estar mejor calibradas. Detalles de este análisis se presentan en el Apéndice B.
+En la figura \ref{fig:pred_tf_ft} pueden consultarse algunas de las predicciones obtenidas usando \textit{transfer learning}, con y sin \textit{fine tuning}. Se observa que el aporte del \textit{fine tuning} es mayormente una traslación en las predicciones, además de una leve rotación, acercando las gráficas de dispersión a la identidad. Un análisis adicional basado en ajustes lineales entre valores predichos y reales sugiere que, a medida que aumenta la correlación entre series, las predicciones tienden a estar mejor calibradas. Detalles de este análisis se presentan en el Apéndice B.
 
 \begin{figure}
     \centering
@@ -247,7 +248,7 @@ En la figura \ref{fig:pred_tf_ft} pueden consultarse algunas de las predicciones
 \begin{figure}[H]
     \centering
     \includegraphics[width= 0.95\linewidth]{fig_results/preds_tf.png}
-    \caption{Algunas de las predicciones logradas con transfer learning. El fine tuning traslada las predicciones, acércandolas a la identidad, sobre todo en modelos preentrenados con criptomonedas.\\
+    \caption{Algunas de las predicciones logradas con \textit{transfer learning}. El \textit{fine tuning} traslada las predicciones, acércandolas a la identidad, sobre todo en modelos preentrenados con criptomonedas.\\
     \rule{\linewidth}{0.5 pt}}
     \label{fig:pred_tf_ft}
 \end{figure}
