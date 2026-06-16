@@ -66,14 +66,15 @@ A continuación, se muestran las curvas de entrenamiento correspondientes a los 
 
 \chapter{Barras de error y ajustes lineales}
 \section{Barras de error}
+
 El error estándar en la media (SEM) de las gráficas de promedio por intervalo expuestas en la sección \ref{sec: results univ}, está dado por:
 
 \begin{equation}
-    SEM = \frac{\sigma_i}{\sqrt{N_i}}
+    SEM = \frac{s_i}{\sqrt{N_i}}
     \label{eq:barra_error}
 \end{equation}
 
-Donde $\sigma_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo y $N_i$ es el número de muestras en dicho intervalo.  De la ecuación \ref{eq:barra_error}, se tiene que el error es directamente proporcional a la desviación estándar del intervalo, pero inversamente proporcional a la raíz de la cantidad de operaciones, dicho lo anterior, la siguiente figura expone la cantidad de observaciones por intervalo de correlación. 
+Donde $s_i$ es la desviación estándar de las métricas dentro del intervalo $i$-ésimo y $N_i$ es el número de muestras en dicho intervalo \cite{wasserman2004all}.  De la ecuación \ref{eq:barra_error}, se tiene que el error es directamente proporcional a la desviación estándar del intervalo, pero inversamente proporcional a la raíz de la cantidad de observaciones, dicho lo anterior, la siguiente figura expone la cantidad de observaciones por intervalo de correlación. 
 
 \begin{figure}[H]
     \centering    

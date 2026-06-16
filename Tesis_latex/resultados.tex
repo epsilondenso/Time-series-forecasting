@@ -11,7 +11,7 @@ La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obten
 \end{figure}
 Saltan a la vista dos bloques diagonales con correlaciones fuertes en cada matriz, indicando que los índices bursátiles y las criptomonedas están más
 correlacionados entre sí que mutuamente. No así con USDT, que en todos los casos está débilmente correlacionada incluso 
-dentro de su propio grupo económico, debido a su naturaleza estable, comportamiento que también exhibe Nikkei 225 en menor medida, posiblemente debido a la diferencia entre los horarios de cierre de las bolsas de valores de Japón y los otros paises en cuestión. \\ 
+dentro de su propio grupo económico, debido a su naturaleza estable, comportamiento que también exhibe Nikkei 225 en menor medida, posiblemente debido a la diferencia entre los horarios de cierre de las bolsas de valores de Japón y los otros países en cuestión. \\ 
 No hay una diferencia importante entre usar rendimientos normales o logarítmicos, pues los respectivos coeficientes de 
 correlación son casi siempre iguales por lo menos en la primera cifra significativa.\\
 A modo de análisis más cuantitativo, la tabla \ref{tab:cc proms} compara los promedios de correlación entre cada grupo. 
@@ -37,7 +37,7 @@ A modo de análisis más cuantitativo, la tabla \ref{tab:cc proms} compara los p
     \label{tab:cc proms}
 \end{table}
 
-De la tabla \ref{tab:cc proms} destaca que, en el grupo de criptomonedas y con ambos tipos de rendimientos, la diferencia entre $\langle PCC \rangle$ y $\langle DCC \rangle$ es significativamente mayor que en el grupo de índices bursátiles (por un orden de magnitud), indicando una presencia mayor de interacciones no lineales en este grupo, además, dicha diferencia se acentúa en los rendimientos normales, razón por la cual se tomarán en cuenta los coeficientes de correlación obtenidos con ellos para futuros análisis. 
+De la tabla \ref{tab:cc proms} destaca que en el grupo de criptomonedas y con ambos tipos de rendimientos, la diferencia entre $\langle PCC \rangle$ y $\langle DCC \rangle$ es significativamente mayor que en el grupo de índices bursátiles (por un orden de magnitud), indicando una presencia mayor de interacciones no lineales en este grupo. Además, dicha diferencia se acentúa en los rendimientos normales, razón por la cual se tomarán en cuenta los coeficientes de correlación obtenidos con ellos para futuros análisis. 
 
 
 
@@ -56,24 +56,24 @@ Aunque, como se verá más adelante, los modelos predicen precios, el análisis 
 \label{res: coint}
 Dado que el objetivo de esta tesis en cuanto a cointegración, es usarla como etiqueta para comparar capacidad predictiva entre modelos LSTM, se usaron solo los datos correspondientes al periodo 2017-11-09 -- 2023-08-24 para esta parte del análisis.
 De las diez series con las que se trabajó, solo  XRP Y USDT no cumplen con ser $I(1)$, pues son estacionarias en niveles.\\
-En base a lo anterior, se aplicó el test de cointgegración de Johansen con un nivel de significancia del 5\% 2 a 2 con los 8 activos restantes, sin embargo, la elección del número de rezagos $p$ (ver ecuaciones \ref{eq: VAR} Y  \ref{eq: VECM}) altera ligeramente los resultados; aunque tradicionalmente se suele usar $p = 1$ en modelos VAR de series financieras, se usó $p= 1, 2$ en cada pareja, tomando las parejas que preservan la cointegración en ambas elecciones de $p$ como criterio de selección. Las parejas identificadas con este método se muestran en la figura \ref{fig: lin_combs}.
+En base a lo anterior, se aplicó el test de cointegración de Johansen con un nivel de significancia del 5\% 2 a 2 con los 8 activos restantes \cite{seabold2010statsmodels}. La elección del número de rezagos $p$ (ver ecuaciones \ref{eq: VAR} y  \ref{eq: VECM}) altera ligeramente los resultados; aunque tradicionalmente se suele usar $p = 1$ en modelos VAR de series financieras, se usó $p= 1, 2$ en cada pareja, tomando las parejas que preservan la cointegración en ambas elecciones de $p$ como criterio de selección. Las parejas identificadas con este método se muestran en la figura \ref{fig: lin_combs}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{fig_results/coint_bien.png}
-    \caption{Combinaciones lineales estacionarias de las parejas identificadas, llama la atención que ninguna pareja es del tipo índice-índice, todas son índice-Criptomoneda o Criptomoneda-Criptomoneda.\\
+    \caption{Combinaciones lineales estacionarias de las parejas identificadas, llama la atención que ninguna pareja es del tipo índice-índice, todas son índice-criptomoneda o criptomoneda-criptomoneda.\\
     \rule{\linewidth}{0.5 pt}}
     \label{fig: lin_combs}
 \end{figure}
 
 Dado que los coeficientes de correlación constituyen una medida de dependencia contemporánea y pueden variar en el tiempo \cite{chetalova2015dependencies}, resulta interesante el hecho de que la mayoría de las parejas cointegradas mostradas en la figura \ref{fig: lin_combs} sean del tipo índice bursátil–criptomoneda. Como se observa en la figura \ref{fig:matrices_corr} y la tabla \ref{tab:cc proms}, las correlaciones entre estos dos grupos tienden a ser menores en comparación con las correlaciones intra-grupo. Esto sugiere que la cointegración detectada no se explica solo con co-movimiento, sino que podría indicar la presencia de relaciones de equilibrio de largo plazo que no son evidentes a través de medidas estadísticas de dependencia.
 
-Un rasgo notable de las combinaciones lineales es la presencia de caídas pronunciadas a inicios de 2021 en aquellas que incluyen a DOGE. Este comportamiento coincide con el brusco aumento en el precio de Dogecoin durante ese periodo, impulsado principalmente por dinámicas especulativas y de viralidad en redes sociales. El incremento abrupto de DOGE, ponderado por un coeficiente negativo en el vector de cointegración, actúa como una perturbación que desplaza al sistema lejos del equilibrio, produciendo los descensos observados en la combinación lineal, seguidos de una relajación más gradual.
+Un rasgo notable de las combinaciones lineales es la presencia de caídas pronunciadas a inicios de 2021 en aquellas que incluyen a DOGE. Este comportamiento coincide con el brusco aumento en el precio de dicha criptomoneda durante ese periodo, impulsado principalmente por dinámicas especulativas y de viralidad en redes sociales. El incremento abrupto de DOGE, ponderado por un coeficiente negativo en el vector de cointegración, actúa como una perturbación que desplaza al sistema lejos del equilibrio, produciendo los descensos observados en la combinación lineal, seguidos de una relajación más gradual.
 \newpage
 \section{Redes Neuronales}
 
 En esta sección, se trabajó con modelos multicapa LSTM, univariados y bivariados
-de salida única y bisalida respectivamente, para hacer predicciones tipo \textit{one step ahead} de precios reescalados con la ecuación \ref{eq:minmax} sobre el periodo 21/05/2024 -- 07/02/2025, correspondiente al
+de salida única y bisalida respectivamente, hechos con el lenguaje de programación \textit{Python} \cite{chollet2021deeplearning}. Dichos modelos se utilizaron para hacer predicciones tipo \textit{one step ahead} de precios reescalados con la ecuación \ref{eq:minmax} sobre el periodo 21/05/2024 -- 07/02/2025, correspondiente al
 último 10\% de los datos, siendo el 90\% restante  utilizado para entrenamiento y validación; el 
 periodo 2017-11-09 -- 2023-08-24 (80\% de los datos) corresponde al entrenamiento de las redes, y el 
 periodo 2023-08-25 -- 2024-05-20 al conjunto de validación.\\
@@ -103,7 +103,7 @@ conjuntos de prueba y validación; lo anterior se ilustra en la figura \ref{fig:
         \caption{\small Conjuntos de prueba}
     \end{subfigure}
 
-    \caption{Segmentación del horizonte temporal para entrenamiento, validación, y prueba de la red. Los conjuntos de entrenamiento se encuentran estrictamente entre 0 y 1, los de validación y prueba se salen ligeramente de esa escala, pues se usa el esaclador del conjunto de entrenamiento para transformarlos. \\
+    \caption{Segmentación del horizonte temporal para entrenamiento, validación, y prueba de la red. Los conjuntos de entrenamiento se encuentran estrictamente entre 0 y 1, los de validación y prueba se salen ligeramente de esa escala, pues se usan los extremos del conjunto de entrenamiento para transformarlos. \\
     \rule{\linewidth}{0.5pt}}
     \label{fig:series_traintest}
 \end{figure}
@@ -136,7 +136,7 @@ antes de llegar a la capa de salida, cuya única neurona proporciona la predicci
          5 & Dense & 1 & Tanh & No aplica\\
          \bottomrule
     \end{tabular}
-    \caption{Arquitectura de las redes LSTM usadas . La capa 3 sirve como regularización para evitar el sobreajuste.}
+    \caption{Arquitectura de las redes LSTM usadas. La capa 3 sirve como regularización para evitar el sobreajuste.}
     \label{tab:arch_uni}
 \end{table}
 
@@ -231,7 +231,7 @@ Para estudiar la diferencia entre usar o no \textit{Fine Tuning}, se dividieron 
 
 De acuerdo con la figura anterior, reajustar los pesos del modelo elimina toda posible dependencia entre los coeficientes de correlación entre series, y no parece distinguir entre $PCC$ Y $DCC$, pues ambas curvas son muy similares en el caso de $R^2$, en cuanto a $MSE$ no hay un patrón concreto para $DCC$, para $PCC$ parece haber una leve tendencia de la métrica a disminuir conforme aumenta el coeficiente de correlación, pese a tener repuntes en el segundo y cuarto intervalos. Al hacer  \textit{Fine Tunning}, los promedios de ambas métricas son aproximadamente constantes, eliminando la dependencia del coeficiente de correlación.
 
-La figura \ref{fig:pred_univ} muestra las predicciones sobre los datos de prueba de cada serie con el modelo entrenado con ella misma, se observa, en general, poca dispersión de los datos, salvo en USDT y FTSE250, que parecen más erráticas en el perido de prueba, la caída pronunciada de Nikkei también produce 2 puntos muy separados de la predicción ideal. Las pendientes también se encuentra muy cerca de 1.
+La figura \ref{fig:pred_univ} muestra las predicciones sobre los datos de prueba de cada serie con el modelo entrenado con ella misma, se observa, en general, poca dispersión de los datos, salvo en USDT y FTSE250, que parecen más erráticas en el periodo de prueba, la caída pronunciada de Nikkei también produce 2 puntos muy separados de la predicción ideal. Las pendientes también se encuentra muy cerca de 1.
 
 En la figura \ref{fig:pred_tf_ft} pueden consultarse algunas de las predicciones obtenidas usando \textit{transfer learning}, con y sin \textit{fine tuning}. Se observa que el aporte del \textit{fine tuning} es mayormente una traslación en las predicciones, además de una leve rotación, acercando las gráficas de dispersión a la identidad. Un análisis adicional basado en ajustes lineales entre valores predichos y reales sugiere que, a medida que aumenta la correlación entre series, las predicciones tienden a estar mejor calibradas. Detalles de este análisis se presentan en el Apéndice B.
 

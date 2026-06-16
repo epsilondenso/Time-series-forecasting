@@ -24,7 +24,9 @@ En el caso más común en aplicaciones financieras, cuando todas las series son 
     \label{eq: coint}
 \end{equation}
 
-Intuitavamente, la presencia de cointegración entre un par de series de tiempo, implica la existencia de una relación de equilibrio a largo plaso entre las variables, representada por la ecuación \ref{eq: coint}.
+Intuitivamente, la presencia de cointegración entre un par de series de tiempo, implica la existencia de una relación de equilibrio a largo plazo entre las variables, representada por la ecuación \ref{eq: coint}.
+
+
 \subsection{Test de Johansen}
 
 El punto de partida es un vector de series $\mathbf{X}_t = (X_{1t}, X_{2t}, ..., X_{Nt})$
@@ -55,14 +57,13 @@ Como $\mathbf{X}_t \sim I(1)$, el lado izquierdo de la ecuación \ref{eq: VECM} 
 \[
 \Pi = \boldsymbol{\alpha} \boldsymbol{\beta}^T
 \]
-donde $\boldsymbol{\alpha}$, $\boldsymbol{\beta}$ $\in Mat_(\mathds{R})_{N\times r}$, se tiene que hay cointegración si las combinaciones lineales contenidas en
+donde $\boldsymbol{\alpha}$, $\boldsymbol{\beta}$ $\in Mat(\mathds{R})_{N\times r}$, se tiene que hay cointegración si las combinaciones lineales contenidas en
 
 \[
 \boldsymbol{\beta}^T\mathbf{X}_{t-1} 
 \]
-
 son estacionarias y, la relación $rank(\Pi) = r$ implica que hay $r$ vectores (las columnas de $\boldsymbol{\beta}$) linealmente independientes tales que cada uno representa una combinación lineal estacionaria entre las entradas de $\mathbf{X}_{t-1}$.\\
- El test de Johansen evalúa secuencialmente la hipótesis nula 
+El test de Johansen \cite{johansen1988statistical} evalúa secuencialmente la hipótesis nula 
 
 \[
 H_0: rank(\Pi)  \leq r  \hspace{0.75cm} vs \hspace{0.75cm} rank(\Pi) > r

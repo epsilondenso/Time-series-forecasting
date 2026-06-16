@@ -1,4 +1,4 @@
-El coeficiente de correlación de distancia ($DCC$, por sus siglas en inglés), es una medida de la dependencia entre
+El coeficiente de correlación de distancia ($DCC$, siguiendo la notación de \cite{SalgadoHernandez2023}), es una medida de la dependencia entre
 dos variables aleatorias. A diferencia del coeficiente de correlación de Pearson, el $DCC$ es sensible a relaciones 
 no lineales entre variables, más aún, dicho coeficiente se anula si y solo si las variables son independientes \cite{szekely2007measuring}. Lo anterior en contraste con el $PCC$, que puede ser igual a cero incluso cuando las variables son dependientes. 
 El coeficiente de correlación de distancia entre dos variables aleatorias se define como:
@@ -15,7 +15,7 @@ Donde $dCov(X, Y)$ es la covarianza de distancia entre $X$ e $Y$, dada por:
 \end{equation}
 
 Donde $(X', Y')$ y $(X'', Y'')$ son copias independientes e idénticamente distribuidas de $(X, Y)$, $|\cdot|$ denota la norma euclidiana y, como es de esperarse, $dVar(X) = dCov(X,X)$.\\
-La forma empírica (muestral) de calcular $dCov(X, Y)$ es mediante matrices de distancia doblemente centradas, esto es; si $\{X_1, X_2, \dots, X_T \}$ es una muestra con $T$ realizaciones de la variable aleatoria $X$, entonces definimos su matriz de distancias dos a dos:
+La forma empírica (muestral) de calcular $dCov(X, Y)$ es mediante matrices de distancia doblemente centradas \cite{szekely2007measuring,ramoscarreno2023dcor}. Si $\{X_1, X_2, \dots, X_T \}$ es una muestra con $T$ realizaciones de la variable aleatoria $X$, entonces definimos su matriz de distancias dos a dos:
 
 \[
 a_{ij} = |X_i - X_j|
@@ -34,7 +34,7 @@ Tomamos el promedio general y los promedios por fila y por columna de $a_{ij}$:
 \[
 \bar{a}_{\cdot j} = \frac{1}{T}\sum_{i = 1}^{T}a_{ij}
 \]
-Luego la matriz de distancias dóblemente centrada $A_{ij}$ está dada por:
+Luego la matriz de distancias doblemente centrada $A_{ij}$ está dada por:
 
 \[
 A_{ij} = a_{ij} - \bar{a}_{i\cdot} - \bar{a}_{\cdot j} + \bar{a}
@@ -47,7 +47,7 @@ Si análogamente hacemos $b_{ij} = |Y_i - Y_j|$, obtenemos:
     \label{eq:dcov}
 \end{equation}
 
-La figura \ref{fig: ilustrative corr} ofrece ejemplos visuales de lo anterior, en los que $DCC > PCC$ cuando la estructura entre variables es fuertemente no lineal, $DCC \approx PCC$ cuando la dependencia entre variables está aproximadamente equilibrada entre compónentes lineales y no lineales, y $DCC < PCC$ cuando dicha dependencia es altamente lineal. \\
+La figura \ref{fig: ilustrative corr} ofrece ejemplos visuales de lo anterior, en los que $DCC > PCC$ cuando la estructura entre variables es fuertemente no lineal, $DCC \approx PCC$ cuando la dependencia entre variables está aproximadamente equilibrada entre componentes lineales y no lineales, y $DCC < PCC$ cuando dicha dependencia es altamente lineal. \\
 
 \begin{figure}[H]
     \centering

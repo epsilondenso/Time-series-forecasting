@@ -17,7 +17,7 @@ Las redes neuronales \textit{Long-Short Term Memory} (LSTM, por sus siglas en in
 \begin{subfigure}{0.8\textwidth}
     \centering
     \includegraphics[width=\linewidth]{fig_results/h_0.png}
-    \caption{Esquema de la arquitecura usual de las RNN más simples. Las $x_i$ representan los datos de entrada de la red para cada paso, mientras que las $y_i$ representan las respectivas predicciones.}
+    \caption{Esquema de la arquitectura usual de las RNN más simples. Las $x_i$ representan los datos de entrada de la red para cada paso, mientras que las $y_i$ representan las respectivas predicciones.}
 \end{subfigure}
 \hfill
 \begin{subfigure}{0.8\textwidth}
@@ -30,7 +30,7 @@ Las redes neuronales \textit{Long-Short Term Memory} (LSTM, por sus siglas en in
 \label{fig: arquitecturas}
 \end{figure}
 
-En una celda LSTM, existen 3 compuertas, véase:
+En una celda LSTM, existen 3 compuertas \cite{mienye2024recurrent, YUNITA2025103462}, véase:
 
 \[  
 \boldsymbol{f}_t = \sigma(\boldsymbol{W}_{fx}\boldsymbol{x}_t + \boldsymbol{W}_{fh}\boldsymbol{h}_{t-1} + \boldsymbol{b}_f)
@@ -58,6 +58,6 @@ Y los estados ocultos:
 \boldsymbol{h}_t = \boldsymbol{o}_t \odot \tanh(\boldsymbol{c}_t)
 \]
 
-Donde $\boldsymbol{f}_t$ o \textit{forget gate} decide qué tanto del estado celular $\boldsymbol{c}_{t-1}$ se mantiene para el siguiente paso, $\boldsymbol{i}_t$ o \textit{input gate} hace lo propio, decidiendo qué tanto del estado candidato $\boldsymbol{\tilde{c}}_t$ se introduce al estado celular. $\boldsymbol{W}_{fx}$ es la matriz de pesos de $\boldsymbol{f}_t$ para el vector $\boldsymbol{x}$ y el símbolo $\odot$ denota multiplicación elemento a elemento entre vectores \cite{mienye2024recurrent} \cite{fischer2018deep}.
+Donde $\boldsymbol{f}_t$ o \textit{forget gate} decide qué tanto del estado celular $\boldsymbol{c}_{t-1}$ se mantiene para el siguiente paso, $\boldsymbol{i}_t$ o \textit{input gate} hace lo propio, decidiendo qué tanto del estado candidato $\boldsymbol{\tilde{c}}_t$ se introduce al estado celular. $\boldsymbol{W}_{fx}$ es la matriz de pesos de $\boldsymbol{f}_t$ para el vector $\boldsymbol{x}$ y el símbolo $\odot$ denota multiplicación elemento a elemento entre vectores \cite{fischer2018deep, mienye2024recurrent}.% \cite{fischer2018deep}.
 
 Para cerrar esta sección, la introducción del estado celular y de compuertas permite que las LSTM preserven información relevante durante horizontes temporales largos, mitigando los problemas numéricos de convergencia del gradiente presentes en las RNN simples. Esta propiedad resulta particularmente relevante en el análisis de series financieras, donde pueden existir dependencias temporales complejas y efectos que se extienden a lo largo del tiempo. Diversa evidencia empírica sugiere que los modelos LSTM pueden capturar de manera más efectiva estas dinámicas que las RNN convencionales \cite{fischer2018deep}. Por esta razón, las arquitecturas LSTM se han convertido en una herramienta emergente ampliamente utilizada en la predicción de series temporales financieras.
