@@ -151,7 +151,7 @@ segunda alternativa en este caso, no causa sobre ajuste y otorga predicciones me
 de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto.
 A modo de análisis sobre las diferentes condiciones de entrenamiento y su 
 interacción con los coeficientes de correlación entre las series, se hizo 
-\textit{Transfer learning}, es decir, usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
+\textit{transfer learning}, es decir, usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
 se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$. Además de su utilidad como función de pérdida, MSE se uso también como métrica de desempeño, las métricas promedio de dichas predicciones por condición de entrenamiento se comparan en la tabla \ref{tab: mean mse}
 
   \begin{table}[H]
@@ -204,7 +204,7 @@ En cuanto a cointegración, no parece haber gran influencia de esta propiedad so
 
 Tomando en cuenta que los resultados anteriores se obtuvieron haciendo transfer learning simple, aún cabe preguntarse si los coeficientes de correlación tienen algún efecto en el desempeño predictivo cuando se hace \textit{fine tuning} o \textit{refinamiento}, esto es, ajustar los pesos de la red pero partiendo de un modelo ya preentrenado por otra serie, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0.
 
-Para estudiar la diferencia entre usar o no \textit{Fine Tuning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, también se introduce la métrica auxiliar $R^2$ (\ref{eq:r2}), la cual se comparó, junto con el $MSE$, mediante sus promedios por intervalo, asignando barras de error dadas por el $SEM$  (\ref{eq:barra_error}), dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
+Para estudiar la diferencia entre usar o no \textit{fine tuning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, también se introduce la métrica auxiliar $R^2$ (\ref{eq:r2}), la cual se comparó, junto con el $MSE$, mediante sus promedios por intervalo, asignando barras de error dadas por el $SEM$  (\ref{eq:barra_error}), dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
 
 
 

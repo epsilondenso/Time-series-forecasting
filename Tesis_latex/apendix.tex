@@ -40,7 +40,7 @@ En aprendizaje automático, el sobreajuste (\textit{overfitting}) y el subajuste
 
 En el marco del aprendizaje automático como problema de optimización, los pesos del modelo son las incógnitas que se buscan ajustar para minimizar la función de pérdida. En particular, en las redes neuronales, los pesos ponderan las conexiones entre neuronas. El proceso de entrenamiento consiste en modificar iterativamente estos parámetros mediante algoritmos de optimización, que utilizan el error en las predicciones para guiar las actualizaciones. De esta manera, en cada iteración (época) los pesos se ajustan hasta encontrar valores que permiten al modelo capturar los patrones presentes en los datos.
 
-El concepto de \textit{batch size} se refiere a la cantidad de muestras que se procesan antes de actualizar los pesos del modelo durante el entrenamiento, es decir, si el conjunto de entrenamiento cuenta con $N$ muestras y se elige un bath size de $n$, ($1 \leq n \leq N$), en una época los pesos se actualizan aproximadamente $\lfloor \frac{N}{n} \rfloor$ veces por época, una por cada batch. Un \textit{batch size} pequeño puede llevar a un entrenamiento más ruidoso, pero también puede ayudar a escapar de mínimos locales; por otro lado, un \textit{batch size} grande puede proporcionar una estimación más estable del gradiente, pero también puede producir un modelo que generaliza peor \cite{babatch}.
+El concepto de \textit{batch size} se refiere a la cantidad de muestras que se procesan antes de actualizar los pesos del modelo durante el entrenamiento, es decir, si el conjunto de entrenamiento cuenta con $N$ muestras y se elige un \textit{batch size} de $n$, ($1 \leq n \leq N$), en una época los pesos se actualizan aproximadamente $\lfloor \frac{N}{n} \rfloor$ veces por época, una por cada lote de muestras. Un \textit{batch size} pequeño puede llevar a un entrenamiento más ruidoso, pero también puede ayudar a escapar de mínimos locales; por otro lado, un \textit{batch size} grande puede proporcionar una estimación más estable del gradiente, pero también puede producir un modelo que generaliza peor \cite{babatch}.
 
 \newpage
 \chapter{Curvas de entrenamiento}
@@ -57,7 +57,7 @@ A continuación, se muestran las curvas de entrenamiento correspondientes a los 
     \centering
     
    \includegraphics[width = \linewidth]{fig_results/train_curves_val_b32.png}
-    \caption{Curvas de entrenamiento usando los conjuntos de validación, con batch size = 32. En La parada temprana está implementada de tal forma que la época en la cual la función de pérdida alcanza el mínimo, determina los pesos finales del modelo; se hace énfasis en dicha época con una línea vertical en cada gráfica. Por otro lado, en la primera y tercera columna la escala es logarítmica, pues permite observar mejor las fluctuaciones en la función de pérdida evaluada en los conjuntos de validación.\\
+    \caption{Curvas de entrenamiento usando los conjuntos de validación, con \textit{batch size} = 32. En La parada temprana está implementada de tal forma que la época en la cual la función de pérdida alcanza el mínimo, determina los pesos finales del modelo; se hace énfasis en dicha época con una línea vertical en cada gráfica. Por otro lado, en la primera y tercera columna la escala es logarítmica, pues permite observar mejor las fluctuaciones en la función de pérdida evaluada en los conjuntos de validación.\\
     \rule{\linewidth}{0.5 pt}}
     \label{fig:train_curves}
 \end{figure}
