@@ -24,16 +24,15 @@ a_{ij} = |X_i - X_j|
 Tomamos el promedio general y los promedios por fila y por columna de $a_{ij}$:
 
 \[
-\bar{a} = \frac{1}{T^2}\sum_{i, j = 1}^{T}a_{ij}
+\begin{aligned}
+\bar{a} &= \frac{1}{T^2}\sum_{i,j=1}^{T} a_{ij},
+\qquad
+\bar{a}_{i\cdot} = \frac{1}{T}\sum_{j=1}^{T} a_{ij},
+\qquad
+\bar{a}_{\cdot j} = \frac{1}{T}\sum_{i=1}^{T} a_{ij}
+\end{aligned}
 \]
 
-\[
-\bar{a}_{i\cdot} = \frac{1}{T}\sum_{j = 1}^{T}a_{ij}
-\]
-
-\[
-\bar{a}_{\cdot j} = \frac{1}{T}\sum_{i = 1}^{T}a_{ij}
-\]
 Luego la matriz de distancias doblemente centrada $A_{ij}$ está dada por:
 
 \[
@@ -51,7 +50,7 @@ La figura \ref{fig: ilustrative corr} ofrece ejemplos visuales de lo anterior, e
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\linewidth]{fig_results/ilustrative_correlation.png}
+    \includegraphics[width=0.55\linewidth]{fig_results/ilustrative_correlation.png}
     \caption{Ejemplos sintéticos generados a partir de simulaciones aleatorias a las que se aplicaron transformaciones no lineales con el objetivo de ilustrar situaciones en las que el coeficiente de correlación de Pearson y el de distancia difieren.\\\rule{\linewidth}{0.5pt}}
     \label{fig: ilustrative corr}
 \end{figure}
