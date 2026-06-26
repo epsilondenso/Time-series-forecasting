@@ -172,7 +172,7 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>sortingtemplatename</bcf:key>
-      <bcf:value>nty</bcf:value>
+      <bcf:value>none</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>sortsets</bcf:key>
@@ -2372,68 +2372,49 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">referencias.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="0">
-    <bcf:citekey order="1" intorder="1" nocite="1">*</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">chetalova2015dependencies</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">rincon_probabilidad</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">Schober2018</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">SalgadoHernandez2023</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">szekely2007measuring</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">carleo2019mlphysics</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">carleo2019mlphysics</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">chetalova2015dependencies</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">rincon_probabilidad</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">Schober2018</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">SalgadoHernandez2023</bcf:citekey>
     <bcf:citekey order="7" intorder="1">szekely2007measuring</bcf:citekey>
-    <bcf:citekey order="7" intorder="2">ramoscarreno2023dcor</bcf:citekey>
-    <bcf:citekey order="8" intorder="1">perman1991cointegration</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">lutkepohl2005new</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">johansen1988statistical</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">mienye2024recurrent</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">magnuson2025recurrent</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">mienye2024recurrent</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">szekely2007measuring</bcf:citekey>
+    <bcf:citekey order="8" intorder="2">ramoscarreno2023dcor</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">perman1991cointegration</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">lutkepohl2005new</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">johansen1988statistical</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">mienye2024recurrent</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">magnuson2025recurrent</bcf:citekey>
     <bcf:citekey order="14" intorder="1">mienye2024recurrent</bcf:citekey>
-    <bcf:citekey order="14" intorder="2">YUNITA2025103462</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">fischer2018deep</bcf:citekey>
-    <bcf:citekey order="15" intorder="2">mienye2024recurrent</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">mienye2024recurrent</bcf:citekey>
+    <bcf:citekey order="15" intorder="2">YUNITA2025103462</bcf:citekey>
     <bcf:citekey order="16" intorder="1">fischer2018deep</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">seabold2010statsmodels</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">chetalova2015dependencies</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">chollet2021deeplearning</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">su17146356</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">bishop2006pattern</bcf:citekey>
+    <bcf:citekey order="16" intorder="2">mienye2024recurrent</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">fischer2018deep</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">seabold2010statsmodels</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">chetalova2015dependencies</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">chollet2021deeplearning</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">su17146356</bcf:citekey>
     <bcf:citekey order="22" intorder="1">bishop2006pattern</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">babatch</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">wasserman2004all</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">bishop2006pattern</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">babatch</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">wasserman2004all</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
-  <bcf:sortingtemplate name="nty">
+  <bcf:sortingtemplate name="none">
     <bcf:sort order="1">
-      <bcf:sortitem order="1">presort</bcf:sortitem>
+      <bcf:sortitem order="1">citeorder</bcf:sortitem>
     </bcf:sort>
-    <bcf:sort order="2" final="1">
-      <bcf:sortitem order="1">sortkey</bcf:sortitem>
-    </bcf:sort>
-    <bcf:sort order="3">
-      <bcf:sortitem order="1">sortname</bcf:sortitem>
-      <bcf:sortitem order="2">author</bcf:sortitem>
-      <bcf:sortitem order="3">editor</bcf:sortitem>
-      <bcf:sortitem order="4">translator</bcf:sortitem>
-      <bcf:sortitem order="5">sorttitle</bcf:sortitem>
-      <bcf:sortitem order="6">title</bcf:sortitem>
-    </bcf:sort>
-    <bcf:sort order="4">
-      <bcf:sortitem order="1">sorttitle</bcf:sortitem>
-      <bcf:sortitem order="2">title</bcf:sortitem>
-    </bcf:sort>
-    <bcf:sort order="5">
-      <bcf:sortitem order="1">sortyear</bcf:sortitem>
-      <bcf:sortitem order="2">year</bcf:sortitem>
-    </bcf:sort>
-    <bcf:sort order="6">
-      <bcf:sortitem order="1">volume</bcf:sortitem>
-      <bcf:sortitem literal="1" order="2">0</bcf:sortitem>
+    <bcf:sort order="2">
+      <bcf:sortitem order="1">intciteorder</bcf:sortitem>
     </bcf:sort>
   </bcf:sortingtemplate>
   <!-- DATALISTS -->
   <bcf:datalist section="0"
-                name="nty/global//global/global/global"
+                name="none/global//global/global/global"
                 type="entry"
-                sortingtemplatename="nty"
+                sortingtemplatename="none"
                 sortingnamekeytemplatename="global"
                 labelprefix=""
                 uniquenametemplatename="global"
