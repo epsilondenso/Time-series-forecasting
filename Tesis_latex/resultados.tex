@@ -1,6 +1,6 @@
 \section{Correlaciones}
 \label{res: corr}
-La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obtenidos usando el periodo 2017-11-09 -- 2023-08-24, con rendimientos normales y logarítmicos. Una justificación respecto a esta elección de periodo sobre usar todo el horizonte temporal, se dará en la siguiente sección del capítulo.
+La figura \ref{fig:matrices_corr} muestra los coeficientes de correlación obtenidos usando el periodo 2017-11-09 -- 2023-08-24 (primer 80\% de los datos, correspondiente al perido de entrenamiento para los modelos LSTM), con rendimientos normales y logarítmicos. Una justificación respecto a esta elección de periodo sobre usar todo el horizonte temporal, se dará en la siguiente sección del capítulo.
 \begin{figure}[H]
     \centering    
     \includegraphics[width = \linewidth]{fig_results/corr_coefs-trn_period.png}
@@ -56,7 +56,7 @@ Aunque, como se verá más adelante, los modelos predicen precios, el análisis 
 \label{res: coint}
 Dado que el objetivo de esta tesis en cuanto a cointegración, es usarla como etiqueta para comparar capacidad predictiva entre modelos LSTM, se usaron solo los datos correspondientes al periodo 2017-11-09 -- 2023-08-24 para esta parte del análisis.
 De las diez series con las que se trabajó, solo  XRP Y USDT no cumplen con ser $I(1)$, pues son estacionarias en niveles.\\
-En base a lo anterior, se aplicó el test de cointegración de Johansen con un nivel de significancia del 5\% 2 a 2 con los 8 activos restantes \cite{seabold2010statsmodels}. La elección del número de rezagos $p$ (ver ecuaciones \ref{eq: VAR} y  \ref{eq: VECM}) altera ligeramente los resultados; aunque tradicionalmente se suele usar $p = 1$ en modelos VAR de series financieras, se usó $p= 1, 2$ en cada pareja, tomando las parejas que preservan la cointegración en ambas elecciones de $p$ como criterio de selección. Las parejas identificadas con este método se muestran en la figura \ref{fig: lin_combs}.
+En base a lo anterior, se aplicó el test de cointegración de Johansen con un nivel de significancia del 5\%, 2 a 2 con los 8 activos restantes \cite{seabold2010statsmodels}, etiquetando cada pareja como cointegrada o no cointegrada. La elección del número de rezagos $p$ (ver ecuaciones \ref{eq: VAR} y  \ref{eq: VECM}) altera ligeramente los resultados; aunque tradicionalmente se suele usar $p = 1$ en modelos VAR de series financieras, se usó $p= 1, 2$ en cada pareja, tomando las parejas que preservan la cointegración en ambas elecciones de $p$ como criterio de selección. Las parejas identificadas con este método se muestran en la figura \ref{fig: lin_combs}.
 
 \begin{figure}[H]
     \centering
@@ -140,19 +140,19 @@ antes de llegar a la capa de salida, cuya única neurona proporciona la predicci
     \label{tab:arch_uni}
 \end{table}
 
-Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, usando un máximo de 90 épocas. El entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
-consecutivas la función de pérdida MSE (\ref{eq:mse}) no disminuía al menos 0.0001, este se detuviera 
-de forma anticipada. Se probaron cuatro condiciones de entrenamiento: dos utilizando el conjunto de validación y dos 
-integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los datos para entrenar). En cada caso, se 
-probó con un \textit{batch size} (ver apéndice \ref{sec:bs}) de 64 y con otro de 32.
+Para cada serie de tiempo se entrenó un modelo con la misma arquitectura, usando un máximo de 90 épocas. En cada caso, el entrenamiento se monitoreó de manera que, si durante más de 20 épocas 
+consecutivas la función de pérdida MSE (\ref{eq:mse}), evaluada en el conjunto de entrenamiento, no disminuía al menos 0.0001, este se detuviera de forma anticipada. Se probaron cuatro condiciones de entrenamiento: dos utilizando el conjunto de validación como monitor, separado del conjunto de entrenamiento (empleando, para entrenar, el primer 80
+\% de los datos), y dos 
+integrándolo con el conjunto de entrenamiento (empleando el primer 90 \% de los datos para entrenar). 
 Si bien la forma usual de implementar una parada temprana en el entrenamiento es monitorear la 
 función de pérdida evaluada en el conjunto de validación y no en el de entrenamiento, optar por la 
-segunda alternativa en este caso, no causa sobre ajuste y otorga predicciones menos suaves sobre el conjunto 
-de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto.
+segunda alternativa en este caso, no arroja evidencia de sobre ajuste y otorga predicciones menos suaves sobre el conjunto de prueba, más parecidas a la dinámica de una serie de tiempo real en este contexto. Así pues, la función de pérdida evaluada en el conjunto de validación, en esta sección es más una herramienta de monitoreo que un criterio de decisión sobre el entrenamiento de los modelos. En ambos casos, se 
+probó con un \textit{batch size} (ver apéndice \ref{sec:bs}) de 64 y con otro de 32.
 A modo de análisis sobre las diferentes condiciones de entrenamiento y su 
 interacción con los coeficientes de correlación entre las series, se hizo 
 \textit{transfer learning}, es decir, usando cada modelo ya entrenado por una serie, digamos $X_t^k$ con $k$ fija, 
-se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$. Además de su utilidad como función de pérdida, MSE se uso también como métrica de desempeño, las métricas promedio de dichas predicciones por condición de entrenamiento se comparan en la tabla \ref{tab: mean mse}
+se hicieron predicciones sobre los conjuntos de prueba de todas las demás series  $X_t^i$, $i \in \{1, 2, ..., 10\} - \{k\}$. Es decir, para cada activo se entrenó inicialmente un modelo LSTM univariado. Posteriormente, los pesos aprendidos por dicho modelo fueron transferidos a una segunda red con la misma arquitectura, cuyo objetivo fue predecir una serie distinta. De esta manera, cada experimento de \textit{transfer learning} involucró dos modelos correspondientes a dos series diferentes, y no una única red entrenada simultáneamente sobre múltiples activos.
+Además de su utilidad como función de pérdida, MSE se uso también como métrica de desempeño, las métricas promedio de dichas predicciones por condición de entrenamiento se comparan en la tabla \ref{tab: mean mse}
 
   \begin{table}[H]
     \centering
@@ -171,7 +171,7 @@ se hicieron predicciones sobre los conjuntos de prueba de todas las demás serie
     \label{tab: mean mse}
 \end{table}
 
-Como se observa en la tabla anterior, la configuración que en general dio mejores resultados (métricas menores), es aquella donde se tomó en cuenta el primer 80\% de los datos como entrenamiento, el siguiente 10\% como conjunto de validación y un \textit{batch size} de 32. La figura \ref{fig: trn_conds} confirma visualmente lo anterior y da información adicional: correlación alta no garantiza menor error, pero la correlación baja sí parece asociada con errores grandes, aunque no hay un patrón determinista, pues el comportamiento del error depende también de las condiciones de entrenamiento y del tipo de dato con el que se entrenó al modelo, siendo los modelos entrenados con índices bursátiles los que exhiben mejor desempeño. Así pues, la configuración 80\% entrenamiento y BS = 32 se adoptó para los análisis posteriores con el objetivo de minimizar la influencia de las condiciones de entrenamiento en el error de predicción, de modo que las variaciones observadas en el MSE puedan atribuirse principalmente a las diferencias de coeficientes de correlación entre cada par de series. 
+Como se observa en la tabla anterior, la configuración que en general dio mejores resultados (métricas menores), es aquella donde se tomó en cuenta el primer 80\% de los datos como entrenamiento, el siguiente 10\% como conjunto de validación y un \textit{batch size} de 32. En la figura \ref{fig: trn_conds}, se grafican los coeficientes de correlación de cada pareja, mostrados en la sección \ref{res: corr} (calculados sobre el primer 80\% de los datos), contra el MSE sobre los conjuntos de prueba del respectivo \textit{transfer learning}, usando marcadores sólidos para las parejas cointegradas. Dicha figura da información adicional: correlación alta no garantiza menor error, pero la correlación baja sí parece asociada con errores grandes, aunque no hay un patrón determinista, pues el comportamiento del error depende también de las condiciones de entrenamiento y del tipo de dato con el que se entrenó al modelo, siendo los modelos entrenados con índices bursátiles los que exhiben mejor desempeño. Así pues, la configuración 80\% entrenamiento y BS = 32 se adoptó para los análisis posteriores con el objetivo de minimizar la influencia de las condiciones de entrenamiento en el error de predicción, de modo que las variaciones observadas en el MSE puedan atribuirse principalmente a las diferencias de coeficientes de correlación entre cada par de series. 
 
 \begin{figure}[H]
     \centering
@@ -200,11 +200,11 @@ Como se observa en la tabla anterior, la configuración que en general dio mejor
     \label{fig: trn_conds}
 \end{figure}
 
-En cuanto a cointegración, no parece haber gran influencia de esta propiedad sobre el error predictivo, pues las parejas que son cointegradas no parecen alejarse mucho del promedio.\\
+En cuanto a cointegración, no parece haber gran influencia de esta propiedad sobre el error predictivo, pues las parejas que son cointegradas no aparentan alejarse mucho del promedio.\\
 
-Tomando en cuenta que los resultados anteriores se obtuvieron haciendo transfer learning simple, aún cabe preguntarse si los coeficientes de correlación tienen algún efecto en el desempeño predictivo cuando se hace \textit{fine tuning} o \textit{refinamiento}, esto es, ajustar los pesos de la red pero partiendo de un modelo ya preentrenado por otra serie, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0.
-
-Para estudiar la diferencia entre usar o no \textit{fine tuning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en 6 sub-intervalos de igual longitud, incluyendo los extremos, también se introduce la métrica auxiliar $R^2$ (\ref{eq:r2}), la cual se comparó, junto con el $MSE$, mediante sus promedios por intervalo, asignando barras de error dadas por el $SEM$  (\ref{eq:barra_error}), dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
+Tomando en cuenta que los resultados anteriores se obtuvieron haciendo \textit{transfer learning} simple, aún cabe preguntarse si los coeficientes de correlación tienen algún efecto en el desempeño predictivo cuando se hace \textit{fine tuning} o \textit{refinamiento}, esto es, ajustar los pesos de la red pero partiendo de un modelo ya preentrenado por otra serie, lo cual suele ser computacionalmente menos costoso que entrenar un modelo desde 0.
+Dicho de otro modo, en los experimentos sin textit{fine tuning}, los pesos transferidos permanecieron inalterados y el modelo se utilizó directamente para realizar predicciones sobre la nueva serie. Por otro lado, en los experimentos con \textit{fine tuning}, dichos pesos sirvieron únicamente como inicialización y posteriormente fueron ajustados mediante entrenamiento adicional utilizando los datos de la serie objetivo, antes de evaluar el desempeño del modelo.
+Para estudiar la diferencia entre usar o no \textit{fine tuning}, se dividieron los intervalos definidos por el valor máximo y mínimo de cada matriz de correlación (ver figura \ref{fig:matrices_corr}) en seis sub-intervalos de igual longitud, incluyendo los extremos. Todos los pares de activos cuyo coeficiente de correlación caía dentro de un mismo intervalo, se agruparon, y para cada grupo se calculó el MSE promedio. También se introduce la métrica auxiliar $R^2$ (\ref{eq:r2}), la cual se comparó, junto con el $MSE$, mediante sus promedios por sub-intervalo. aEn ambos casos se asignaron barras de error dadas por el $SEM$  (\ref{eq:barra_error}), dicha comparación se observa en la figura \ref{fig:mse_con_sin_fine_tunning}.
 
 
 
@@ -229,7 +229,7 @@ Para estudiar la diferencia entre usar o no \textit{fine tuning}, se dividieron 
     \label{fig:mse_con_sin_fine_tunning} 
 \end{figure}
 
-De acuerdo con la figura anterior, reajustar los pesos del modelo elimina toda posible dependencia entre los coeficientes de correlación entre series, y no parece distinguir entre $PCC$ Y $DCC$, pues ambas curvas son muy similares en el caso de $R^2$, en cuanto a $MSE$ no hay un patrón concreto para $DCC$, para $PCC$ parece haber una leve tendencia de la métrica a disminuir conforme aumenta el coeficiente de correlación, pese a tener repuntes en el segundo y cuarto intervalos. Al hacer  \textit{Fine Tunning}, los promedios de ambas métricas son aproximadamente constantes, eliminando la dependencia del coeficiente de correlación.
+De acuerdo con la figura anterior, reajustar los pesos del modelo elimina toda posible dependencia entre los coeficientes de correlación entre series, y no parece distinguir entre $PCC$ Y $DCC$, pues ambas curvas son muy similares en el caso de $R^2$, en cuanto a $MSE$ no hay un patrón concreto para $DCC$, para $PCC$ parece haber una leve tendencia de la métrica a disminuir conforme aumenta el coeficiente de correlación, pese a tener repuntes en el segundo y cuarto intervalos. Al hacer  \textit{fine tuning}, los promedios de ambas métricas son aproximadamente constantes, eliminando la dependencia del coeficiente de correlación.
 
 La figura \ref{fig:pred_univ} muestra las predicciones sobre los datos de prueba de cada serie con el modelo entrenado con ella misma, se observa, en general, poca dispersión de los datos, salvo en USDT y FTSE250, que parecen más erráticas en el periodo de prueba, la caída pronunciada de Nikkei también produce 2 puntos muy separados de la predicción ideal. Las pendientes también se encuentra muy cerca de 1.
 
