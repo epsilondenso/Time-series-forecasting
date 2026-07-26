@@ -1,6 +1,0 @@
-“Aunque los modelos predicen precios, el análisis de dependencia se realiza sobre rendimientos,
- donde reside la estructura estadística relevante. Las métricas sobre precios se utilizan para evaluar 
- la capacidad de reconstrucción del nivel, mientras que las métricas sobre rendimientos permiten evaluar la 
- captura de la dinámica subyacente.”
-
- En el marco de esta tesis, el estudio de coeficientes y matrices de correlación, tanto lineales como no lineales, constituye un elemento central para analizar la estructura de dependencia entre distintas series temporales. La comparación entre matrices construidas a partir del coeficiente de Pearson y del Distance Correlation Coefficient permite evaluar en qué medida las dependencias no lineales aportan información adicional relevante. Asimismo, este análisis resulta clave para investigar el impacto de dichas dependencias en el desempeño de modelos predictivos, estableciendo un vínculo directo entre la estructura estadística del sistema y su capacidad de predicción.

@@ -1,1 +1,0 @@
-En este trabajo se emplea predicción one-step ahead utilizando valores reales pasados, con el fin de evaluar la capacidad predictiva local del modelo y permitir comparaciones controladas entre distintas parejas de series y distintos niveles de correlación.
