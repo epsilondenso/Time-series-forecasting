@@ -344,7 +344,7 @@ def plot_pcc_dcc(pcc_matrix, dcc_matrix, annot: bool = True, title_pcc="PCC", ti
     title_dcc : str, opcional
         Título del mapa de calor de DCC. Por defecto "DCC".
     """
-    fig, axes = plt.subplots(nrows=1, ncols=2, figsize=(14.3, 5))
+    fig, axes = plt.subplots(nrows=1, ncols=2, figsize=(14.3, 5), facecolor = "#f4f4f4")
     if use_sup_tittle:
         plt.suptitle(sup_tittle, fontsize = 15)
 
